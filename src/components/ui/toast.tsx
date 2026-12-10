@@ -9,7 +9,6 @@ import {
 } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CircleCheck, CircleAlert, Info, X } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 type ToastVariant = "success" | "error" | "info";
 
@@ -34,7 +33,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
 
   const dismiss = useCallback((id: number) => {
-    setToasts((list) => list.filter((t) => t.id !== id));
+    setToasts((list) => list.filter((item) => item.id !== id));
   }, []);
 
   const toast = useCallback(
@@ -52,48 +51,37 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       <div
         aria-live="polite"
         aria-atomic="false"
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-[100] flex flex-col items-end gap-2 p-4 sm:inset-x-auto sm:right-4 sm:bottom-4 sm:w-[22rem]"
+        className="toast-viewport"
       >
         <AnimatePresence initial={false}>
-          {toasts.map((t) => (
+          {toasts.map((item) => (
             <motion.div
-              key={t.id}
+              key={item.id}
               layout
               initial={{ opacity: 0, y: 16, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, x: 24, scale: 0.97 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-auto flex w-full items-start gap-3 rounded-md border border-line bg-surface p-3.5 shadow-lift"
+              className="toast"
             >
-              <span
-                className={cn(
-                  "mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full",
-                  t.variant === "success" && "bg-positive/[0.12] text-positive",
-                  t.variant === "error" && "bg-negative/[0.12] text-negative",
-                  t.variant === "info" && "bg-info/[0.12] text-info",
-                )}
-              >
-                {t.variant === "success" && <CircleCheck className="h-4 w-4" />}
-                {t.variant === "error" && <CircleAlert className="h-4 w-4" />}
-                {t.variant === "info" && <Info className="h-4 w-4" />}
+              <span className={`toast__icon toast__icon--${item.variant}`}>
+                {item.variant === "success" && <CircleCheck size={16} />}
+                {item.variant === "error" && <CircleAlert size={16} />}
+                {item.variant === "info" && <Info size={16} />}
               </span>
-              <div className="min-w-0 flex-1">
-                <p className="text-[0.8125rem] font-semibold leading-snug">
-                  {t.title}
-                </p>
-                {t.description && (
-                  <p className="mt-0.5 text-xs leading-relaxed text-muted">
-                    {t.description}
-                  </p>
+              <div className="toast__body">
+                <p className="toast__title">{item.title}</p>
+                {item.description && (
+                  <p className="toast__desc">{item.description}</p>
                 )}
               </div>
               <button
                 type="button"
                 aria-label="Dismiss notification"
-                onClick={() => dismiss(t.id)}
-                className="rounded-full p-1 text-muted transition-colors hover:bg-raised hover:text-ink"
+                onClick={() => dismiss(item.id)}
+                className="toast__close"
               >
-                <X className="h-3.5 w-3.5" />
+                <X size={14} />
               </button>
             </motion.div>
           ))}
@@ -104,7 +92,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 }
 
 export function useToast() {
-  const ctx = useContext(ToastContext);
-  if (!ctx) throw new Error("useToast must be used inside ToastProvider");
-  return ctx;
+  const context = useContext(ToastContext);
+  if (!context) throw new Error("useToast must be used inside ToastProvider");
+  return context;
 }

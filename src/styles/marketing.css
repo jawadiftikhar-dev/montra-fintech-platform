@@ -13,6 +13,16 @@
   padding-top: 0.75rem;
 }
 
+.site-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.site-main {
+  flex: 1;
+}
+
 @media (min-width: 768px) {
   .site-header {
     padding-top: 1rem;
@@ -85,7 +95,20 @@
 
 .site-nav__link.is-active {
   color: rgb(var(--ink));
+  background: transparent;
+}
+
+.site-nav__indicator {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: var(--radius-pill);
   background: rgb(var(--raised));
+}
+
+.site-nav__label {
+  position: relative;
+  z-index: 1;
 }
 
 .site-actions {
@@ -196,6 +219,12 @@
   font-weight: 600;
   letter-spacing: -0.03em;
   color: rgb(var(--ink));
+}
+
+.mobile-menu__group {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
 }
 
 .mobile-menu__arrow {
@@ -474,4 +503,171 @@
 
 .site-footer__marquee-word span {
   color: rgb(var(--accent));
+}
+
+/* --------------------------------------------------------------------------
+   Newsletter
+   -------------------------------------------------------------------------- */
+
+.newsletter__label {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: rgb(var(--muted));
+}
+
+.newsletter__row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .newsletter__row {
+    flex-direction: row;
+  }
+}
+
+.newsletter__input {
+  flex: 1;
+  min-width: 0;
+}
+
+.newsletter__submit {
+  flex-shrink: 0;
+}
+
+.newsletter__error {
+  margin-top: 0.5rem;
+}
+
+.newsletter--done {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid rgb(var(--accent) / 0.3);
+  border-radius: var(--radius-md);
+  background: rgb(var(--accent) / 0.08);
+}
+
+.newsletter__check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: rgb(var(--accent));
+  color: rgb(var(--accent-ink));
+}
+
+.newsletter__title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.newsletter__text {
+  font-size: var(--text-xs);
+  color: rgb(var(--muted));
+}
+
+/* --------------------------------------------------------------------------
+   Marquee
+   -------------------------------------------------------------------------- */
+
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation-name: marquee;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Shared section intro
+   -------------------------------------------------------------------------- */
+
+.section-intro {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-intro {
+    grid-template-columns: repeat(12, 1fr);
+    align-items: end;
+  }
+
+  .section-intro__main {
+    grid-column: span 7;
+  }
+
+  .section-intro__aside {
+    grid-column: 9 / span 4;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+.section-intro__title {
+  color: rgb(var(--ink));
+}
+
+.section-intro__desc {
+  max-width: 38ch;
+  font-size: var(--text-md);
+  line-height: 1.7;
+  color: rgb(var(--muted));
+}
+
+.section-intro__action {
+  display: flex;
+}
+
+.section-intro--center {
+  max-width: 42rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section-intro--center .section-intro__desc {
+  max-width: 34rem;
+  margin: 1rem auto 0;
+}
+
+.section-intro--center .section-intro__action {
+  justify-content: center;
+  margin-top: 1.5rem;
 }

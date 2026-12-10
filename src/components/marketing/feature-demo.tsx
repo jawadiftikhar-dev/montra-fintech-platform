@@ -26,55 +26,55 @@ function Frame({
   className?: string;
 }) {
   return (
-    <div className={`rounded-lg border border-line bg-surface shadow-soft ${className ?? ""}`}>
-      <div className="flex items-center justify-between gap-3 border-b border-line/70 px-4 py-2.5">
-        <span className="flex items-center gap-1.5 text-[0.5625rem] font-semibold uppercase tracking-[0.14em] text-muted">
-          <span className="h-1 w-1 rounded-full bg-accent" aria-hidden />
+    <div className={`feat-demo ${className ?? ""}`}>
+      <div className="feat-demo__head">
+        <span className="feat-demo__label">
+          <span className="feat-demo__label-dot" aria-hidden />
           {label}
         </span>
-        {meta && <span className="text-[0.5625rem] text-muted">{meta}</span>}
+        {meta && <span className="feat-demo__meta">{meta}</span>}
       </div>
-      <div className="p-4">{children}</div>
+      <div className="feat-demo__body">{children}</div>
     </div>
   );
 }
 
 const toneDot = {
-  lime: "bg-chart1",
-  sky: "bg-chart3",
-  violet: "bg-chart5",
-  sand: "bg-chart4",
+  lime: "feat-demo__tone--chart1",
+  sky: "feat-demo__tone--chart3",
+  violet: "feat-demo__tone--chart5",
+  sand: "feat-demo__tone--chart4",
 } as const;
 
 export function FeatureDemo({ variant }: { variant: Feature["demo"] }) {
   if (variant === "overview") {
     return (
       <Frame label="All accounts" meta="4 connected">
-        <div className="flex items-end justify-between">
+        <div className="feat-demo__balance-row">
           <div>
-            <p className="text-[0.5625rem] uppercase tracking-wider text-muted">Available</p>
-            <p className="mt-1 font-display text-2xl font-semibold tracking-[-0.04em] tabular">
+            <p className="feat-demo__eyebrow">Available</p>
+            <p className="feat-demo__balance">
               $128,821.17
             </p>
           </div>
-          <span className="rounded-pill bg-accent/15 px-2 py-0.5 text-[0.5625rem] font-semibold text-accent-text">
+          <span className="feat-demo__delta">
             +2.4%
           </span>
         </div>
-        <div className="mt-2 h-12">
+        <div className="feat-demo__sparkline">
           <Sparkline
             values={[58, 62, 60, 68, 64, 72, 69, 78, 74, 84, 80, 92]}
             height={48}
-            className="h-full w-full"
+            className="feat-demo__sparkline-svg"
             animate={false}
           />
         </div>
-        <ul className="mt-2 divide-y divide-line/60 border-t border-line/60">
+        <ul className="feat-demo__accounts">
           {accounts.slice(0, 3).map((account) => (
-            <li key={account.id} className="flex items-center gap-2.5 py-2">
-              <span className={`h-1.5 w-1.5 rounded-full ${toneDot[account.tone]}`} aria-hidden />
-              <span className="flex-1 truncate text-[0.6875rem]">{account.name}</span>
-              <span className="text-[0.6875rem] font-medium tabular">
+            <li key={account.id} className="feat-demo__account">
+              <span className={`feat-demo__tone ${toneDot[account.tone]}`} aria-hidden />
+              <span className="feat-demo__account-name">{account.name}</span>
+              <span className="feat-demo__account-amount">
                 {formatCurrency(account.balance, true)}
               </span>
             </li>
@@ -87,33 +87,31 @@ export function FeatureDemo({ variant }: { variant: Feature["demo"] }) {
   if (variant === "receipt") {
     return (
       <Frame label="Transactions" meta="December">
-        <div className="flex gap-1.5">
+        <div className="feat-demo__chips">
           {["All", "Dining", "Shopping"].map((chip, index) => (
             <span
               key={chip}
-              className={`rounded-pill px-2 py-1 text-[0.5625rem] font-medium ${
-                index === 0 ? "bg-ink text-bg" : "border border-line text-muted"
-              }`}
+              className={`feat-demo__chip ${index === 0 ? "is-active" : ""}`}
             >
               {chip}
             </span>
           ))}
         </div>
-        <ul className="mt-3 divide-y divide-line/60">
+        <ul className="feat-demo__tx-list">
           {transactions.slice(24, 29).map((tx) => (
-            <li key={tx.id} className="flex items-center gap-2.5 py-2.5">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-raised text-muted">
+            <li key={tx.id} className="feat-demo__tx">
+              <span className="feat-demo__tx-icon">
                 {tx.amount > 0 ? (
-                  <ArrowDownLeft className="h-3 w-3" aria-hidden />
+                  <ArrowDownLeft className="feat-demo__icon" aria-hidden />
                 ) : (
-                  <ArrowUpRight className="h-3 w-3" aria-hidden />
+                  <ArrowUpRight className="feat-demo__icon" aria-hidden />
                 )}
               </span>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-[0.6875rem] font-medium">{tx.merchant}</span>
-                <span className="block text-[0.5625rem] text-muted">{tx.category}</span>
+              <span className="feat-demo__tx-main">
+                <span className="feat-demo__tx-merchant">{tx.merchant}</span>
+                <span className="feat-demo__tx-category">{tx.category}</span>
               </span>
-              <span className={`text-[0.6875rem] font-semibold tabular ${tx.amount > 0 ? "text-positive" : ""}`}>
+              <span className={`feat-demo__tx-amount ${tx.amount > 0 ? "feat-demo__tx-amount--positive" : ""}`}>
                 {tx.amount > 0 ? "+" : "−"}
                 {formatCurrency(Math.abs(tx.amount))}
               </span>
@@ -127,40 +125,36 @@ export function FeatureDemo({ variant }: { variant: Feature["demo"] }) {
   if (variant === "transfer") {
     return (
       <Frame label="New transfer" meta="Secure">
-        <div className="flex items-center gap-2">
+        <div className="feat-demo__people">
           {["MC", "HS", "NW"].map((initials, index) => (
             <span
               key={initials}
-              className={`flex h-7 w-7 items-center justify-center rounded-full border text-[0.5rem] font-bold ${
-                index === 0
-                  ? "border-accent bg-accent text-accent-ink"
-                  : "border-line text-muted"
-              }`}
+              className={`feat-demo__person ${index === 0 ? "is-active" : ""}`}
             >
               {initials}
             </span>
           ))}
-          <span className="flex h-7 w-7 items-center justify-center rounded-full border border-dashed border-line text-[0.625rem] text-muted">
+          <span className="feat-demo__person feat-demo__person--add">
             +
           </span>
         </div>
-        <p className="mt-4 text-[0.5625rem] uppercase tracking-wider text-muted">You send</p>
-        <p className="font-display text-3xl font-semibold tracking-[-0.04em] tabular">$420.00</p>
-        <dl className="mt-3 space-y-1.5 border-t border-line/60 pt-3 text-[0.625rem]">
+        <p className="feat-demo__eyebrow feat-demo__eyebrow--spaced">You send</p>
+        <p className="feat-demo__amount">$420.00</p>
+        <dl className="feat-demo__details">
           {[
             ["Fee", "$0.00"],
             ["Arrives", "Instantly"],
             ["To", "Maya Chen · MONTRA"],
           ].map(([label, value]) => (
-            <div key={label} className="flex items-center justify-between">
-              <dt className="text-muted">{label}</dt>
-              <dd className="font-medium tabular">{value}</dd>
+            <div key={label} className="feat-demo__detail-row">
+              <dt className="feat-demo__detail-label">{label}</dt>
+              <dd className="feat-demo__detail-value">{value}</dd>
             </div>
           ))}
         </dl>
-        <div className="mt-3 flex h-8 items-center justify-center gap-1.5 rounded-pill bg-accent text-[0.625rem] font-semibold text-accent-ink">
+        <div className="feat-demo__action">
           Review transfer
-          <ArrowUpRight className="h-3 w-3" aria-hidden />
+          <ArrowUpRight className="feat-demo__icon" aria-hidden />
         </div>
       </Frame>
     );
@@ -169,35 +163,35 @@ export function FeatureDemo({ variant }: { variant: Feature["demo"] }) {
   if (variant === "card") {
     return (
       <Frame label="Card controls" meta="Virtual · 8871">
-        <div className="relative overflow-hidden rounded-md bg-ink p-4 text-bg">
-          <div className="flex items-center justify-between">
-            <span className="font-display text-[0.625rem] font-bold tracking-[0.16em]">MONTRA</span>
-            <span className="text-[0.5rem] uppercase tracking-wider text-bg/70">Visa</span>
+        <div className="feat-demo__card">
+          <div className="feat-demo__card-top">
+            <span className="feat-demo__card-brand">MONTRA</span>
+            <span className="feat-demo__card-network">Visa</span>
           </div>
-          <p className="mt-8 text-[0.6875rem] tracking-[0.2em] text-bg/80 tabular">
+          <p className="feat-demo__card-number">
             •••• •••• •••• 8871
           </p>
-          <div className="mt-3 flex items-center justify-between text-[0.5rem] uppercase tracking-wider text-bg/70">
+          <div className="feat-demo__card-meta">
             <span>Jordan Ellis</span>
-            <span className="tabular">03/28</span>
+            <span className="feat-demo__tabular">03/28</span>
           </div>
         </div>
-        <div className="mt-3 flex items-center justify-between text-[0.625rem]">
-          <span className="flex items-center gap-1.5 text-muted">
-            <Snowflake className="h-3 w-3" aria-hidden />
+        <div className="feat-demo__control">
+          <span className="feat-demo__control-label">
+            <Snowflake className="feat-demo__icon" aria-hidden />
             Freeze card
           </span>
-          <span className="relative h-4 w-8 rounded-full bg-accent p-0.5" aria-hidden>
-            <span className="absolute right-0.5 top-0.5 h-3 w-3 rounded-full bg-white" />
+          <span className="feat-demo__toggle" aria-hidden>
+            <span className="feat-demo__toggle-thumb" />
           </span>
         </div>
-        <div className="mt-3 border-t border-line/60 pt-3">
-          <div className="flex items-center justify-between text-[0.5625rem]">
-            <span className="text-muted">Monthly limit</span>
-            <span className="font-medium tabular">$312 / $1,500</span>
+        <div className="feat-demo__limit">
+          <div className="feat-demo__limit-row">
+            <span className="feat-demo__limit-label">Monthly limit</span>
+            <span className="feat-demo__limit-value">$312 / $1,500</span>
           </div>
-          <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-raised">
-            <div className="h-full w-[21%] rounded-full bg-accent" />
+          <div className="feat-demo__meter">
+            <div className="feat-demo__meter-fill feat-demo__meter-fill--21" />
           </div>
         </div>
       </Frame>
@@ -208,29 +202,29 @@ export function FeatureDemo({ variant }: { variant: Feature["demo"] }) {
     const max = Math.max(...monthlyCashflow.slice(-6).map((m) => m.income));
     return (
       <Frame label="Cashflow" meta="6 months">
-        <div className="flex items-end justify-between">
+        <div className="feat-demo__chart-head">
           <div>
-            <p className="text-[0.5625rem] uppercase tracking-wider text-muted">Net flow</p>
-            <p className="mt-1 font-display text-2xl font-semibold tracking-[-0.04em] tabular">
+            <p className="feat-demo__eyebrow">Net flow</p>
+            <p className="feat-demo__balance">
               +$3,381
             </p>
           </div>
-          <span className="text-[0.5625rem] font-medium text-positive">41% saved</span>
+          <span className="feat-demo__saved">41% saved</span>
         </div>
-        <div className="mt-5 flex h-28 items-end gap-2">
+        <div className="feat-demo__bars">
           {monthlyCashflow.slice(-6).map((month) => (
-            <div key={month.month} className="flex flex-1 flex-col items-center gap-1">
-              <div className="flex h-24 w-full items-end justify-center gap-[2px]">
+            <div key={month.month} className="feat-demo__bar-col">
+              <div className="feat-demo__bar-pair">
                 <span
-                  className="w-1/2 rounded-t-[2px] bg-accent/75"
+                  className="feat-demo__bar feat-demo__bar--income"
                   style={{ height: `${(month.income / max) * 100}%` }}
                 />
                 <span
-                  className="w-1/2 rounded-t-[2px] bg-chart5/55"
+                  className="feat-demo__bar feat-demo__bar--expense"
                   style={{ height: `${(month.expenses / max) * 100}%` }}
                 />
               </div>
-              <span className="text-[0.5rem] text-muted">{formatMonth(month.month)}</span>
+              <span className="feat-demo__bar-label">{formatMonth(month.month)}</span>
             </div>
           ))}
         </div>
@@ -241,20 +235,20 @@ export function FeatureDemo({ variant }: { variant: Feature["demo"] }) {
   if (variant === "budget") {
     return (
       <Frame label="Budgets" meta="December">
-        <div className="space-y-3.5">
+        <div className="feat-demo__budgets">
           {budgets.slice(0, 4).map((budget) => {
             const pct = Math.round((budget.spent / budget.limit) * 100);
             return (
-              <div key={budget.id}>
-                <div className="flex items-center justify-between text-[0.625rem]">
-                  <span className="font-medium">{budget.name}</span>
-                  <span className={`tabular ${pct > 85 ? "text-negative" : "text-muted"}`}>
+              <div key={budget.id} className="feat-demo__budget">
+                <div className="feat-demo__budget-row">
+                  <span className="feat-demo__budget-name">{budget.name}</span>
+                  <span className={`feat-demo__budget-amount ${pct > 85 ? "feat-demo__budget-amount--over" : ""}`}>
                     {formatCurrency(budget.spent, true)} / {formatCurrency(budget.limit, true)}
                   </span>
                 </div>
-                <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-raised">
+                <div className="feat-demo__meter feat-demo__meter--budget">
                   <div
-                    className={`h-full rounded-full ${pct > 85 ? "bg-negative" : "bg-accent"}`}
+                    className={`feat-demo__meter-fill ${pct > 85 ? "feat-demo__meter-fill--negative" : ""}`}
                     style={{ width: `${Math.min(pct, 100)}%` }}
                   />
                 </div>
@@ -262,9 +256,9 @@ export function FeatureDemo({ variant }: { variant: Feature["demo"] }) {
             );
           })}
         </div>
-        <div className="mt-4 flex items-center justify-between border-t border-line/60 pt-3 text-[0.625rem]">
-          <span className="text-muted">Total remaining</span>
-          <span className="font-semibold tabular">$402.28</span>
+        <div className="feat-demo__total">
+          <span className="feat-demo__total-label">Total remaining</span>
+          <span className="feat-demo__total-value">$402.28</span>
         </div>
       </Frame>
     );
@@ -273,7 +267,7 @@ export function FeatureDemo({ variant }: { variant: Feature["demo"] }) {
   if (variant === "insight") {
     return (
       <Frame label="Weekly insight" meta="3 observations">
-        <div className="space-y-2.5">
+        <div className="feat-demo__insights">
           {[
             {
               title: "Figma renewed at $16/month",
@@ -290,15 +284,13 @@ export function FeatureDemo({ variant }: { variant: Feature["demo"] }) {
           ].map((item, index) => (
             <div
               key={item.title}
-              className={`rounded-md border p-3 ${
-                index === 0 ? "border-accent/30 bg-accent/[0.05]" : "border-line bg-bg/50"
-              }`}
+              className={`feat-demo__insight ${index === 0 ? "feat-demo__insight--flagged" : ""}`}
             >
-              <div className="flex items-start gap-2">
-                <Sparkles className="mt-0.5 h-3 w-3 shrink-0 text-accent-text" aria-hidden />
+              <div className="feat-demo__insight-row">
+                <Sparkles className="feat-demo__insight-icon" aria-hidden />
                 <div>
-                  <p className="text-[0.625rem] font-medium leading-snug">{item.title}</p>
-                  <p className="mt-0.5 text-[0.5625rem] leading-relaxed text-muted">{item.body}</p>
+                  <p className="feat-demo__insight-title">{item.title}</p>
+                  <p className="feat-demo__insight-body">{item.body}</p>
                 </div>
               </div>
             </div>
@@ -310,39 +302,39 @@ export function FeatureDemo({ variant }: { variant: Feature["demo"] }) {
 
   return (
     <Frame label="Workspaces" meta="2 contexts">
-      <div className="grid grid-cols-2 gap-2.5">
+      <div className="feat-demo__workspaces">
         {[
-          { name: "Personal", balance: "$60,730", tone: "bg-chart3" },
-          { name: "Business", balance: "$68,090", tone: "bg-chart5" },
+          { name: "Personal", balance: "$60,730", tone: "feat-demo__tone--chart3" },
+          { name: "Business", balance: "$68,090", tone: "feat-demo__tone--chart5" },
         ].map((context) => (
-          <div key={context.name} className="rounded-md border border-line bg-bg/50 p-3">
-            <div className="flex items-center gap-1.5">
-              <span className={`h-1.5 w-1.5 rounded-full ${context.tone}`} aria-hidden />
-              <span className="text-[0.5625rem] uppercase tracking-wider text-muted">
+          <div key={context.name} className="feat-demo__workspace">
+            <div className="feat-demo__workspace-head">
+              <span className={`feat-demo__tone ${context.tone}`} aria-hidden />
+              <span className="feat-demo__workspace-name">
                 {context.name}
               </span>
             </div>
-            <p className="mt-1.5 font-display text-base font-semibold tabular">
+            <p className="feat-demo__workspace-balance">
               {context.balance}
             </p>
-            <div className="mt-3 space-y-1">
-              <div className="h-1 w-full overflow-hidden rounded-full bg-raised">
-                <div className={`h-full w-2/3 rounded-full ${context.tone}`} />
+            <div className="feat-demo__workspace-bars">
+              <div className="feat-demo__workspace-bar">
+                <div className={`feat-demo__workspace-fill ${context.tone}`} />
               </div>
-              <div className="h-1 w-full overflow-hidden rounded-full bg-raised">
-                <div className="h-full w-1/3 rounded-full bg-accent" />
+              <div className="feat-demo__workspace-bar">
+                <div className="feat-demo__workspace-fill feat-demo__workspace-fill--accent" />
               </div>
             </div>
           </div>
         ))}
       </div>
-      <div className="mt-3 flex items-center justify-between rounded-md border border-line/70 px-3 py-2 text-[0.625rem]">
-        <span className="flex items-center gap-1.5 text-muted">
-          <Lock className="h-3 w-3" aria-hidden />
+      <div className="feat-demo__share">
+        <span className="feat-demo__share-label">
+          <Lock className="feat-demo__icon" aria-hidden />
           Shared with 2 people
         </span>
-        <span className="flex items-center gap-1 font-medium text-positive">
-          <Check className="h-3 w-3" aria-hidden />
+        <span className="feat-demo__share-view">
+          <Check className="feat-demo__icon" aria-hidden />
           View only
         </span>
       </div>

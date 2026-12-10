@@ -15,10 +15,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={toggle}
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       title={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      className={cn(
-        "relative inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-line text-ink transition-colors hover:bg-raised",
-        className,
-      )}
+      className={cn("theme-toggle", className)}
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
@@ -27,13 +24,9 @@ export function ThemeToggle({ className }: { className?: string }) {
           animate={{ y: 0, opacity: 1, rotate: 0 }}
           exit={{ y: -10, opacity: 0, rotate: 30 }}
           transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          className="flex items-center justify-center"
+          style={{ display: "flex", alignItems: "center", justifyContent: "center" }}
         >
-          {isDark ? (
-            <Moon className="h-4 w-4" aria-hidden />
-          ) : (
-            <Sun className="h-4 w-4" aria-hidden />
-          )}
+          {isDark ? <Moon size={16} aria-hidden /> : <Sun size={16} aria-hidden />}
         </motion.span>
       </AnimatePresence>
     </button>

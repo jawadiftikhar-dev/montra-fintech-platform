@@ -38,16 +38,16 @@ export function FeaturesIndexNav({
   );
 
   return (
-    <nav aria-label="Feature index" className="lg:sticky lg:top-28">
-      <div className="flex items-center justify-between border-b border-line pb-3">
-        <span className="text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-muted">
+    <nav aria-label="Feature index" className="feat-index-nav">
+      <div className="feat-index-nav__head">
+        <span className="feat-index-nav__label">
           Index
         </span>
-        <span className="text-[0.625rem] tabular text-muted">
+        <span className="feat-index-nav__count">
           {String(activeIndex + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
         </span>
       </div>
-      <ol className="mt-2 hidden lg:block">
+      <ol className="feat-index-nav__list">
         {items.map((item, index) => {
           const isActive = item.slug === active;
           return (
@@ -55,34 +55,31 @@ export function FeaturesIndexNav({
               <a
                 href={`#${item.slug}`}
                 className={cn(
-                  "group flex items-baseline gap-3 border-b border-line/60 py-2.5 text-[0.8125rem] transition-colors",
-                  isActive ? "text-ink" : "text-muted hover:text-ink",
+                  "feat-index-nav__link",
+                  isActive ? "is-active" : "",
                 )}
               >
-                <span className="text-[0.5625rem] tabular text-muted">
+                <span className="feat-index-nav__num">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="flex-1 leading-snug">{item.name}</span>
+                <span className="feat-index-nav__name">{item.name}</span>
                 <span
                   aria-hidden
-                  className={cn(
-                    "h-1 w-1 rounded-full transition-colors",
-                    isActive ? "bg-accent" : "bg-transparent group-hover:bg-line",
-                  )}
+                  className="feat-index-nav__dot"
                 />
               </a>
             </li>
           );
         })}
       </ol>
-      <div className="mt-5 hidden rounded-md border border-line bg-surface p-4 lg:block">
-        <p className="text-[0.6875rem] font-semibold">See it in the app</p>
-        <p className="mt-1 text-[0.6875rem] leading-relaxed text-muted">
+      <div className="feat-index-nav__promo">
+        <p className="feat-index-nav__promo-title">See it in the app</p>
+        <p className="feat-index-nav__promo-text">
           Every feature here exists in the dashboard demo.
         </p>
         <Link
           href="/dashboard"
-          className="mt-3 inline-flex text-[0.6875rem] font-medium text-ink underline decoration-accent underline-offset-4"
+          className="feat-index-nav__promo-link"
         >
           Open the dashboard
         </Link>

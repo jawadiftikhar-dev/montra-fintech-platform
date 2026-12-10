@@ -32,12 +32,12 @@ import { downloadCsv } from "@/lib/download";
 const totalSpent = spendingByCategory.reduce((sum, item) => sum + item.value, 0);
 const dining = budgets.find((budget) => budget.category === "Dining");
 const legendTones = [
-  "bg-chart3",
-  "bg-chart5",
-  "bg-chart1",
-  "bg-chart4",
-  "bg-chart6",
-  "bg-chart2",
+  "dash-dot--chart3",
+  "dash-dot--chart5",
+  "dash-dot--chart1",
+  "dash-dot--chart4",
+  "dash-dot--chart6",
+  "dash-dot--chart2",
 ];
 
 export default function AnalyticsPage() {
@@ -81,7 +81,7 @@ export default function AnalyticsPage() {
   }
 
   return (
-    <div>
+    <div className="dash-analytics">
       <PageHeader
         eyebrow="Answers, not more charts"
         title="Analytics"
@@ -98,67 +98,65 @@ export default function AnalyticsPage() {
               onChange={setRange}
             />
             <Button variant="outline" size="sm" onClick={exportReport}>
-              <Download className="h-3.5 w-3.5" aria-hidden />
+              <Download className="dash-btn-icon" aria-hidden />
               Export
             </Button>
           </>
         }
       />
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="dash-stat-grid">
         {[
           {
             label: "Income",
             value: formatCurrency(income, true),
             note: `${data.length} months`,
             icon: ArrowDownLeft,
-            tone: "text-positive",
+            tone: "dash-tone--positive",
           },
           {
             label: "Expenses",
             value: formatCurrency(expenses, true),
             note: `Avg ${formatCurrency(avgSpend, true)} / month`,
             icon: ArrowUpRight,
-            tone: "text-ink",
+            tone: "dash-tone--ink",
           },
           {
             label: "Net flow",
             value: formatCurrency(net, true),
             note: "Saved, not spent",
             icon: TrendingUp,
-            tone: "text-positive",
+            tone: "dash-tone--positive",
           },
           {
             label: "Savings rate",
             value: `${savingsRate}%`,
             note: "of income kept",
             icon: Sparkles,
-            tone: "text-accent-text",
+            tone: "dash-tone--accent",
           },
         ].map((item) => (
-          <div key={item.label} className="rounded-lg border border-line bg-surface p-5">
-            <div className="flex items-center justify-between">
-              <p className="text-[0.625rem] font-medium uppercase tracking-[0.1em] text-muted">
-                {item.label}
-              </p>
-              <item.icon className={`h-3.5 w-3.5 ${item.tone}`} aria-hidden />
+          <div key={item.label} className="dash-stat">
+            <div className="dash-stat__head">
+              <p className="dash-stat__label">{item.label}</p>
+              <item.icon className={`dash-stat__icon ${item.tone}`} aria-hidden />
             </div>
-            <p className={`mt-2.5 font-display text-2xl font-semibold tracking-[-0.04em] tabular ${item.tone}`}>
+            <p className={`dash-stat__value tabular ${item.tone}`}>
               {item.value}
             </p>
-            <p className="mt-1 text-[0.625rem] text-muted">{item.note}</p>
+            <p className="dash-stat__note">{item.note}</p>
           </div>
         ))}
       </div>
 
-      <div className="mt-3 grid gap-3 xl:grid-cols-12">
-        <section className="rounded-lg border border-line bg-surface p-5 xl:col-span-8">
-          <div className="flex flex-wrap items-start justify-between gap-3">
+      <div className="dash-analytics__row">
+        <section className="dash-card dash-card--pad dash-span-8">
+          <div className="dash-card__row">
             <div>
-              <h2 className="font-display text-sm font-semibold tracking-tight">
+              <h2 className="dash-card__title">
                 {view === "bars" ? "Income vs expenses" : "Cashflow trend"}
               </h2>
-              <p className="mt-0.5 text-[0.6875rem] text-muted">
+              <p className="dash-card__desc">
                 {range === "6m" ? "Last 6 months" : "Last 12 months"} ·{" "}
                 {formatCurrency(net, true)} net
               </p>
@@ -173,33 +171,33 @@ export default function AnalyticsPage() {
               onChange={setView}
             />
           </div>
-          <div className="mt-5">
+          <div className="dash-chart">
             {view === "bars" ? (
               <MonthlyBars data={data} height={300} />
             ) : (
               <CashflowChart data={data} height={300} />
             )}
           </div>
-          <div className="mt-3 flex flex-wrap items-center gap-4 border-t border-line pt-3 text-[0.625rem] text-muted">
-            <span className="flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
+          <div className="dash-legend">
+            <span className="dash-legend__item">
+              <span className="dash-legend__dot dash-legend__dot--accent" aria-hidden />
               Income
             </span>
-            <span className="flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-chart6" aria-hidden />
+            <span className="dash-legend__item">
+              <span className="dash-legend__dot dash-legend__dot--chart6" aria-hidden />
               Expenses
             </span>
-            <span className="ml-auto tabular">Net {formatCurrency(net, true)}</span>
+            <span className="dash-legend__stamp tabular">
+              Net {formatCurrency(net, true)}
+            </span>
           </div>
         </section>
 
-        <section className="rounded-lg border border-line bg-surface p-5 xl:col-span-4">
-          <div className="flex items-start justify-between">
+        <section className="dash-card dash-card--pad dash-span-4">
+          <div className="dash-card__row">
             <div>
-              <h2 className="font-display text-sm font-semibold tracking-tight">
-                Spending mix
-              </h2>
-              <p className="mt-0.5 text-[0.6875rem] text-muted">December 2026</p>
+              <h2 className="dash-card__title">Spending mix</h2>
+              <p className="dash-card__desc">December 2026</p>
             </div>
             <Badge variant="outline">6 groups</Badge>
           </div>
@@ -208,14 +206,14 @@ export default function AnalyticsPage() {
             height={196}
             centerLabel="Spent"
             centerValue={formatCurrency(totalSpent, true)}
-            className="mt-4"
+            className="dash-donut"
           />
-          <ul className="mt-3 space-y-2 border-t border-line pt-4">
+          <ul className="dash-spend-list">
             {spendingByCategory.map((item, index) => (
-              <li key={item.category} className="flex items-center gap-2 text-[0.6875rem]">
-                <span className={`h-1.5 w-1.5 rounded-full ${legendTones[index]}`} aria-hidden />
-                <span className="text-muted">{item.category}</span>
-                <span className="ml-auto font-medium tabular">
+              <li key={item.category} className="dash-spend-list__item">
+                <span className={`dash-dot ${legendTones[index]}`} aria-hidden />
+                <span className="dash-spend-list__name">{item.category}</span>
+                <span className="dash-spend-list__value tabular">
                   {formatCurrency(item.value, true)}
                 </span>
               </li>
@@ -224,11 +222,11 @@ export default function AnalyticsPage() {
         </section>
       </div>
 
-      <div className="mt-3 rounded-md border border-accent/25 bg-accent/[0.06] px-4 py-3">
-        <p className="flex items-start gap-2 text-[0.75rem] leading-relaxed">
-          <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-text" aria-hidden />
+      <div className="dash-insight">
+        <p className="dash-insight__text">
+          <Sparkles className="dash-insight__icon" aria-hidden />
           <span>
-            <span className="font-medium">
+            <span className="dash-insight__strong">
               Dining is {dining ? Math.round((dining.spent / dining.limit) * 100) : 0}% of its budget
             </span>{" "}
             with 21 days left this month. At the current pace it will run $38
@@ -237,24 +235,22 @@ export default function AnalyticsPage() {
         </p>
       </div>
 
-      <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-        <section className="rounded-lg border border-line bg-surface p-5">
-          <h2 className="font-display text-sm font-semibold tracking-tight">
-            Top merchants
-          </h2>
-          <p className="mt-0.5 text-[0.6875rem] text-muted">By December spend</p>
-          <ul className="mt-4 space-y-3.5">
+      <div className="dash-analytics__grid">
+        <section className="dash-card dash-card--pad">
+          <h2 className="dash-card__title">Top merchants</h2>
+          <p className="dash-card__desc">By December spend</p>
+          <ul className="dash-merchant-list">
             {topMerchants.map((merchant) => (
               <li key={merchant.name}>
-                <div className="flex items-baseline justify-between text-[0.6875rem]">
-                  <span className="font-medium">{merchant.name}</span>
-                  <span className="tabular text-muted">
+                <div className="dash-merchant__head">
+                  <span className="dash-merchant__name">{merchant.name}</span>
+                  <span className="dash-merchant__value tabular">
                     {formatCurrency(merchant.amount, true)}
                   </span>
                 </div>
-                <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-raised">
+                <div className="dash-merchant__track">
                   <div
-                    className="h-full rounded-full bg-accent/70"
+                    className="dash-merchant__bar"
                     style={{ width: `${(merchant.amount / maxMerchant) * 100}%` }}
                   />
                 </div>
@@ -263,40 +259,33 @@ export default function AnalyticsPage() {
           </ul>
         </section>
 
-        <section className="rounded-lg border border-line bg-surface p-5">
-          <h2 className="font-display text-sm font-semibold tracking-tight">
-            Weekly rhythm
-          </h2>
-          <p className="mt-0.5 text-[0.6875rem] text-muted">Spend per week, last 5</p>
-          <WeeklyBars data={weeklySpend} height={190} className="mt-5" />
-          <p className="mt-2 text-[0.5625rem] text-muted">
+        <section className="dash-card dash-card--pad">
+          <h2 className="dash-card__title">Weekly rhythm</h2>
+          <p className="dash-card__desc">Spend per week, last 5</p>
+          <WeeklyBars data={weeklySpend} height={190} className="dash-weekly__chart" />
+          <p className="dash-weekly__note">
             Lowest week: Dec 9 · highest: Nov 18
           </p>
         </section>
 
-        <section className="rounded-lg border border-line bg-surface p-5 md:col-span-2 xl:col-span-1">
-          <h2 className="font-display text-sm font-semibold tracking-tight">
-            This month, in words
-          </h2>
-          <p className="mt-0.5 text-[0.6875rem] text-muted">Three plain observations</p>
-          <ul className="mt-4 space-y-3">
+        <section className="dash-card dash-card--pad dash-analytics__wide">
+          <h2 className="dash-card__title">This month, in words</h2>
+          <p className="dash-card__desc">Three plain observations</p>
+          <ul className="dash-words">
             {[
               "Housing is 43% of spend, the same as last month.",
               "Subscriptions rose $4 after the Figma renewal.",
               "You saved 41% of income, up from 34% in November.",
             ].map((line, index) => (
-              <li
-                key={line}
-                className="flex gap-2.5 border-b border-line/60 pb-3 text-[0.6875rem] leading-relaxed text-ink/80 last:border-0 last:pb-0"
-              >
-                <span className="text-[0.5625rem] tabular text-muted" aria-hidden>
+              <li key={line} className="dash-words__item">
+                <span className="dash-words__index tabular" aria-hidden>
                   0{index + 1}
                 </span>
                 {line}
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-[0.5625rem] leading-relaxed text-muted">
+          <p className="dash-words__note">
             Derived from the sample ledger in this demo.
           </p>
         </section>

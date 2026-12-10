@@ -59,56 +59,53 @@ const milestones = [
 export default function AboutPage() {
   return (
     <>
-      <section className="relative overflow-hidden pb-10 pt-32 sm:pt-36 lg:pt-40">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="ledger-grid absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_70%_60%_at_40%_0%,black_20%,transparent_75%)]" />
-          <div className="absolute -right-32 top-10 h-[26rem] w-[26rem] rounded-full bg-accent/[0.08] blur-[100px]" />
+      <section className="about-hero">
+        <div aria-hidden className="about-hero__backdrop">
+          <div className="about-hero__grid" />
+          <div className="about-hero__glow" />
         </div>
         <div className="shell">
-          <div className="flex items-center gap-3 text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-muted">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
+          <div className="about-hero__eyebrow">
+            <span className="about-hero__eyebrow-dot" aria-hidden />
             About MONTRA
           </div>
-          <h1 className="mt-6 max-w-4xl text-display-lg sm:text-display-xl">
+          <h1 className="about-hero__title display-lg">
             We&apos;re building the
-            <span className="text-muted"> calm layer </span>
+            <span className="about-hero__title-muted"> calm layer </span>
             of money.
           </h1>
-          <div className="mt-10 grid gap-8 border-t border-line pt-8 md:grid-cols-12">
-            <p className="md:col-span-5 md:col-start-8 text-[0.9375rem] leading-relaxed text-muted">
+          <div className="about-hero__ledger-row">
+            <p className="about-hero__lede">
               MONTRA is a digital banking workspace for people who are tired of
               maintaining tools instead of understanding their money. One
               place for accounts, cards, budgets, payments and the business
               next to your life.
             </p>
           </div>
-          <dl className="mt-12 grid grid-cols-2 border-y border-line md:grid-cols-4 md:divide-x md:divide-line">
-            {facts.map((fact, index) => (
-              <div
-                key={fact.label}
-                className={`py-5 md:px-6 ${index === 0 ? "md:pl-0" : ""} ${index > 1 ? "border-t border-line md:border-t-0" : ""} ${index % 2 === 1 ? "pl-5 md:pl-6" : ""}`}
-              >
-                <dt className="text-[0.625rem] font-medium uppercase tracking-[0.14em] text-muted">
+          <dl className="about-hero__facts">
+            {facts.map((fact) => (
+              <div key={fact.label} className="about-hero__fact">
+                <dt className="about-hero__fact-label">
                   {fact.label}
                 </dt>
-                <dd className="mt-1.5 font-display text-[0.9375rem] font-semibold tracking-tight">
+                <dd className="about-hero__fact-value">
                   {fact.value}
                 </dd>
               </div>
             ))}
           </dl>
 
-          <Reveal className="mt-10">
-            <figure className="overflow-hidden rounded-xl border border-line bg-surface">
+          <Reveal className="about-hero__media-reveal">
+            <figure className="about-hero__figure">
               <Image
                 src="/images/about-studio.jpg"
                 alt="A quiet studio workspace with a desk, computer and daylight"
                 width={960}
                 height={640}
                 priority
-                className="h-[18rem] w-full object-cover md:h-[26rem]"
+                className="about-hero__image"
               />
-              <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-4 py-2.5 text-[0.625rem] text-muted">
+              <figcaption className="about-hero__caption">
                 <span>The studio, in a rare moment of tidiness.</span>
                 <span className="tabular">San Francisco · 2026</span>
               </figcaption>
@@ -117,16 +114,16 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="shell grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <h2 className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-muted">
+      <section className="section about-story">
+        <div className="shell about-story__grid">
+          <div className="about-story__aside">
+            <h2 className="about-story__label">
               Our story
             </h2>
           </div>
-          <div className="md:col-span-7 md:col-start-6">
+          <div className="about-story__body">
             <Reveal>
-              <p className="text-[1.0625rem] leading-[1.8] text-ink/85 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:font-display first-letter:text-[3.5rem] first-letter:font-semibold first-letter:leading-[0.8] first-letter:tracking-[-0.04em] first-letter:text-ink">
+              <p className="about-story__text about-story__text--lead">
                 MONTRA began with a small, specific frustration: the money tools
                 we used made us feel less informed than the bank statements
                 they were supposed to replace. Every app had its own version of
@@ -135,7 +132,7 @@ export default function AboutPage() {
               </p>
             </Reveal>
             <Reveal delay={0.05}>
-              <p className="mt-6 text-[1.0625rem] leading-[1.8] text-ink/85">
+              <p className="about-story__text">
                 So we started from the opposite end: what would a financial
                 workspace look like if it respected your attention? Fewer
                 charts, more answers. Pending activity included, not hidden. A
@@ -144,7 +141,7 @@ export default function AboutPage() {
               </p>
             </Reveal>
             <Reveal delay={0.1}>
-              <p className="mt-6 text-[1.0625rem] leading-[1.8] text-ink/85">
+              <p className="about-story__text">
                 Today that idea is a full product concept: a marketing site, an
                 interactive dashboard and a design system built around
                 legibility. We are still the same six people arguing about the
@@ -155,54 +152,54 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section pt-0">
-        <div className="shell grid gap-3 md:grid-cols-2">
-          <Reveal className="h-full">
-            <div className="flex h-full flex-col justify-between rounded-xl bg-accent p-8 text-accent-ink md:p-10">
-              <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-accent-ink/80">
+      <section className="section about-mission">
+        <div className="shell about-mission__grid">
+          <Reveal className="about-mission__cell">
+            <div className="about-mission__panel about-mission__panel--accent">
+              <span className="about-mission__eyebrow">
                 Mission
               </span>
-              <p className="mt-16 max-w-sm font-display text-2xl font-semibold leading-[1.15] tracking-[-0.03em] md:text-[1.9rem]">
+              <p className="about-mission__statement">
                 Make the state of your money obvious in under ten seconds.
               </p>
-              <ArrowUpRight className="mt-8 h-6 w-6 text-accent-ink/80" aria-hidden />
+              <ArrowUpRight className="about-icon about-icon--lg about-mission__icon" aria-hidden />
             </div>
           </Reveal>
-          <Reveal delay={0.08} className="h-full">
-            <div className="flex h-full flex-col justify-between rounded-xl border border-line bg-surface p-8 md:p-10">
-              <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-muted">
+          <Reveal delay={0.08} className="about-mission__cell">
+            <div className="about-mission__panel">
+              <span className="about-mission__eyebrow">
                 Vision
               </span>
-              <p className="mt-16 max-w-sm font-display text-2xl font-semibold leading-[1.15] tracking-[-0.03em] md:text-[1.9rem]">
+              <p className="about-mission__statement">
                 Financial software that feels like a good ledger, not a slot
                 machine.
               </p>
-              <ArrowUpRight className="mt-8 h-6 w-6 text-muted" aria-hidden />
+              <ArrowUpRight className="about-icon about-icon--lg about-mission__icon" aria-hidden />
             </div>
           </Reveal>
         </div>
       </section>
 
-      <section className="section border-t border-line">
+      <section className="section about-values">
         <div className="shell">
-          <div className="grid gap-6 md:grid-cols-12 md:items-end">
-            <h2 className="text-display-md md:col-span-7">What we optimise for.</h2>
-            <p className="md:col-span-4 md:col-start-9 text-sm leading-relaxed text-muted">
+          <div className="about-values__head">
+            <h2 className="about-values__title display-md">What we optimise for.</h2>
+            <p className="about-values__desc">
               Four values that actually settle arguments inside the studio.
             </p>
           </div>
-          <Stagger className="mt-10 grid gap-x-8 gap-y-0 md:mt-14 md:grid-cols-2">
+          <Stagger className="about-values__grid">
             {values.map((value, index) => (
               <StaggerItem key={value.title}>
-                <div className="flex gap-5 border-t border-line py-7">
-                  <span className="font-display text-xs font-semibold tabular text-muted">
+                <div className="about-values__item">
+                  <span className="about-values__index tabular">
                     0{index + 1}
                   </span>
-                  <div>
-                    <h3 className="font-display text-lg font-semibold tracking-tight">
+                  <div className="about-values__content">
+                    <h3 className="about-values__name">
                       {value.title}
                     </h3>
-                    <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">
+                    <p className="about-values__body">
                       {value.body}
                     </p>
                   </div>
@@ -213,30 +210,30 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section border-t border-line bg-surface/40">
+      <section className="section about-team">
         <div className="shell">
-          <div className="grid gap-6 md:grid-cols-12 md:items-end">
-            <h2 className="text-display-md md:col-span-7">Six people, one ledger.</h2>
-            <p className="md:col-span-4 md:col-start-9 text-sm leading-relaxed text-muted">
+          <div className="about-team__head">
+            <h2 className="about-team__title display-md">Six people, one ledger.</h2>
+            <p className="about-team__desc">
               Small by design. Every person here talks to the people using the
               product.
             </p>
           </div>
-          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="about-team__grid">
             {team.map((person, index) => (
               <Reveal key={person.name} delay={(index % 3) * 0.05}>
-                <article className="group flex h-full flex-col rounded-lg border border-line bg-surface p-5 transition-colors hover:border-ink/20">
-                  <div className="flex items-start justify-between">
+                <article className="about-team__card">
+                  <div className="about-team__card-top">
                     <Avatar name={person.name} size="lg" tone={index === 0 ? "accent" : "neutral"} />
-                    <span className="text-[0.625rem] tabular text-muted">
+                    <span className="about-team__index tabular">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
-                  <h3 className="mt-6 font-display text-[0.9375rem] font-semibold tracking-tight">
+                  <h3 className="about-team__name">
                     {person.name}
                   </h3>
-                  <p className="text-xs text-muted">{person.role}</p>
-                  <p className="mt-3 text-[0.8125rem] leading-relaxed text-muted">
+                  <p className="about-team__role">{person.role}</p>
+                  <p className="about-team__note">
                     {person.note}
                   </p>
                 </article>
@@ -246,36 +243,36 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="shell grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <h2 className="text-display-md md:sticky md:top-28">Milestones.</h2>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
+      <section className="section about-milestones">
+        <div className="shell about-milestones__grid">
+          <div className="about-milestones__aside">
+            <h2 className="about-milestones__title display-md">Milestones.</h2>
+            <p className="about-milestones__desc">
               Not a hockey-stick story. A record of what we got less wrong
               each year.
             </p>
           </div>
-          <div className="md:col-span-7 md:col-start-6">
-            <ol className="border-l border-line">
+          <div className="about-milestones__body">
+            <ol className="about-milestones__list">
               {milestones.map((milestone, index) => (
-                <li key={milestone.year} className="relative pb-10 pl-7 last:pb-0">
+                <li key={milestone.year} className="about-milestones__item">
                   <span
                     aria-hidden
-                    className={`absolute -left-[5px] top-1.5 h-[9px] w-[9px] rounded-full border-2 ${
+                    className={
                       index === milestones.length - 1
-                        ? "border-accent bg-accent"
-                        : "border-line bg-bg"
-                    }`}
+                        ? "about-milestones__dot is-last"
+                        : "about-milestones__dot"
+                    }
                   />
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-display text-sm font-semibold tabular text-accent-text">
+                  <div className="about-milestones__row">
+                    <span className="about-milestones__year tabular">
                       {milestone.year}
                     </span>
-                    <h3 className="font-display text-lg font-semibold tracking-tight">
+                    <h3 className="about-milestones__name">
                       {milestone.title}
                     </h3>
                   </div>
-                  <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">
+                  <p className="about-milestones__text">
                     {milestone.body}
                   </p>
                 </li>
@@ -285,31 +282,31 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="pb-16 md:pb-24">
+      <section className="about-cta">
         <div className="shell">
-          <div className="flex flex-col items-start justify-between gap-6 rounded-xl border border-line bg-surface p-8 md:flex-row md:items-center md:p-10">
-            <div>
-              <h2 className="font-display text-xl font-semibold tracking-tight md:text-2xl">
+          <div className="about-cta__panel">
+            <div className="about-cta__copy">
+              <h2 className="about-cta__title">
                 Want the longer version?
               </h2>
-              <p className="mt-1.5 text-sm text-muted">
+              <p className="about-cta__desc">
                 Read the product thinking, or come ask us directly.
               </p>
             </div>
-            <div className="flex flex-wrap gap-2.5">
+            <div className="about-cta__actions">
               <Link
                 href="/blog"
                 className={buttonStyles({ variant: "outline", size: "md" })}
               >
                 Read the blog
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                <ArrowRight className="about-icon about-icon--sm" aria-hidden />
               </Link>
               <Link
                 href="/contact"
                 className={buttonStyles({ variant: "accent", size: "md" })}
               >
                 Talk to us
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                <ArrowUpRight className="about-icon about-icon--sm" aria-hidden />
               </Link>
             </div>
           </div>

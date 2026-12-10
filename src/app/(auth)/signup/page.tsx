@@ -16,38 +16,38 @@ const steps = [
 
 export default function SignupPage() {
   return (
-    <section className="shell flex flex-1 items-center py-8 md:py-12">
-      <div className="grid w-full gap-8 lg:grid-cols-12">
-        <div className="hidden lg:col-span-5 lg:block">
-          <div className="relative flex h-full min-h-[34rem] flex-col justify-between overflow-hidden rounded-xl bg-accent p-9 text-accent-ink xl:p-11">
-            <div aria-hidden className="pointer-events-none absolute inset-0">
-              <div className="absolute -bottom-28 -left-20 h-80 w-80 rounded-full border border-accent-ink/10" />
-              <div className="absolute -bottom-16 -left-8 h-52 w-52 rounded-full border border-accent-ink/10" />
-              <span className="absolute right-6 top-1/2 select-none font-display text-[12rem] font-extrabold leading-none tracking-[-0.08em] text-accent-ink/[0.06]">
+    <section className="auth-page shell">
+      <div className="auth-split auth-split--signup">
+        <div className="auth-split__aside">
+          <div className="auth-brand auth-brand--accent">
+            <div aria-hidden className="auth-brand__decor">
+              <div className="auth-brand__ring auth-brand__ring--outer" />
+              <div className="auth-brand__ring auth-brand__ring--mid" />
+              <span className="auth-brand__monogram">
                 M
               </span>
             </div>
 
-            <p className="relative flex items-center gap-2 text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-accent-ink/80">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent-ink/60" aria-hidden />
+            <p className="auth-brand__kicker">
+              <span className="auth-brand__dot" aria-hidden />
               Three minutes, honestly
             </p>
 
-            <div className="relative">
-              <h2 className="max-w-xs font-display text-[1.9rem] font-semibold leading-[1.1] tracking-[-0.035em]">
+            <div className="auth-brand__quote-wrap">
+              <h2 className="auth-brand__title">
                 A clearer view,
                 <br />
                 in three steps.
               </h2>
-              <ol className="mt-8 space-y-5">
+              <ol className="auth-brand__steps">
                 {steps.map((step, index) => (
-                  <li key={step.title} className="flex gap-4">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-accent-ink/25 text-[0.625rem] font-semibold tabular">
+                  <li key={step.title} className="auth-brand__step">
+                    <span className="auth-brand__step-num tabular">
                       {index + 1}
                     </span>
                     <div>
-                      <p className="text-[0.8125rem] font-semibold">{step.title}</p>
-                      <p className="mt-0.5 max-w-[15rem] text-xs leading-relaxed text-accent-ink/85">
+                      <p className="auth-brand__step-title">{step.title}</p>
+                      <p className="auth-brand__step-body">
                         {step.body}
                       </p>
                     </div>
@@ -56,13 +56,13 @@ export default function SignupPage() {
               </ol>
             </div>
 
-            <p className="relative border-t border-accent-ink/15 pt-4 text-[0.625rem] text-accent-ink/80">
+            <p className="auth-brand__footnote">
               No card required · Demo workspace available · Cancel nothing
             </p>
           </div>
         </div>
 
-        <div className="flex items-center justify-center lg:col-span-6 lg:col-start-7">
+        <div className="auth-split__form">
           <SignupForm />
         </div>
       </div>

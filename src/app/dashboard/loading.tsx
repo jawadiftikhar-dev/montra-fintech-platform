@@ -2,30 +2,30 @@ import { Skeleton, ChartSkeleton } from "@/components/ui/skeleton";
 
 export default function DashboardLoading() {
   return (
-    <div aria-busy="true" aria-label="Loading dashboard">
-      <div className="flex flex-col gap-4 pb-6 md:flex-row md:items-end md:justify-between">
-        <div>
-          <Skeleton className="h-2.5 w-28" />
-          <Skeleton className="mt-3 h-7 w-64 max-w-full" />
-          <Skeleton className="mt-2 h-3 w-80 max-w-full" />
+    <div aria-busy="true" aria-label="Loading dashboard" className="dash-loading">
+      <div className="dash-loading__head">
+        <div className="dash-loading__intro">
+          <Skeleton className="dash-loading__eyebrow" />
+          <Skeleton className="dash-loading__title" />
+          <Skeleton className="dash-loading__desc" />
         </div>
-        <Skeleton className="h-9 w-32 rounded-pill" />
+        <Skeleton className="dash-loading__action" />
       </div>
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="dash-loading__stats">
         {Array.from({ length: 4 }).map((_, index) => (
-          <Skeleton key={index} className="h-[7.5rem] rounded-lg" />
+          <Skeleton key={index} className="dash-loading__stat" />
         ))}
       </div>
-      <div className="mt-3 grid gap-3 xl:grid-cols-12">
-        <div className="rounded-lg border border-line bg-surface p-5 xl:col-span-8">
-          <Skeleton className="h-3 w-24" />
-          <ChartSkeleton className="mt-6 h-52" />
+      <div className="dash-loading__row">
+        <div className="dash-loading__panel">
+          <Skeleton className="dash-loading__chart-label" />
+          <ChartSkeleton className="dash-loading__chart" />
         </div>
-        <Skeleton className="h-[19rem] rounded-lg xl:col-span-4" />
+        <Skeleton className="dash-loading__side" />
       </div>
-      <div className="mt-3 grid gap-3 xl:grid-cols-12">
-        <Skeleton className="h-64 rounded-lg xl:col-span-7" />
-        <Skeleton className="h-64 rounded-lg xl:col-span-5" />
+      <div className="dash-loading__row">
+        <Skeleton className="dash-loading__table" />
+        <Skeleton className="dash-loading__donut" />
       </div>
     </div>
   );

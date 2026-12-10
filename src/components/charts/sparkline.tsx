@@ -73,7 +73,7 @@ export function Sparkline({
           ? {
               pathLength: 1,
               strokeDasharray: 1,
-              className: "animate-draw-line",
+              className: "sparkline__line",
             }
           : {})}
       />

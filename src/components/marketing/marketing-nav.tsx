@@ -3,16 +3,15 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  AnimatePresence,
-  motion,
-} from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Github, Menu, X } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { buttonStyles } from "@/components/ui/button";
 import { marketingNav, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
+
+const MENU_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function MarketingNav() {
   const pathname = usePathname();
@@ -47,22 +46,12 @@ export function MarketingNav() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50">
-        <div className="shell pt-3 md:pt-4">
-          <div
-            className={cn(
-              "relative flex h-14 items-center justify-between gap-3 rounded-pill border px-2.5 transition-[background-color,border-color,box-shadow] duration-500 md:px-3",
-              scrolled
-                ? "border-line bg-bg/80 shadow-soft backdrop-blur-xl"
-                : "border-transparent bg-transparent",
-            )}
-          >
-            <Logo className="pl-1.5" markClassName="h-7 w-7" />
+      <header className={cn("site-header", scrolled && "is-scrolled")}>
+        <div className="shell">
+          <div className="site-header__bar">
+            <Logo markClassName="logo__mark--sm" />
 
-            <nav
-              aria-label="Primary"
-              className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-0.5 rounded-pill p-1 lg:flex"
-            >
+            <nav aria-label="Primary" className="site-nav">
               {marketingNav.map((item) => {
                 const active = isActive(item.href);
                 return (
@@ -70,40 +59,34 @@ export function MarketingNav() {
                     key={item.href}
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "relative rounded-pill px-3.5 py-1.5 text-[0.8125rem] font-medium transition-colors duration-200",
-                      active ? "text-ink" : "text-muted hover:text-ink",
-                    )}
+                    className={cn("site-nav__link", active && "is-active")}
                   >
                     {active && (
                       <motion.span
                         layoutId="nav-active-pill"
-                        className="absolute inset-0 rounded-pill bg-raised"
+                        className="site-nav__indicator"
                         transition={{ type: "spring", stiffness: 420, damping: 36 }}
                       />
                     )}
-                    <span className="relative z-10">{item.label}</span>
+                    <span className="site-nav__label">{item.label}</span>
                   </Link>
                 );
               })}
             </nav>
 
-            <div className="flex items-center gap-1.5">
+            <div className="site-actions">
               <a
                 href={site.githubRepo}
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="Download MONTRA source on GitHub"
                 title="Download the source on GitHub"
-                className="hidden h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition-colors hover:bg-raised sm:inline-flex"
+                className="icon-btn site-actions__github"
               >
-                <Github className="h-4 w-4" aria-hidden />
+                <Github size={16} aria-hidden />
               </a>
               <ThemeToggle />
-              <Link
-                href="/login"
-                className="hidden rounded-pill px-3 py-2 text-[0.8125rem] font-medium text-muted transition-colors hover:text-ink sm:inline-flex"
-              >
+              <Link href="/login" className="site-actions__signin">
                 Sign in
               </Link>
               <Link
@@ -111,19 +94,19 @@ export function MarketingNav() {
                 className={buttonStyles({
                   variant: "accent",
                   size: "sm",
-                  className: "hidden pr-3 sm:inline-flex",
+                  className: "site-actions__cta",
                 })}
               >
                 Open account
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                <ArrowUpRight size={14} aria-hidden />
               </Link>
               <button
                 type="button"
                 onClick={() => setOpen(true)}
                 aria-label="Open menu"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition-colors hover:bg-raised lg:hidden"
+                className="icon-btn site-menu-btn"
               >
-                <Menu className="h-4 w-4" />
+                <Menu size={16} aria-hidden />
               </button>
             </div>
           </div>
@@ -141,25 +124,22 @@ export function MarketingNav() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-[70] flex flex-col bg-bg lg:hidden"
+            className="mobile-menu"
           >
-            <div className="shell flex h-[4.75rem] items-center justify-between">
+            <div className="shell mobile-menu__head">
               <Logo />
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close menu"
                 autoFocus
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink transition-colors hover:bg-raised"
+                className="icon-btn"
               >
-                <X className="h-4 w-4" />
+                <X size={16} aria-hidden />
               </button>
             </div>
 
-            <nav
-              aria-label="Mobile"
-              className="shell flex flex-1 flex-col justify-center gap-1 overflow-y-auto py-8"
-            >
+            <nav aria-label="Mobile" className="shell mobile-menu__nav">
               {marketingNav.map((item, index) => (
                 <motion.div
                   key={item.href}
@@ -168,22 +148,15 @@ export function MarketingNav() {
                   transition={{
                     delay: 0.06 + index * 0.055,
                     duration: 0.5,
-                    ease: [0.22, 1, 0.36, 1],
+                    ease: MENU_EASE,
                   }}
                 >
-                  <Link
-                    href={item.href}
-                    className="group flex items-baseline justify-between border-b border-line py-4"
-                  >
-                    <span className="flex items-baseline gap-4">
-                      <span className="text-[0.6875rem] tabular text-muted">
-                        0{index + 1}
-                      </span>
-                      <span className="font-display text-[2rem] font-semibold tracking-[-0.03em] text-ink">
-                        {item.label}
-                      </span>
+                  <Link href={item.href} className="mobile-menu__link">
+                    <span className="mobile-menu__group">
+                      <span className="mobile-menu__index">0{index + 1}</span>
+                      <span className="mobile-menu__label">{item.label}</span>
                     </span>
-                    <ArrowUpRight className="h-5 w-5 -translate-x-1 text-muted transition-transform duration-300 group-hover:translate-x-0 group-hover:text-accent-text" />
+                    <ArrowUpRight className="mobile-menu__arrow" size={20} aria-hidden />
                   </Link>
                 </motion.div>
               ))}
@@ -193,19 +166,13 @@ export function MarketingNav() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.35, duration: 0.4 }}
-              className="shell flex flex-col gap-2.5 pb-8"
+              className="shell mobile-menu__actions"
             >
-              <Link
-                href="/signup"
-                className={buttonStyles({ variant: "accent", size: "lg" })}
-              >
+              <Link href="/signup" className={buttonStyles({ variant: "accent", size: "lg" })}>
                 Open account
-                <ArrowUpRight className="h-4 w-4" />
+                <ArrowUpRight size={16} aria-hidden />
               </Link>
-              <Link
-                href="/login"
-                className={buttonStyles({ variant: "outline", size: "lg" })}
-              >
+              <Link href="/login" className={buttonStyles({ variant: "outline", size: "lg" })}>
                 Sign in
               </Link>
               <a
@@ -215,13 +182,13 @@ export function MarketingNav() {
                 className={buttonStyles({
                   variant: "ghost",
                   size: "md",
-                  className: "text-muted",
+                  className: "mobile-menu__source",
                 })}
               >
-                <Github className="h-4 w-4" aria-hidden />
+                <Github size={16} aria-hidden />
                 Download the source
               </a>
-              <p className="mt-2 text-[0.6875rem] leading-relaxed text-muted">
+              <p className="mobile-menu__note">
                 MONTRA is a product concept. Banking experiences shown are
                 simulated.
               </p>

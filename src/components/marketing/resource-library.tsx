@@ -22,12 +22,12 @@ const typeIcons: Record<ResourceType, typeof BookOpen> = {
 };
 
 const accentCover: Record<Resource["accent"], string> = {
-  lime: "from-chart1/25",
-  sky: "from-chart3/25",
-  violet: "from-chart5/25",
-  sand: "from-chart4/25",
-  mint: "from-chart2/25",
-  clay: "from-chart6/25",
+  lime: "res-accent--lime",
+  sky: "res-accent--sky",
+  violet: "res-accent--violet",
+  sand: "res-accent--sand",
+  mint: "res-accent--mint",
+  clay: "res-accent--clay",
 };
 
 export function ResourceLibrary({
@@ -80,10 +80,10 @@ export function ResourceLibrary({
   const isFiltered = query || category !== "All" || type !== "All" || savedOnly;
 
   return (
-    <div>
-      <div className="flex flex-col gap-4 rounded-lg border border-line bg-surface p-4 md:flex-row md:items-center md:p-5">
-        <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden />
+    <div className="res-library">
+      <div className="res-toolbar">
+        <div className="res-toolbar__search">
+          <Search className="res-toolbar__search-icon" aria-hidden />
           <label htmlFor="resource-search" className="sr-only">
             Search the library
           </label>
@@ -93,20 +93,20 @@ export function ResourceLibrary({
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search guides, templates, webinars…"
-            className="h-11 w-full rounded-md border border-line bg-bg/50 pl-10 pr-9 text-sm text-ink placeholder:text-muted transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+            className="input res-toolbar__input"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted hover:bg-raised hover:text-ink"
+              className="res-toolbar__clear"
             >
-              <X className="h-3.5 w-3.5" />
+              <X className="res-toolbar__clear-icon" />
             </button>
           )}
         </div>
-        <div className="flex items-center gap-2">
+        <div className="res-toolbar__filters">
           <label htmlFor="resource-type" className="sr-only">
             Filter by type
           </label>
@@ -114,7 +114,7 @@ export function ResourceLibrary({
             id="resource-type"
             value={type}
             onChange={(event) => setType(event.target.value)}
-            className="h-11 rounded-md border border-line bg-bg/50 px-3.5 text-sm text-ink transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+            className="res-toolbar__select"
           >
             {types.map((item) => (
               <option key={item} value={item}>
@@ -126,31 +126,23 @@ export function ResourceLibrary({
             type="button"
             aria-pressed={savedOnly}
             onClick={() => setSavedOnly((value) => !value)}
-            className={`inline-flex h-11 items-center gap-1.5 rounded-pill border px-4 text-[0.8125rem] font-medium transition-colors ${
-              savedOnly
-                ? "border-accent bg-accent/10 text-ink"
-                : "border-line text-muted hover:text-ink"
-            }`}
+            className="res-toolbar__saved"
           >
-            {savedOnly ? <BookmarkCheck className="h-3.5 w-3.5" aria-hidden /> : <Bookmark className="h-3.5 w-3.5" aria-hidden />}
+            {savedOnly ? <BookmarkCheck className="res-toolbar__saved-icon" aria-hidden /> : <Bookmark className="res-toolbar__saved-icon" aria-hidden />}
             Saved
-            <span className="tabular text-[0.625rem] text-muted">{saved.length}</span>
+            <span className="res-toolbar__saved-count tabular">{saved.length}</span>
           </button>
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-1.5">
+      <div className="res-filters">
         {categories.map((item) => (
           <button
             key={item}
             type="button"
             onClick={() => setCategory(item)}
             aria-pressed={category === item}
-            className={`rounded-pill border px-3 py-1.5 text-[0.75rem] font-medium transition-colors ${
-              category === item
-                ? "border-ink bg-ink text-bg"
-                : "border-line text-muted hover:border-ink/30 hover:text-ink"
-            }`}
+            className="chip res-filters__chip"
           >
             {item}
           </button>
@@ -159,62 +151,60 @@ export function ResourceLibrary({
           <button
             type="button"
             onClick={reset}
-            className="ml-1 inline-flex items-center gap-1 rounded-pill px-2 py-1.5 text-[0.75rem] text-muted underline decoration-line underline-offset-4 hover:text-ink"
+            className="res-filters__reset"
           >
-            <X className="h-3 w-3" aria-hidden />
+            <X className="res-filters__reset-icon" aria-hidden />
             Reset
           </button>
         )}
-        <span className="ml-auto text-[0.6875rem] tabular text-muted">
+        <span className="res-filters__count tabular">
           {filtered.length} {filtered.length === 1 ? "item" : "items"}
         </span>
       </div>
 
       {showFeatured && featured && (
-        <article className="relative mt-6 overflow-hidden rounded-xl border border-line bg-surface">
-          <div className="grid md:grid-cols-12">
-            <div className="flex flex-col justify-between p-6 md:col-span-5 md:p-8">
-              <div>
-                <span className="inline-flex items-center gap-1.5 rounded-pill bg-accent/15 px-2.5 py-1 text-[0.625rem] font-semibold uppercase tracking-[0.1em] text-accent-text">
-                  <BookOpen className="h-3 w-3" aria-hidden />
-                  Featured guide
-                </span>
-                <h2 className="mt-5 max-w-xs font-display text-2xl font-semibold leading-[1.1] tracking-[-0.03em]">
-                  {featured.title}
-                </h2>
-                <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
-                  {featured.description}
-                </p>
-              </div>
-              <div className="mt-8 flex items-center gap-3 text-[0.6875rem] text-muted">
-                <span>{featured.category}</span>
-                <span className="h-1 w-1 rounded-full bg-line" aria-hidden />
-                <span>{featured.readTime}</span>
-              </div>
+        <article className="res-featured">
+          <div className="res-featured__body">
+            <div>
+              <span className="res-featured__badge">
+                <BookOpen className="res-featured__badge-icon" aria-hidden />
+                Featured guide
+              </span>
+              <h2 className="res-featured__title">
+                {featured.title}
+              </h2>
+              <p className="res-featured__desc">
+                {featured.description}
+              </p>
             </div>
-            <div className={`relative flex min-h-[16rem] items-center justify-center border-t border-line bg-gradient-to-br ${accentCover[featured.accent]} to-transparent p-8 md:col-span-7 md:border-l md:border-t-0`}>
-              <div aria-hidden className="dot-grid absolute inset-0 opacity-40" />
-              <div className="relative w-full max-w-sm rounded-lg border border-line bg-surface p-5 shadow-lift">
-                <div className="flex items-center justify-between">
-                  <span className="text-[0.5625rem] uppercase tracking-[0.14em] text-muted">Opening balance</span>
-                  <span className="rounded-full bg-accent/15 px-1.5 py-0.5 text-[0.5rem] font-semibold text-accent-text">Dec</span>
-                </div>
-                <p className="mt-1.5 font-display text-2xl font-semibold tracking-[-0.04em] tabular">$94,280.00</p>
-                <div className="mt-4 space-y-2">
-                  {[
-                    ["Money in", "+$12,550", true],
-                    ["Money out", "−$7,280", false],
-                    ["Net", "+$5,270", true],
-                  ].map(([label, value, positive]) => (
-                    <div key={label as string} className="flex items-center justify-between border-b border-line/60 pb-2 text-[0.625rem] last:border-0 last:pb-0">
-                      <span className="text-muted">{label}</span>
-                      <span className={`font-semibold tabular ${positive ? "text-positive" : "text-ink"}`}>{value}</span>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-4 rounded-sm bg-raised px-3 py-2 text-[0.5625rem] leading-relaxed text-muted">
-                  The mismatch between opening + in − out and closing is the most valuable number on the page.
-                </div>
+            <div className="res-featured__meta">
+              <span>{featured.category}</span>
+              <span className="res-featured__dot" aria-hidden />
+              <span>{featured.readTime}</span>
+            </div>
+          </div>
+          <div className={`res-featured__visual ${accentCover[featured.accent]}`}>
+            <div aria-hidden className="res-featured__dots" />
+            <div className="res-featured__card">
+              <div className="res-featured__card-head">
+                <span className="res-featured__card-label">Opening balance</span>
+                <span className="res-featured__card-pill">Dec</span>
+              </div>
+              <p className="res-featured__card-amount tabular">$94,280.00</p>
+              <div className="res-featured__rows">
+                {[
+                  ["Money in", "+$12,550", true],
+                  ["Money out", "−$7,280", false],
+                  ["Net", "+$5,270", true],
+                ].map(([label, value, positive]) => (
+                  <div key={label as string} className="res-featured__row">
+                    <span className="res-featured__row-label">{label}</span>
+                    <span className={`res-featured__row-value ${positive ? "res-featured__row-value--positive" : ""}`}>{value}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="res-featured__note">
+                The mismatch between opening + in − out and closing is the most valuable number on the page.
               </div>
             </div>
           </div>
@@ -223,57 +213,55 @@ export function ResourceLibrary({
 
       {filtered.length === 0 ? (
         <EmptyState
-          className="mt-6"
+          className="res-library__empty"
           title="Nothing matches that yet"
           description="Try a broader term, or clear the filters to see the whole library."
           action={
             <button
               type="button"
               onClick={reset}
-              className="rounded-pill border border-line px-4 py-2 text-xs font-medium transition-colors hover:bg-raised"
+              className="res-library__empty-action"
             >
               Clear filters
             </button>
           }
         />
       ) : (
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="res-grid">
           {filtered.map((resource) => {
             const Icon = typeIcons[resource.type];
             const isSaved = saved.includes(resource.slug);
             return (
               <article
                 key={resource.slug}
-                className="group flex flex-col rounded-lg border border-line bg-surface p-5 transition-colors hover:border-ink/20"
+                className="res-card"
               >
-                <div className="flex items-start justify-between">
-                  <span className={`flex h-10 w-10 items-center justify-center rounded-md border border-line bg-gradient-to-br ${accentCover[resource.accent]} to-transparent text-ink`}>
-                    <Icon className="h-4 w-4" aria-hidden />
+                <div className="res-card__top">
+                  <span className={`res-card__icon ${accentCover[resource.accent]}`}>
+                    <Icon className="res-card__icon-glyph" aria-hidden />
                   </span>
                   <button
                     type="button"
                     onClick={() => toggleSaved(resource.slug)}
                     aria-pressed={isSaved}
                     aria-label={`${isSaved ? "Remove" : "Save"} ${resource.title}`}
-                    className={`rounded-full p-1.5 transition-colors ${
-                      isSaved ? "text-accent-text" : "text-muted hover:bg-raised hover:text-ink"
-                    }`}
+                    className="res-card__save"
                   >
-                    {isSaved ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
+                    {isSaved ? <BookmarkCheck className="res-card__save-icon" /> : <Bookmark className="res-card__save-icon" />}
                   </button>
                 </div>
-                <div className="mt-6 flex-1">
-                  <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.14em] text-muted">
+                <div className="res-card__body">
+                  <p className="res-card__meta">
                     {resource.type} · {resource.category}
                   </p>
-                  <h3 className="mt-2 font-display text-[0.9375rem] font-semibold leading-snug tracking-tight">
+                  <h3 className="res-card__title">
                     {resource.title}
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-muted">
+                  <p className="res-card__desc">
                     {resource.description}
                   </p>
                 </div>
-                <p className="mt-5 border-t border-line pt-3 text-[0.625rem] text-muted">
+                <p className="res-card__foot">
                   {resource.readTime}
                 </p>
               </article>

@@ -43,7 +43,7 @@ export function Magnetic({
       onMouseMove={onMove}
       onMouseLeave={onLeave}
       style={{ x: springX, y: springY }}
-      className={cn("inline-block", className)}
+      className={cn("magnetic", className)}
     >
       {children}
     </motion.div>

@@ -25,11 +25,17 @@ export function Accordion({
   const [open, setOpen] = useState<string | null>(defaultOpen ?? null);
 
   return (
-    <div className={cn("divide-y divide-line", className)}>
+    <div
+      className={cn(
+        "accordion",
+        variant === "plain" && "accordion--plain",
+        className,
+      )}
+    >
       {items.map((item) => {
         const expanded = open === item.id;
         return (
-          <div key={item.id} className={variant === "default" ? "py-1" : ""}>
+          <div key={item.id} className="accordion__item">
             <h3>
               <button
                 type="button"
@@ -37,26 +43,11 @@ export function Accordion({
                 aria-controls={`accordion-panel-${item.id}`}
                 id={`accordion-trigger-${item.id}`}
                 onClick={() => setOpen(expanded ? null : item.id)}
-                className="group flex w-full items-center justify-between gap-6 py-5 text-left"
+                className="accordion__trigger"
               >
-                <span
-                  className={cn(
-                    "font-display text-[0.9375rem] font-semibold tracking-tight transition-colors md:text-base",
-                    expanded ? "text-ink" : "text-ink/90 group-hover:text-ink",
-                  )}
-                >
-                  {item.question}
-                </span>
-                <span
-                  aria-hidden
-                  className={cn(
-                    "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-[background-color,border-color,transform] duration-300",
-                    expanded
-                      ? "rotate-45 border-accent bg-accent text-accent-ink"
-                      : "border-line text-muted group-hover:border-ink/30",
-                  )}
-                >
-                  <Plus className="h-3.5 w-3.5" />
+                <span className="accordion__title">{item.question}</span>
+                <span aria-hidden className="accordion__icon">
+                  <Plus size={14} />
                 </span>
               </button>
             </h3>
@@ -70,11 +61,9 @@ export function Accordion({
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                  className="overflow-hidden"
+                  className="accordion__panel"
                 >
-                  <div className="max-w-prose pb-6 pr-10 text-sm leading-relaxed text-muted">
-                    {item.answer}
-                  </div>
+                  <div className="accordion__inner">{item.answer}</div>
                 </motion.div>
               )}
             </AnimatePresence>

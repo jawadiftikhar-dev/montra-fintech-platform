@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  useEffect,
-  useId,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -50,8 +44,8 @@ export function Dropdown({
   }, [open]);
 
   return (
-    <div ref={ref} className={cn("relative", className)}>
-      {trigger({ open, toggle: () => setOpen((v) => !v), id })}
+    <div ref={ref} className={cn("dropdown", className)}>
+      {trigger({ open, toggle: () => setOpen((value) => !value), id })}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -62,8 +56,8 @@ export function Dropdown({
             role="menu"
             aria-labelledby={id}
             className={cn(
-              "absolute top-[calc(100%+0.5rem)] z-50 min-w-[12rem] overflow-hidden rounded-md border border-line bg-surface p-1.5 shadow-lift",
-              align === "end" ? "right-0" : "left-0",
+              "menu",
+              align === "end" ? "menu--end" : "menu--start",
               menuClassName,
             )}
           >
@@ -94,19 +88,17 @@ export function DropdownItem({
       role="menuitem"
       onClick={onClick}
       className={cn(
-        "flex w-full items-center gap-2.5 rounded-sm px-2.5 py-2 text-left text-[0.8125rem] font-medium transition-colors",
-        danger
-          ? "text-negative hover:bg-negative/10"
-          : "text-ink/85 hover:bg-raised hover:text-ink",
-        active && "bg-raised text-ink",
+        "menu__item",
+        danger && "menu__item--danger",
+        active && "is-active",
       )}
     >
-      {Icon && <Icon className="h-4 w-4 text-muted" />}
+      {Icon && <Icon className="menu__icon" />}
       {children}
     </button>
   );
 }
 
 export function DropdownSeparator() {
-  return <div className="-mx-1.5 my-1.5 h-px bg-line" role="separator" />;
+  return <div className="menu__sep" role="separator" />;
 }

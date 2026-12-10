@@ -883,6 +883,16 @@
   background: rgb(var(--line));
 }
 
+.menu__icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.menu__item.is-active {
+  background: rgb(var(--raised));
+  color: rgb(var(--ink));
+}
+
 /* Tooltip */
 
 .tooltip-wrap {
@@ -913,6 +923,26 @@
 .tooltip-wrap:hover .tooltip,
 .tooltip-wrap:focus-within .tooltip {
   opacity: 1;
+}
+
+.tooltip--bottom {
+  top: calc(100% + 0.5rem);
+  bottom: auto;
+}
+
+.tooltip--left {
+  top: 50%;
+  right: calc(100% + 0.5rem);
+  left: auto;
+  bottom: auto;
+  transform: translateY(-50%);
+}
+
+.tooltip--right {
+  top: 50%;
+  left: calc(100% + 0.5rem);
+  bottom: auto;
+  transform: translateY(-50%);
 }
 
 /* --------------------------------------------------------------------------
@@ -1158,6 +1188,57 @@
   color: rgb(var(--negative));
 }
 
+.error-state__title {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.error-state__text {
+  max-width: 24rem;
+  margin-top: 0.375rem;
+  font-size: var(--text-sm);
+  color: rgb(var(--muted));
+}
+
+.error-state__retry {
+  margin-top: 1rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: rgb(var(--ink));
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--accent));
+  text-underline-offset: 4px;
+}
+
+/* Chart skeleton */
+
+.chart-skeleton {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  height: 100%;
+  min-height: 10rem;
+}
+
+.chart-skeleton__bars {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.chart-skeleton__bar {
+  flex: 1;
+  border-radius: var(--radius-xs) var(--radius-xs) 0 0;
+}
+
+.chart-skeleton__label {
+  width: 33%;
+  height: 0.75rem;
+}
+
 .pager {
   display: flex;
   align-items: center;
@@ -1356,6 +1437,27 @@
   letter-spacing: -0.045em;
 }
 
+.logo__mark-tile {
+  fill: rgb(var(--accent));
+}
+
+.logo__mark-path {
+  stroke: rgb(var(--accent-ink));
+}
+
+.logo__mark--ink .logo__mark-tile {
+  fill: rgb(var(--ink));
+}
+
+.logo__mark--ink .logo__mark-path {
+  stroke: rgb(var(--accent));
+}
+
+.logo__mark--sm {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
 /* --------------------------------------------------------------------------
    Theme toggle
    -------------------------------------------------------------------------- */
@@ -1376,4 +1478,100 @@
 
 .theme-toggle:hover {
   background: rgb(var(--raised));
+}
+
+.magnetic {
+  display: inline-block;
+}
+
+/* --------------------------------------------------------------------------
+   Charts
+   -------------------------------------------------------------------------- */
+
+.chart-tooltip {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgb(var(--line));
+  border-radius: var(--radius-xs);
+  background: rgb(var(--surface));
+  box-shadow: var(--shadow-md);
+}
+
+.chart-tooltip__label {
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(var(--muted));
+}
+
+.chart-tooltip__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.375rem;
+}
+
+.chart-tooltip__row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--text-xs);
+}
+
+.chart-tooltip__dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.chart-tooltip__name {
+  color: rgb(var(--muted));
+}
+
+.chart-tooltip__value {
+  margin-left: auto;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-donut {
+  position: relative;
+}
+
+.chart-donut__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.chart-donut__label {
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(var(--muted));
+}
+
+.chart-donut__value {
+  margin-top: 0.125rem;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sparkline draw-in */
+.sparkline__line {
+  animation: draw-line 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes draw-line {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
 }

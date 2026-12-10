@@ -16,28 +16,24 @@ export function SectionIntro({
 }) {
   if (align === "center") {
     return (
-      <div className={cn("mx-auto max-w-2xl text-center", className)}>
-        <h2 className="text-display-md text-balance">{title}</h2>
+      <div className={cn("section-intro section-intro--center", className)}>
+        <h2 className="section-intro__title display-md">{title}</h2>
         {description && (
-          <p className="mx-auto mt-4 max-w-xl text-[0.9375rem] leading-relaxed text-muted">
-            {description}
-          </p>
+          <p className="section-intro__desc">{description}</p>
         )}
-        {action && <div className="mt-6">{action}</div>}
+        {action && <div className="section-intro__action">{action}</div>}
       </div>
     );
   }
 
   return (
-    <div className={cn("grid gap-6 md:grid-cols-12 md:items-end", className)}>
-      <div className="md:col-span-7">
-        <h2 className="text-display-md text-balance">{title}</h2>
+    <div className={cn("section-intro", className)}>
+      <div className="section-intro__main">
+        <h2 className="section-intro__title display-md">{title}</h2>
       </div>
-      <div className="flex flex-col gap-4 md:col-span-4 md:col-start-9">
+      <div className="section-intro__aside">
         {description && (
-          <p className="text-[0.9375rem] leading-relaxed text-muted">
-            {description}
-          </p>
+          <p className="section-intro__desc">{description}</p>
         )}
         {action}
       </div>

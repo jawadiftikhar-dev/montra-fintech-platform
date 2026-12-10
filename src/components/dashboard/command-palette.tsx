@@ -98,17 +98,14 @@ export function CommandPalette() {
   return (
     <AnimatePresence>
       {commandOpen && (
-        <div
-          className="fixed inset-0 z-[95] flex items-start justify-center px-4 pt-[12vh]"
-          onKeyDown={onKeyDown}
-        >
+        <div className="dash-command" onKeyDown={onKeyDown}>
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.16 }}
             onClick={() => setCommandOpen(false)}
-            className="absolute inset-0 bg-black/45 backdrop-blur-[3px]"
+            className="dash-command__backdrop"
             aria-hidden
           />
           <motion.div
@@ -119,26 +116,24 @@ export function CommandPalette() {
             role="dialog"
             aria-modal="true"
             aria-label="Command menu"
-            className="relative w-full max-w-lg overflow-hidden rounded-lg border border-line bg-surface shadow-lift"
+            className="dash-command__panel"
           >
-            <div className="flex items-center gap-2.5 border-b border-line px-4">
-              <Search className="h-4 w-4 text-muted" aria-hidden />
+            <div className="dash-command__field">
+              <Search className="dash-command__search" aria-hidden />
               <input
                 ref={inputRef}
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search pages and actions…"
                 aria-label="Search commands"
-                className="h-12 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-muted"
+                className="dash-command__input"
               />
-              <kbd className="rounded-sm border border-line bg-raised px-1.5 py-0.5 text-[0.5625rem] text-muted">
-                ESC
-              </kbd>
+              <kbd className="dash-command__kbd">ESC</kbd>
             </div>
 
-            <div className="max-h-[45vh] overflow-y-auto p-2">
+            <div className="dash-command__list">
               {filtered.length === 0 ? (
-                <p className="px-3 py-8 text-center text-xs text-muted">
+                <p className="dash-command__empty">
                   Nothing matches &ldquo;{query}&rdquo;.
                 </p>
               ) : (
@@ -146,10 +141,8 @@ export function CommandPalette() {
                   const items = filtered.filter((item) => item.group === group);
                   if (items.length === 0) return null;
                   return (
-                    <div key={group} className="mb-1 last:mb-0">
-                      <p className="px-2.5 py-1.5 text-[0.5625rem] font-semibold uppercase tracking-[0.14em] text-muted">
-                        {group}
-                      </p>
+                    <div key={group} className="dash-command__group">
+                      <p className="dash-command__group-label">{group}</p>
                       {items.map((item) => {
                         const index = filtered.indexOf(item);
                         return (
@@ -159,16 +152,14 @@ export function CommandPalette() {
                             onMouseEnter={() => setActive(index)}
                             onClick={() => run(item.href)}
                             className={cn(
-                              "flex w-full items-center gap-3 rounded-sm px-2.5 py-2 text-left text-[0.8125rem] transition-colors",
-                              index === active
-                                ? "bg-raised text-ink"
-                                : "text-muted hover:bg-raised/60 hover:text-ink",
+                              "dash-command__item",
+                              index === active && "is-active",
                             )}
                           >
-                            <item.icon className="h-3.5 w-3.5" aria-hidden />
-                            <span className="flex-1">{item.label}</span>
+                            <item.icon className="dash-command__item-icon" aria-hidden />
+                            <span className="dash-command__item-label">{item.label}</span>
                             {index === active && (
-                              <CornerDownLeft className="h-3 w-3 text-muted" aria-hidden />
+                              <CornerDownLeft className="dash-command__enter" aria-hidden />
                             )}
                           </button>
                         );
@@ -179,8 +170,8 @@ export function CommandPalette() {
               )}
             </div>
 
-            <div className="flex items-center justify-between border-t border-line bg-bg/50 px-4 py-2 text-[0.5625rem] text-muted">
-              <span className="flex gap-3">
+            <div className="dash-command__foot">
+              <span className="dash-command__hints">
                 <span>↑↓ to move</span>
                 <span>↵ to open</span>
               </span>

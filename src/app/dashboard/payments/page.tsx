@@ -151,28 +151,26 @@ export default function PaymentsPage() {
         description="Send money with the fee, limit and arrival time visible before you confirm."
         actions={
           <Button variant="outline" size="sm" onClick={exportHistory}>
-            <Download className="h-3.5 w-3.5" aria-hidden />
+            <Download className="dash-btn-icon" aria-hidden />
             Export history
           </Button>
         }
       />
 
-      <div className="grid gap-3 xl:grid-cols-12">
-        <section className="rounded-lg border border-line bg-surface xl:col-span-7">
-          <div className="flex items-center justify-between border-b border-line px-5 py-4">
-            <h2 className="font-display text-sm font-semibold tracking-tight">
-              Send money
-            </h2>
+      <div className="dash-payments-layout">
+        <section className="dash-card dash-span-7">
+          <div className="dash-card__bar">
+            <h2 className="dash-card__title">Send money</h2>
             <Badge variant="outline">Demo only</Badge>
           </div>
 
-          <form onSubmit={handleSubmit(onSubmit)} noValidate className="p-5">
-            <div className="grid gap-4 sm:grid-cols-2">
+          <form onSubmit={handleSubmit(onSubmit)} noValidate className="dash-payment-form">
+            <div className="dash-payment-form__grid">
               <Field
                 label="Recipient"
                 htmlFor="pay-recipient"
                 error={errors.recipient?.message}
-                className="sm:col-span-2"
+                className="dash-payment-form__wide"
               >
                 <Select id="pay-recipient" {...register("recipient")}>
                   {recipients.map((person) => (
@@ -184,15 +182,15 @@ export default function PaymentsPage() {
               </Field>
 
               <Field label="Amount" htmlFor="pay-amount" hint="USD" error={errors.amount?.message}>
-                <div className="relative">
-                  <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-muted">
+                <div className="dash-payment-form__amount">
+                  <span className="dash-payment-form__currency">
                     $
                   </span>
                   <Input
                     id="pay-amount"
                     inputMode="decimal"
                     placeholder="0.00"
-                    className="pl-7 font-medium tabular"
+                    className="dash-payment-form__amount-input"
                     aria-invalid={Boolean(errors.amount)}
                     {...register("amount")}
                   />
@@ -214,42 +212,35 @@ export default function PaymentsPage() {
                 htmlFor="pay-note"
                 optional
                 error={errors.note?.message}
-                className="sm:col-span-2"
+                className="dash-payment-form__wide"
               >
                 <Input id="pay-note" placeholder="What is this for?" {...register("note")} />
               </Field>
             </div>
 
-            <fieldset className="mt-4">
-              <legend className="text-[0.8125rem] font-medium">Speed</legend>
-              <div className="mt-1.5 grid grid-cols-2 gap-2">
+            <fieldset className="dash-speed">
+              <legend className="dash-speed__legend">Speed</legend>
+              <div className="dash-speed__grid">
                 {[
                   { id: "instant", title: "Instant", body: "Now · $0 fee" },
                   { id: "standard", title: "Standard", body: "1–2 days · $0 fee" },
                 ].map((option) => (
-                  <label
-                    key={option.id}
-                    className={`cursor-pointer rounded-md border p-3 transition-colors ${
-                      speed === option.id
-                        ? "border-accent bg-accent/[0.06]"
-                        : "border-line hover:border-ink/20"
-                    }`}
-                  >
+                  <label key={option.id} className={`dash-speed__option ${speed === option.id ? "is-active" : ""}`}>
                     <input
                       type="radio"
                       value={option.id}
                       className="sr-only"
                       {...register("speed")}
                     />
-                    <span className="flex items-center gap-1.5 text-[0.6875rem] font-medium">
+                    <span className="dash-speed__title">
                       {speed === option.id ? (
-                        <Check className="h-3 w-3 text-accent-text" aria-hidden />
+                        <Check className="dash-speed__icon dash-speed__icon--active" aria-hidden />
                       ) : (
-                        <Zap className="h-3 w-3 text-muted" aria-hidden />
+                        <Zap className="dash-speed__icon" aria-hidden />
                       )}
                       {option.title}
                     </span>
-                    <span className="mt-0.5 block pl-[1.125rem] text-[0.5625rem] text-muted">
+                    <span className="dash-speed__body">
                       {option.body}
                     </span>
                   </label>
@@ -257,12 +248,12 @@ export default function PaymentsPage() {
               </div>
             </fieldset>
 
-            <div className="mt-4 flex items-center justify-between gap-3 rounded-md border border-line bg-bg/50 px-3.5 py-2.5 text-[0.625rem]">
-              <span className="flex items-center gap-1.5 text-muted">
-                <Lock className="h-3 w-3" aria-hidden />
-                To <span className="font-medium text-ink">{selectedRecipient?.name}</span>
+            <div className="dash-payment-summary">
+              <span className="dash-payment-summary__to">
+                <Lock className="dash-payment-summary__icon" aria-hidden />
+                To <span className="dash-payment-summary__name">{selectedRecipient?.name}</span>
               </span>
-              <span className="tabular text-muted">
+              <span className="dash-payment-summary__amount tabular">
                 {formatCurrency(amountPreview)} · fee $0.00
               </span>
             </div>
@@ -272,36 +263,34 @@ export default function PaymentsPage() {
               variant="accent"
               size="lg"
               disabled={sending}
-              className="mt-4 w-full"
+              className="dash-payment-form__submit"
             >
               {sending ? (
                 <>
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                  <Loader2 className="dash-payment-form__spinner" aria-hidden />
                   Sending…
                 </>
               ) : (
                 <>
                   Send {amountPreview > 0 ? formatCurrency(amountPreview) : "money"}
-                  <Send className="h-4 w-4" aria-hidden />
+                  <Send className="dash-btn-icon" aria-hidden />
                 </>
               )}
             </Button>
-            <p className="mt-3 text-center text-[0.5625rem] leading-relaxed text-muted">
+            <p className="dash-payment-form__note">
               No real money moves. This form validates and writes to the demo
               session only.
             </p>
           </form>
         </section>
 
-        <aside className="flex flex-col gap-3 xl:col-span-5">
-          <section className="rounded-lg border border-line bg-surface">
-            <div className="flex items-center justify-between border-b border-line px-5 py-4">
-              <h2 className="font-display text-sm font-semibold tracking-tight">
-                Recipients
-              </h2>
-              <span className="text-[0.5625rem] text-muted">{recipients.length} saved</span>
+        <aside className="dash-payments-aside dash-span-5">
+          <section className="dash-card">
+            <div className="dash-card__bar">
+              <h2 className="dash-card__title">Recipients</h2>
+              <span className="dash-recipients__count">{recipients.length} saved</span>
             </div>
-            <ul className="divide-y divide-line/70">
+            <ul className="dash-recipients">
               {recipients.map((person) => {
                 const active = person.id === recipientId;
                 return (
@@ -312,19 +301,17 @@ export default function PaymentsPage() {
                         setValue("recipient", person.id, { shouldValidate: true })
                       }
                       aria-pressed={active}
-                      className={`flex w-full items-center gap-3 px-5 py-3 text-left transition-colors hover:bg-raised/50 ${
-                        active ? "bg-accent/[0.05]" : ""
-                      }`}
+                      className="dash-recipients__item"
                     >
                       <Avatar name={person.name} size="sm" tone={active ? "accent" : "neutral"} />
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-[0.75rem] font-medium">{person.name}</p>
-                        <p className="truncate text-[0.5625rem] text-muted">{person.bank}</p>
+                      <div className="dash-recipients__body">
+                        <p className="dash-recipients__name">{person.name}</p>
+                        <p className="dash-recipients__bank">{person.bank}</p>
                       </div>
                       {person.favorite && (
-                        <Star className="h-3 w-3 fill-warning text-warning" aria-label="Favourite" />
+                        <Star className="dash-recipients__star" aria-label="Favourite" />
                       )}
-                      {active && <Check className="h-3.5 w-3.5 text-accent-text" aria-hidden />}
+                      {active && <Check className="dash-recipients__check" aria-hidden />}
                     </button>
                   </li>
                 );
@@ -332,12 +319,12 @@ export default function PaymentsPage() {
             </ul>
           </section>
 
-          <section className="rounded-lg border border-line bg-surface p-5">
-            <h2 className="font-display text-sm font-semibold tracking-tight">This month</h2>
-            <div className="mt-4 grid grid-cols-2 gap-4">
+          <section className="dash-card dash-card--pad">
+            <h2 className="dash-card__title">This month</h2>
+            <div className="dash-payments-month">
               <div>
-                <p className="text-[0.5625rem] uppercase tracking-wider text-muted">Sent</p>
-                <p className="mt-1 font-display text-lg font-semibold tracking-tight tabular">
+                <p className="dash-payments-month__label">Sent</p>
+                <p className="dash-payments-month__value tabular">
                   {formatCurrency(
                     transfers.reduce((sum, transfer) => sum + transfer.amount, 0),
                     true,
@@ -345,13 +332,13 @@ export default function PaymentsPage() {
                 </p>
               </div>
               <div>
-                <p className="text-[0.5625rem] uppercase tracking-wider text-muted">Transfers</p>
-                <p className="mt-1 font-display text-lg font-semibold tracking-tight tabular">
+                <p className="dash-payments-month__label">Transfers</p>
+                <p className="dash-payments-month__value tabular">
                   {transfers.length}
                 </p>
               </div>
             </div>
-            <p className="mt-4 border-t border-line pt-3 text-[0.5625rem] leading-relaxed text-muted">
+            <p className="dash-payments-month__note">
               Scheduled transfers appear in the history below and can be
               repeated into the form.
             </p>
@@ -359,17 +346,15 @@ export default function PaymentsPage() {
         </aside>
       </div>
 
-      <section className="mt-3 rounded-lg border border-line bg-surface">
-        <div className="flex items-center justify-between border-b border-line px-5 py-4">
-          <h2 className="font-display text-sm font-semibold tracking-tight">
-            Transfer history
-          </h2>
-          <span className="text-[0.5625rem] text-muted">
+      <section className="dash-card dash-transfer-history">
+        <div className="dash-card__bar">
+          <h2 className="dash-card__title">Transfer history</h2>
+          <span className="dash-transfer-history__count">
             {transfers.length} records · demo session
           </span>
         </div>
 
-        <div className="hidden md:block">
+        <div className="dash-transfer-history__table">
           <TableWrap>
             <Thead>
               <tr>
@@ -377,7 +362,7 @@ export default function PaymentsPage() {
                 <Th>Date</Th>
                 <Th>Status</Th>
                 <Th>Note</Th>
-                <Th className="text-right">Amount</Th>
+                <Th className="cell-right">Amount</Th>
                 <Th>
                   <span className="sr-only">Repeat</span>
                 </Th>
@@ -389,15 +374,15 @@ export default function PaymentsPage() {
                 return (
                   <Tr key={transfer.id}>
                     <Td>
-                      <div className="flex items-center gap-2.5">
+                      <div className="dash-cell__person">
                         <Avatar name={person?.name ?? "Unknown"} size="xs" />
                         <div>
-                          <p className="text-[0.75rem] font-medium">{person?.name}</p>
-                          <p className="text-[0.5625rem] text-muted">{person?.bank}</p>
+                          <p className="dash-cell__person-name">{person?.name}</p>
+                          <p className="dash-cell__person-bank">{person?.bank}</p>
                         </div>
                       </div>
                     </Td>
-                    <Td className="whitespace-nowrap text-[0.6875rem] text-muted">
+                    <Td className="dash-cell dash-cell--date">
                       {formatDate(transfer.date)}
                     </Td>
                     <Td>
@@ -405,20 +390,20 @@ export default function PaymentsPage() {
                         {transfer.status}
                       </Badge>
                     </Td>
-                    <Td className="max-w-[14rem] truncate text-[0.6875rem] text-muted">
+                    <Td className="dash-transfer-note">
                       {transfer.note}
                     </Td>
-                    <Td className="whitespace-nowrap text-right text-[0.75rem] font-semibold tabular">
+                    <Td className="dash-cell dash-cell--amount tabular">
                       −{formatCurrency(transfer.amount)}
                     </Td>
-                    <Td className="text-right">
+                    <Td className="dash-cell--action">
                       <button
                         type="button"
                         onClick={() => repeatTransfer(transfer)}
                         aria-label={`Repeat transfer to ${person?.name}`}
-                        className="rounded-full p-1.5 text-muted transition-colors hover:bg-raised hover:text-ink"
+                        className="dash-row-action"
                       >
-                        <Repeat2 className="h-3.5 w-3.5" aria-hidden />
+                        <Repeat2 className="dash-row-action__icon" aria-hidden />
                       </button>
                     </Td>
                   </Tr>
@@ -428,19 +413,19 @@ export default function PaymentsPage() {
           </TableWrap>
         </div>
 
-        <ul className="divide-y divide-line/70 md:hidden">
+        <ul className="dash-transfer-list">
           {transfers.map((transfer) => {
             const person = recipients.find((item) => item.id === transfer.recipientId);
             return (
-              <li key={transfer.id} className="flex items-center gap-3 px-4 py-3">
+              <li key={transfer.id} className="dash-transfer-list__item">
                 <Avatar name={person?.name ?? "Unknown"} size="sm" />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-[0.75rem] font-medium">{person?.name}</p>
-                  <p className="text-[0.5625rem] text-muted">
+                <div className="dash-transfer-list__body">
+                  <p className="dash-transfer-list__name">{person?.name}</p>
+                  <p className="dash-transfer-list__meta">
                     {formatDate(transfer.date)} · {transfer.status}
                   </p>
                 </div>
-                <span className="text-[0.75rem] font-semibold tabular">
+                <span className="dash-transfer-list__amount tabular">
                   −{formatCurrency(transfer.amount)}
                 </span>
               </li>
@@ -449,8 +434,8 @@ export default function PaymentsPage() {
         </ul>
       </section>
 
-      <p className="mt-4 flex items-center gap-1.5 text-[0.625rem] text-muted">
-        <ArrowUpRight className="h-3 w-3" aria-hidden />
+      <p className="dash-payments-note">
+        <ArrowUpRight className="dash-payments-note__icon" aria-hidden />
         Transfers are simulated in this demo and are not sent to any payment
         network.
       </p>

@@ -60,28 +60,22 @@ export function Hero() {
   }, [reduce]);
 
   return (
-    <section
-      ref={sectionRef}
-      className="relative overflow-hidden pb-14 pt-28 sm:pt-32 lg:pb-20 lg:pt-36"
-    >
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="ledger-grid absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_75%_60%_at_50%_0%,black_25%,transparent_75%)]" />
-        <div className="absolute -right-40 -top-24 h-[36rem] w-[36rem] rounded-full bg-accent/[0.09] blur-[110px]" />
-        <div className="absolute -left-40 top-1/3 h-[28rem] w-[28rem] rounded-full bg-chart3/[0.06] blur-[100px]" />
-        <span
-          data-parallax="ghost"
-          className="absolute right-[6%] top-24 hidden select-none font-display text-[13rem] font-extrabold leading-none tracking-[-0.08em] text-ink/[0.035] lg:block"
-        >
+    <section ref={sectionRef} className="home-hero">
+      <div aria-hidden className="home-hero__backdrop">
+        <div className="home-hero__grid" />
+        <div className="home-hero__glow home-hero__glow--accent" />
+        <div className="home-hero__glow home-hero__glow--gold" />
+        <span data-parallax="ghost" className="home-hero__ghost">
           M
         </span>
       </div>
 
       <div className="shell">
-        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-6">
-          <div className="lg:col-span-5 xl:col-span-6">
-            <h1 className="text-display-xl sm:text-display-2xl lg:text-[clamp(3.2rem,5.2vw,4.9rem)]">
+        <div className="home-hero__layout">
+          <div className="home-hero__copy">
+            <h1 className="home-hero__title display-xl">
               {lines.map((line, index) => (
-                <span key={line} className="block overflow-hidden pb-[0.06em]">
+                <span key={line} className="home-hero__line">
                   <motion.span
                     initial={reduce ? false : { y: "112%" }}
                     animate={{ y: 0 }}
@@ -90,7 +84,7 @@ export function Hero() {
                       delay: 0.08 + index * 0.09,
                       ease: EASE,
                     }}
-                    className="block"
+                    className="home-hero__line-inner"
                   >
                     {line}
                   </motion.span>
@@ -102,7 +96,7 @@ export function Hero() {
               initial={reduce ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.32, ease: EASE }}
-              className="mt-6 max-w-md text-[0.9375rem] leading-relaxed text-muted sm:text-base"
+              className="home-hero__lede"
             >
               MONTRA brings accounts, cards, budgets and business spending into
               one calm workspace, with the numbers already thought through.
@@ -112,7 +106,7 @@ export function Hero() {
               initial={reduce ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.42, ease: EASE }}
-              className="mt-8 flex flex-wrap items-center gap-2.5"
+              className="home-hero__actions"
             >
               <Magnetic strength={0.18}>
                 <Link
@@ -120,7 +114,7 @@ export function Hero() {
                   className={buttonStyles({ variant: "accent", size: "lg" })}
                 >
                   Open an account
-                  <ArrowUpRight className="h-4 w-4" aria-hidden />
+                  <ArrowUpRight className="home-icon home-icon--md" aria-hidden />
                 </Link>
               </Magnetic>
               <Link
@@ -128,7 +122,7 @@ export function Hero() {
                 className={buttonStyles({ variant: "outline", size: "lg" })}
               >
                 Explore the dashboard
-                <ArrowRight className="h-4 w-4" aria-hidden />
+                <ArrowRight className="home-icon home-icon--md" aria-hidden />
               </Link>
             </motion.div>
 
@@ -136,12 +130,15 @@ export function Hero() {
               initial={reduce ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.7, delay: 0.55 }}
-              className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs text-muted"
+              className="home-hero__assurances"
             >
               {["No hidden fees", "Cancel anytime", "Personal + business", "Open source"].map(
                 (item) => (
-                  <li key={item} className="flex items-center gap-1.5">
-                    <Check className="h-3 w-3 text-accent-text" aria-hidden />
+                  <li key={item} className="home-hero__assurance">
+                    <Check
+                      className="home-icon home-icon--xs home-hero__assurance-icon"
+                      aria-hidden
+                    />
                     {item}
                   </li>
                 ),
@@ -149,8 +146,8 @@ export function Hero() {
             </motion.ul>
           </div>
 
-          <div className="lg:col-span-7 xl:col-span-6">
-            <div data-parallax="panel" className="pb-6">
+          <div className="home-hero__stage">
+            <div data-parallax="panel" className="home-hero__dashboard">
               <HeroDashboard />
             </div>
           </div>

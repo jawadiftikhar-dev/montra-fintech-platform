@@ -18,23 +18,23 @@ export const metadata: Metadata = {
 export default function FeaturesPage() {
   return (
     <>
-      <section className="relative overflow-hidden pb-12 pt-32 sm:pt-36 lg:pt-40">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="ledger-grid absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black_20%,transparent_75%)]" />
-          <div className="absolute -right-32 top-8 h-[24rem] w-[24rem] rounded-full bg-accent/[0.08] blur-[100px]" />
+      <section className="feat-hero">
+        <div aria-hidden className="feat-hero__decor">
+          <div className="feat-hero__grid" />
+          <div className="feat-hero__glow" />
         </div>
         <div className="shell">
-          <div className="flex items-center gap-3 text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-muted">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
+          <div className="feat-hero__eyebrow">
+            <span className="feat-hero__dot" aria-hidden />
             Product
           </div>
-          <div className="mt-6 grid gap-8 md:grid-cols-12 md:items-end">
-            <h1 className="text-display-lg md:col-span-8 md:text-display-xl">
+          <div className="feat-hero__layout">
+            <h1 className="feat-hero__title display-lg">
               Eight features.
               <br />
               One clear picture.
             </h1>
-            <p className="text-[0.9375rem] leading-relaxed text-muted md:col-span-4 md:pb-2">
+            <p className="feat-hero__desc">
               Everything here exists to reduce a decision: fewer places to
               look, fewer numbers to reconcile, fewer surprises at the end of
               the month.
@@ -43,10 +43,10 @@ export default function FeaturesPage() {
         </div>
       </section>
 
-      <section className="pb-16 md:pb-24">
+      <section className="feat-index">
         <div className="shell">
-          <div className="grid gap-10 border-t border-line pt-10 lg:grid-cols-12 lg:gap-12">
-            <aside className="lg:col-span-3">
+          <div className="feat-index__layout">
+            <aside className="feat-index__aside">
               <FeaturesIndexNav
                 items={features.map((feature) => ({
                   slug: feature.slug,
@@ -56,49 +56,36 @@ export default function FeaturesPage() {
               />
             </aside>
 
-            <div className="lg:col-span-9">
+            <div className="feat-index__main">
               {features.map((feature, index) => (
                 <article
                   key={feature.slug}
                   id={feature.slug}
                   className={cn(
-                    "scroll-mt-28 border-t border-line py-10 first:border-t-0 first:pt-0 md:py-14",
+                    "feat-entry",
+                    index % 2 === 1 && "feat-entry--flip",
                   )}
                 >
-                  <div className="grid items-center gap-8 lg:grid-cols-12">
-                    <Reveal
-                      className={cn(
-                        "lg:col-span-6",
-                        index % 2 === 1 ? "lg:order-2 lg:col-start-7" : "",
-                      )}
-                    >
-                      <div>
-                        <div className="flex items-center gap-3">
-                          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-ink">
-                            <FeatureIcon name={feature.icon} className="h-4 w-4" />
+                  <div className="feat-entry__grid">
+                    <Reveal className="feat-entry__copy">
+                      <div className="feat-entry__inner">
+                        <div className="feat-entry__meta">
+                          <span className="feat-entry__icon">
+                            <FeatureIcon name={feature.icon} className="feat-entry__icon-svg" />
                           </span>
-                          <span className="text-[0.625rem] font-medium uppercase tracking-[0.14em] text-muted">
+                          <span className="feat-entry__kicker">
                             {feature.category} · {String(index + 1).padStart(2, "0")}
                           </span>
                         </div>
-                        <h2 className="mt-5 font-display text-2xl font-semibold leading-[1.1] tracking-[-0.03em] md:text-[1.75rem]">
-                          {feature.name}
-                        </h2>
-                        <p className="mt-1 font-display text-sm font-medium text-accent-text">
-                          {feature.tagline}
-                        </p>
-                        <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
-                          {feature.short}
-                        </p>
-                        <ul className="mt-5 space-y-1.5">
+                        <h2 className="feat-entry__title">{feature.name}</h2>
+                        <p className="feat-entry__tagline">{feature.tagline}</p>
+                        <p className="feat-entry__short">{feature.short}</p>
+                        <ul className="feat-entry__benefits">
                           {feature.benefits.slice(0, 2).map((benefit) => (
-                            <li
-                              key={benefit.title}
-                              className="flex items-start gap-2 text-[0.8125rem] text-ink/75"
-                            >
-                              <span className="mt-[0.4rem] h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden />
+                            <li key={benefit.title} className="feat-entry__benefit">
+                              <span className="feat-entry__benefit-dot" aria-hidden />
                               <span>
-                                <span className="font-medium text-ink">{benefit.title}.</span>{" "}
+                                <span className="feat-entry__benefit-title">{benefit.title}.</span>{" "}
                                 {benefit.body}
                               </span>
                             </li>
@@ -106,28 +93,17 @@ export default function FeaturesPage() {
                         </ul>
                         <Link
                           href={`/features/${feature.slug}`}
-                          className="group mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-ink"
+                          className="feat-entry__link"
                         >
-                          <span className="link-underline">Explore {feature.name.toLowerCase()}</span>
-                          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden />
+                          <span className="feat-entry__link-label">Explore {feature.name.toLowerCase()}</span>
+                          <ArrowRight className="feat-entry__arrow" aria-hidden />
                         </Link>
                       </div>
                     </Reveal>
 
-                    <Reveal
-                      delay={0.08}
-                      className={cn(
-                        "lg:col-span-5",
-                        index % 2 === 1
-                          ? "lg:order-1 lg:col-start-1"
-                          : "lg:col-start-8",
-                      )}
-                    >
-                      <div className="relative">
-                        <div
-                          aria-hidden
-                          className="dot-grid absolute -inset-4 -z-10 rounded-xl opacity-50"
-                        />
+                    <Reveal delay={0.08} className="feat-entry__visual">
+                      <div className="feat-entry__demo">
+                        <div aria-hidden className="feat-entry__dots" />
                         <FeatureDemo variant={feature.demo} />
                       </div>
                     </Reveal>
@@ -139,29 +115,29 @@ export default function FeaturesPage() {
         </div>
       </section>
 
-      <section className="pb-16 md:pb-24">
+      <section className="feat-cta">
         <div className="shell">
-          <div className="flex flex-col items-start justify-between gap-6 rounded-xl bg-accent p-8 text-accent-ink md:flex-row md:items-center md:p-10">
-            <div>
-              <h2 className="font-display text-xl font-semibold tracking-tight md:text-2xl">
+          <div className="feat-cta__panel">
+            <div className="feat-cta__copy">
+              <h2 className="feat-cta__title">
                 The fastest way to understand it is to use it.
               </h2>
-              <p className="mt-1.5 max-w-md text-sm text-accent-ink/85">
+              <p className="feat-cta__desc">
                 The dashboard demo is fully interactive, with realistic sample
                 data and no sign-up.
               </p>
             </div>
-            <div className="flex flex-wrap gap-2.5">
+            <div className="feat-cta__actions">
               <Link
                 href="/dashboard"
-                className="inline-flex h-11 items-center gap-2 rounded-pill bg-accent-ink px-5 text-sm font-medium text-accent transition-opacity hover:opacity-90"
+                className="feat-cta__btn feat-cta__btn--solid"
               >
                 Open dashboard
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                <ArrowUpRight className="feat-cta__btn-icon" aria-hidden />
               </Link>
               <Link
                 href="/pricing"
-                className="inline-flex h-11 items-center gap-2 rounded-pill border border-accent-ink/25 px-5 text-sm font-medium text-accent-ink transition-colors hover:border-accent-ink/50 hover:bg-accent-ink/5"
+                className="feat-cta__btn feat-cta__btn--ghost"
               >
                 See pricing
               </Link>

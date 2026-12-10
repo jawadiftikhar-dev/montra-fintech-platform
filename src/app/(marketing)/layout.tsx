@@ -7,15 +7,12 @@ export default function MarketingLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-dvh flex-col">
-      <a
-        href="#main-content"
-        className="fixed left-4 top-4 z-[120] -translate-y-24 rounded-pill bg-ink px-4 py-2 text-sm font-medium text-bg transition-transform focus:translate-y-0"
-      >
+    <div className="site-shell">
+      <a href="#main-content" className="skip-link">
         Skip to content
       </a>
       <MarketingNav />
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="site-main">
         {children}
       </main>
       <MarketingFooter />

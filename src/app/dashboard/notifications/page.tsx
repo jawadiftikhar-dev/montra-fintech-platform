@@ -96,33 +96,30 @@ export default function NotificationsPage() {
                 toast({ title: "All notifications marked read", variant: "info" });
               }}
             >
-              <CheckCheck className="h-3.5 w-3.5" aria-hidden />
+              <CheckCheck className="dash-btn-icon" aria-hidden />
               Mark all read
             </Button>
-            <Link
-              href="/dashboard/settings"
-              className="inline-flex h-9 items-center rounded-pill px-3 text-xs font-medium text-muted transition-colors hover:text-ink"
-            >
+            <Link href="/dashboard/settings" className="dash-ghost-link">
               Preferences
             </Link>
           </>
         }
       />
 
-      <div className="overflow-x-auto pb-1 no-scrollbar">
+      <div className="dash-notifications__tabs">
         <Tabs ariaLabel="Notification filters" tabs={tabs} value={filter} onChange={setFilter} />
       </div>
 
-      <div className="mt-4 overflow-hidden rounded-lg border border-line bg-surface">
-        <div className="flex items-center justify-between border-b border-line px-5 py-3">
-          <p className="text-[0.625rem] uppercase tracking-[0.12em] text-muted">
+      <div className="dash-notifications">
+        <div className="dash-notifications__head">
+          <p className="dash-notifications__label">
             {tabs.find((tab) => tab.id === filter)?.label ?? "All"} · {filtered.length}
           </p>
-          <span className="text-[0.5625rem] text-muted">Newest first</span>
+          <span className="dash-notifications__order">Newest first</span>
         </div>
 
         {filtered.length === 0 ? (
-          <div className="p-4">
+          <div className="dash-notifications__empty">
             <EmptyState
               title={filter === "unread" ? "Nothing unread" : "No notifications here"}
               description={
@@ -139,7 +136,7 @@ export default function NotificationsPage() {
             />
           </div>
         ) : (
-          <ul className="divide-y divide-line/70">
+          <ul className="dash-notifications__list">
             {filtered.map((item) => {
               const meta = categoryMeta[item.category];
               const isRead = read.includes(item.id);
@@ -147,55 +144,49 @@ export default function NotificationsPage() {
               return (
                 <li
                   key={item.id}
-                  className={`relative flex gap-3.5 px-5 py-4 transition-colors ${
-                    isRead ? "" : "bg-accent/[0.035]"
-                  }`}
+                  className={`dash-notifications__item ${isRead ? "" : "is-unread"}`}
                 >
                   {!isRead && (
                     <span
                       aria-hidden
-                      className="absolute inset-y-0 left-0 w-0.5 bg-accent"
+                      className="dash-notifications__unread-bar"
                     />
                   )}
-                  <span
-                    className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
-                      isRead ? "bg-raised text-muted" : "bg-accent/15 text-accent-text"
-                    }`}
-                  >
-                    <Icon className="h-4 w-4" aria-hidden />
+                  <span className="dash-notifications__icon">
+                    <Icon className="dash-notifications__icon-glyph" aria-hidden />
                   </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
-                      <p className={`text-[0.8125rem] ${isRead ? "font-medium text-ink/80" : "font-semibold text-ink"}`}>
+                  <div className="dash-notifications__body">
+                    <div className="dash-notifications__title-row">
+                      <p className="dash-notifications__title">
                         {item.title}
                         {!isRead && (
-                          <span className="ml-2 inline-block rounded-pill bg-accent px-1.5 py-0.5 align-middle text-[0.5rem] font-bold uppercase tracking-wider text-accent-ink">
+                          <span className="dash-notifications__new">
                             New
                           </span>
                         )}
                       </p>
-                      <span className="whitespace-nowrap text-[0.5625rem] tabular text-muted">
+                      <span className="dash-notifications__date tabular">
                         {formatDateTime(item.date)}
                       </span>
                     </div>
-                    <p className="mt-1 text-[0.6875rem] leading-relaxed text-muted">
+                    <p className="dash-notifications__text">
                       {item.body}
                     </p>
-                    <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <div className="dash-notifications__actions">
                       <Link
                         href={meta.href}
-                        className="text-[0.625rem] font-medium text-ink underline decoration-accent underline-offset-4"
+                        className="dash-notifications__action"
                       >
                         {meta.action}
                       </Link>
                       <button
                         type="button"
                         onClick={() => setNotificationRead(item.id, !isRead)}
-                        className="text-[0.625rem] text-muted transition-colors hover:text-ink"
+                        className="dash-notifications__toggle"
                       >
                         {isRead ? "Mark unread" : "Mark read"}
                       </button>
-                      <span className="text-[0.5625rem] uppercase tracking-wider text-muted">
+                      <span className="dash-notifications__category">
                         {meta.label}
                       </span>
                     </div>
@@ -207,7 +198,7 @@ export default function NotificationsPage() {
         )}
       </div>
 
-      <p className="mt-4 text-[0.625rem] leading-relaxed text-muted">
+      <p className="dash-notifications__note">
         Read state lives in this demo session and resets on refresh. In the
         product it syncs across devices.
       </p>

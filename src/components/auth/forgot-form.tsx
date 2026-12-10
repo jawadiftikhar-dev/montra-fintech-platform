@@ -30,34 +30,34 @@ export function ForgotForm() {
 
   if (sentTo) {
     return (
-      <div className="w-full max-w-md rounded-xl border border-line bg-surface p-7 md:p-9">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/15 text-accent-text">
-          <MailCheck className="h-5 w-5" aria-hidden />
+      <div className="auth-card">
+        <span className="auth-card__icon auth-card__icon--accent">
+          <MailCheck className="auth-card__icon-glyph" aria-hidden />
         </span>
-        <h1 className="mt-6 text-2xl font-semibold tracking-[-0.03em]">
+        <h1 className="auth-card__title">
           Check your inbox.
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-muted">
-          If an account exists for <span className="text-ink">{sentTo}</span>, a
+        <p className="auth-card__text">
+          If an account exists for <span className="auth-card__strong">{sentTo}</span>, a
           reset link is on its way and expires in 30 minutes.
         </p>
-        <div className="mt-5 rounded-md border border-line bg-bg/60 p-4 text-xs leading-relaxed text-muted">
-          <span className="font-medium text-ink">Demo note:</span> no email is
+        <div className="auth-card__note">
+          <span className="auth-card__note-label">Demo note:</span> no email is
           actually sent. Use the link below to see the reset screen.
         </div>
-        <div className="mt-6 space-y-2">
+        <div className="auth-card__actions">
           <Link
             href="/reset-password?token=demo"
-            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-pill bg-accent text-sm font-medium text-accent-ink transition-[background-color,transform] hover:bg-accent-strong active:scale-[0.99]"
+            className="auth-card__primary"
           >
             Open the reset screen
-            <ArrowRight className="h-4 w-4" aria-hidden />
+            <ArrowRight className="auth-card__arrow" aria-hidden />
           </Link>
           <Link
             href="/login"
-            className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-pill text-xs font-medium text-muted transition-colors hover:text-ink"
+            className="auth-card__back"
           >
-            <ArrowLeft className="h-3 w-3" aria-hidden />
+            <ArrowLeft className="auth-card__back-icon" aria-hidden />
             Back to sign in
           </Link>
         </div>
@@ -66,19 +66,19 @@ export function ForgotForm() {
   }
 
   return (
-    <div className="w-full max-w-md rounded-xl border border-line bg-surface p-7 md:p-9">
-      <span className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink">
-        <KeyRound className="h-4 w-4" aria-hidden />
+    <div className="auth-card">
+      <span className="auth-card__icon">
+        <KeyRound className="auth-card__icon-glyph" aria-hidden />
       </span>
-      <h1 className="mt-6 text-2xl font-semibold tracking-[-0.03em] md:text-3xl">
+      <h1 className="auth-card__title">
         Reset your password.
       </h1>
-      <p className="mt-2 text-sm leading-relaxed text-muted">
+      <p className="auth-card__text">
         Enter the email on your account and we&apos;ll send a single-use link.
         Nothing else changes.
       </p>
 
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-7 space-y-4">
+      <form onSubmit={handleSubmit(onSubmit)} noValidate className="auth-card__form">
         <Field label="Email" htmlFor="forgot-email" error={errors.email?.message}>
           <Input
             id="forgot-email"
@@ -90,16 +90,16 @@ export function ForgotForm() {
             {...register("email")}
           />
         </Field>
-        <Button type="submit" variant="accent" size="lg" disabled={isSubmitting} className="w-full">
+        <Button type="submit" variant="accent" size="lg" disabled={isSubmitting} className="btn--block">
           {isSubmitting ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+              <Loader2 className="auth-card__spinner" aria-hidden />
               Sending…
             </>
           ) : (
             <>
               Send reset link
-              <ArrowRight className="h-4 w-4" aria-hidden />
+              <ArrowRight className="auth-card__arrow" aria-hidden />
             </>
           )}
         </Button>
@@ -107,9 +107,9 @@ export function ForgotForm() {
 
       <Link
         href="/login"
-        className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-muted transition-colors hover:text-ink"
+        className="auth-card__return"
       >
-        <ArrowLeft className="h-3 w-3" aria-hidden />
+        <ArrowLeft className="auth-card__return-icon" aria-hidden />
         Back to sign in
       </Link>
     </div>

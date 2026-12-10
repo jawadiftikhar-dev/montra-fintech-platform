@@ -37,36 +37,34 @@ export function DashboardTopbar() {
   };
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-2 border-b border-line bg-bg/80 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
+    <header className="dash-topbar">
       <button
         type="button"
         onClick={() => setMobileNavOpen(true)}
         aria-label="Open navigation"
-        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition-colors hover:bg-raised lg:hidden"
+        className="dash-topbar__menu"
       >
-        <Menu className="h-4 w-4" aria-hidden />
+        <Menu className="dash-topbar__menu-icon" aria-hidden />
       </button>
 
-      <div className="flex min-w-0 flex-1 items-center gap-1.5 text-xs">
-        <span className="hidden text-muted sm:inline">Workspace</span>
-        <ChevronRight className="hidden h-3 w-3 text-muted/50 sm:inline" aria-hidden />
-        <span className="truncate font-medium text-ink">{route.crumb}</span>
+      <div className="dash-topbar__crumbs">
+        <span className="dash-topbar__crumb-root">Workspace</span>
+        <ChevronRight className="dash-topbar__crumb-sep" aria-hidden />
+        <span className="dash-topbar__crumb">{route.crumb}</span>
       </div>
 
       <button
         type="button"
         onClick={() => setCommandOpen(true)}
-        className="hidden h-9 items-center gap-2 rounded-pill border border-line bg-surface px-3 text-xs text-muted transition-colors hover:text-ink md:flex"
+        className="dash-topbar__search"
       >
-        <Search className="h-3.5 w-3.5" aria-hidden />
+        <Search className="dash-topbar__search-icon" aria-hidden />
         Search
-        <kbd className="ml-6 rounded-sm border border-line bg-raised px-1.5 py-0.5 font-sans text-[0.5625rem] text-muted">
-          ⌘K
-        </kbd>
+        <kbd className="dash-topbar__kbd">⌘K</kbd>
       </button>
 
-      <span className="hidden items-center gap-1.5 rounded-pill border border-line px-2.5 py-1 text-[0.5625rem] font-medium uppercase tracking-[0.08em] text-muted xl:flex">
-        <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
+      <span className="dash-topbar__demo">
+        <span className="dash-topbar__demo-dot" aria-hidden />
         Demo data
       </span>
 
@@ -75,14 +73,11 @@ export function DashboardTopbar() {
       <Link
         href="/dashboard/notifications"
         aria-label={`Notifications${unread > 0 ? `, ${unread} unread` : ""}`}
-        className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition-colors hover:bg-raised"
+        className="dash-topbar__bell"
       >
-        <Bell className="h-4 w-4" aria-hidden />
+        <Bell className="dash-topbar__bell-icon" aria-hidden />
         {unread > 0 && (
-          <span
-            aria-hidden
-            className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-accent ring-2 ring-bg"
-          />
+          <span aria-hidden className="dash-topbar__bell-dot" />
         )}
       </Link>
 
@@ -94,7 +89,7 @@ export function DashboardTopbar() {
             onClick={toggle}
             aria-haspopup="menu"
             aria-label="Account menu"
-            className="rounded-full transition-opacity hover:opacity-85"
+            className="dash-topbar__avatar"
           >
             <Avatar name="Jordan Ellis" size="sm" tone="accent" />
           </button>
@@ -102,9 +97,9 @@ export function DashboardTopbar() {
       >
         {(close) => (
           <>
-            <div className="px-2.5 py-2">
-              <p className="text-xs font-semibold">Jordan Ellis</p>
-              <p className="text-[0.625rem] text-muted">jordan@meridianlabs.co</p>
+            <div className="dash-topbar__profile">
+              <p className="dash-topbar__profile-name">Jordan Ellis</p>
+              <p className="dash-topbar__profile-email">jordan@meridianlabs.co</p>
             </div>
             <DropdownSeparator />
             <DropdownItem

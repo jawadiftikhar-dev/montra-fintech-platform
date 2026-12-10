@@ -61,15 +61,15 @@ export function ProductShowcase() {
   const active = copy[tab];
 
   return (
-    <section className="section border-t border-line bg-surface/40">
+    <section className="section home-show">
       <div className="shell">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="home-show__head">
           <SectionIntro
-            className="flex-1"
+            className="home-show__intro"
             title={
               <>
                 The product,
-                <br className="hidden sm:block" /> in four views.
+                <br className="home-show__break" /> in four views.
               </>
             }
             description="Not four dashboards. Four questions, each answered on one screen."
@@ -79,13 +79,13 @@ export function ProductShowcase() {
             value={tab}
             onChange={setTab}
             ariaLabel="Product preview"
-            className="shrink-0 self-start md:self-end"
+            className="home-show__tabs"
           />
         </div>
 
-        <div className="mt-10 overflow-hidden rounded-xl border border-line bg-bg md:mt-14">
-          <div className="grid lg:grid-cols-12">
-            <div className="order-2 flex flex-col justify-between p-6 md:p-8 lg:order-1 lg:col-span-5">
+        <div className="home-show__frame">
+          <div className="home-show__grid">
+            <div className="home-show__copy">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={tab}
@@ -93,41 +93,36 @@ export function ProductShowcase() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.35, ease: EASE }}
+                  className="home-show__panel"
                 >
-                  <p className="text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-muted">
+                  <p className="home-show__index">
                     {String(tabs.findIndex((t) => t.id === tab) + 1).padStart(2, "0")} / 04
                   </p>
-                  <h3 className="mt-3 max-w-xs font-display text-2xl font-semibold leading-[1.1] tracking-[-0.03em] md:text-[1.75rem]">
+                  <h3 className="home-show__title">
                     {active.title}
                   </h3>
-                  <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
+                  <p className="home-show__body">
                     {active.body}
                   </p>
-                  <ul className="mt-5 space-y-2">
+                  <ul className="home-show__bullets">
                     {active.bullets.map((bullet) => (
-                      <li
-                        key={bullet}
-                        className="flex items-center gap-2 text-[0.8125rem] text-ink/80"
-                      >
-                        <Check className="h-3.5 w-3.5 text-accent-text" aria-hidden />
+                      <li key={bullet} className="home-show__bullet">
+                        <Check className="home-icon home-icon--sm home-show__bullet-icon" aria-hidden />
                         {bullet}
                       </li>
                     ))}
                   </ul>
                 </motion.div>
               </AnimatePresence>
-              <Link
-                href={active.href}
-                className="mt-8 inline-flex w-fit items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-muted"
-              >
+              <Link href={active.href} className="home-show__link">
                 Read about this
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                <ArrowRight className="home-icon home-icon--sm" aria-hidden />
               </Link>
             </div>
 
-            <div className="relative order-1 min-h-[22rem] border-b border-line bg-raised/30 p-5 md:p-8 lg:order-2 lg:col-span-7 lg:min-h-[26rem] lg:border-b-0 lg:border-l">
-              <div className="dot-grid absolute inset-0 opacity-40" aria-hidden />
-              <div className="relative flex h-full items-center">
+            <div className="home-show__stage">
+              <div className="home-show__dots" aria-hidden />
+              <div className="home-show__stage-inner">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={tab}
@@ -135,7 +130,7 @@ export function ProductShowcase() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -10, scale: 0.99 }}
                     transition={{ duration: 0.4, ease: EASE }}
-                    className="w-full"
+                    className="home-show__visual"
                   >
                     {tab === "overview" && <OverviewVisual />}
                     {tab === "cards" && <CardsVisual />}
@@ -162,11 +157,9 @@ function PanelShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-lg border border-line bg-surface p-4 shadow-soft md:p-5">
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-muted">
-          {title}
-        </p>
+    <div className="home-show__card">
+      <div className="home-show__card-head">
+        <p className="home-show__card-title">{title}</p>
         {action}
       </div>
       {children}
@@ -176,64 +169,56 @@ function PanelShell({
 
 function OverviewVisual() {
   return (
-    <div className="space-y-3">
+    <div className="home-show__stack">
       <PanelShell
         title="Total balance"
         action={
-          <span className="rounded-pill bg-accent/15 px-2 py-0.5 text-[0.5625rem] font-semibold text-accent-text">
-            +2.4%
-          </span>
+          <span className="home-show__delta">+2.4%</span>
         }
       >
-        <p className="mt-2 font-display text-3xl font-semibold tracking-[-0.04em] tabular">
-          $128,821.17
-        </p>
-        <div className="mt-3 h-16">
+        <p className="home-show__balance tabular">$128,821.17</p>
+        <div className="home-show__sparkline">
           <Sparkline
             values={[58, 62, 60, 68, 64, 72, 69, 78, 74, 84, 80, 92]}
             height={64}
-            className="h-full w-full"
+            className="home-spark"
             animate={false}
           />
         </div>
       </PanelShell>
-      <div className="grid grid-cols-3 gap-2.5">
+      <div className="home-show__stats">
         {[
           { label: "Income", value: "$8,250", positive: true },
           { label: "Expenses", value: "$4,869", positive: false },
           { label: "Saved", value: "41%", positive: true },
         ].map((item) => (
-          <div
-            key={item.label}
-            className="rounded-md border border-line bg-surface p-3"
-          >
-            <p className="text-[0.5625rem] uppercase tracking-wider text-muted">
-              {item.label}
-            </p>
+          <div key={item.label} className="home-show__stat">
+            <p className="home-show__stat-label">{item.label}</p>
             <p
-              className={`mt-1 font-display text-sm font-semibold tabular ${
-                item.positive ? "text-positive" : "text-ink"
-              }`}
+              className={
+                item.positive
+                  ? "home-show__stat-value home-show__stat-value--positive tabular"
+                  : "home-show__stat-value tabular"
+              }
             >
               {item.value}
             </p>
           </div>
         ))}
       </div>
-      <div className="rounded-md border border-line bg-surface px-4 py-2">
+      <div className="home-show__transactions">
         {[
           ["Halcyon Studio", "+$1,850.00", true],
           ["Northwind Market", "−$84.32", false],
         ].map(([name, amount, positive]) => (
-          <div
-            key={name as string}
-            className="flex items-center justify-between border-b border-line/60 py-2.5 text-xs last:border-0"
-          >
-            <span className="font-medium">{name}</span>
+          <div key={name as string} className="home-show__transaction">
+            <span className="home-show__transaction-name">{name}</span>
             <span
-              className={`font-semibold tabular ${
-                positive ? "text-positive" : "text-ink"
-              }`}
+              className={
+                positive
+                  ? "home-show__transaction-amount home-show__transaction-amount--positive tabular"
+                  : "home-show__transaction-amount tabular"
+              }
             >
               {amount}
             </span>
@@ -247,43 +232,31 @@ function OverviewVisual() {
 function CardsVisual() {
   const [frozen, setFrozen] = useState(false);
   return (
-    <div className="space-y-3">
-      <div className="relative overflow-hidden rounded-lg bg-ink p-5 text-bg shadow-lift">
-        <div className="flex items-start justify-between">
-          <span className="font-display text-sm font-bold tracking-[0.16em]">
-            MONTRA
-          </span>
-          <span className="text-[0.5625rem] uppercase tracking-[0.18em] text-bg/70">
-            Virtual · Visa
-          </span>
+    <div className="home-show__stack">
+      <div className="home-show__bankcard">
+        <div className="home-show__bankcard-head">
+          <span className="home-show__bankcard-brand">MONTRA</span>
+          <span className="home-show__bankcard-kind">Virtual · Visa</span>
         </div>
-        <p className="mt-12 text-base tracking-[0.24em] text-bg/85 tabular">
+        <p className="home-show__bankcard-number tabular">
           •••• •••• •••• 8871
         </p>
-        <div className="mt-5 flex items-end justify-between text-[0.5625rem] uppercase tracking-wider text-bg/70">
+        <div className="home-show__bankcard-foot">
           <span>Jordan Ellis</span>
           <span className="tabular">03 / 28</span>
         </div>
-        <div
-          aria-hidden
-          className="absolute -right-10 -top-10 h-40 w-40 rounded-full border border-bg/10"
-        />
-        <div
-          aria-hidden
-          className="absolute -right-4 top-6 h-24 w-24 rounded-full border border-accent/25"
-        />
+        <div aria-hidden className="home-show__ring home-show__ring--lg" />
+        <div aria-hidden className="home-show__ring home-show__ring--sm" />
         <AnimatePresence>
           {frozen && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-bg/50 backdrop-blur-[3px]"
+              className="home-show__frozen"
             >
-              <Snowflake className="h-6 w-6 text-bg" aria-hidden />
-              <span className="text-[0.625rem] font-semibold uppercase tracking-[0.16em]">
-                Frozen
-              </span>
+              <Snowflake className="home-icon home-icon--lg home-show__frozen-icon" aria-hidden />
+              <span className="home-show__frozen-label">Frozen</span>
             </motion.div>
           )}
         </AnimatePresence>
@@ -292,18 +265,20 @@ function CardsVisual() {
         title="Card status"
         action={
           <span
-            className={`inline-flex items-center gap-1.5 text-[0.625rem] font-semibold ${
-              frozen ? "text-negative" : "text-positive"
-            }`}
+            className={
+              frozen
+                ? "home-show__status home-show__status--frozen"
+                : "home-show__status home-show__status--active"
+            }
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden />
+            <span className="home-show__status-dot" aria-hidden />
             {frozen ? "Frozen" : "Active"}
           </span>
         }
       >
-        <div className="mt-3 flex items-center justify-between">
-          <div className="flex items-center gap-2 text-xs">
-            <Lock className="h-3.5 w-3.5 text-muted" aria-hidden />
+        <div className="home-show__lock-row">
+          <div className="home-show__lock">
+            <Lock className="home-icon home-icon--sm home-icon--muted" aria-hidden />
             {frozen ? "Charges will be declined" : "Freeze this card instantly"}
           </div>
           <Switch
@@ -312,12 +287,12 @@ function CardsVisual() {
             label="Freeze virtual card"
           />
         </div>
-        <div className="mt-4 flex items-center justify-between text-[0.625rem]">
-          <span className="text-muted">Spent this month</span>
-          <span className="font-medium tabular">$312.18 / $1,500.00</span>
+        <div className="home-show__spent">
+          <span className="home-show__spent-label">Spent this month</span>
+          <span className="home-show__spent-value tabular">$312.18 / $1,500.00</span>
         </div>
-        <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-raised">
-          <div className="h-full w-[21%] rounded-full bg-accent" />
+        <div className="home-show__meter">
+          <div className="home-show__meter-fill" />
         </div>
       </PanelShell>
     </div>
@@ -333,13 +308,13 @@ function PaymentsVisual() {
     <PanelShell
       title="Send money"
       action={
-        <span className="inline-flex items-center gap-1 text-[0.5625rem] text-muted">
-          <Lock className="h-2.5 w-2.5" aria-hidden />
+        <span className="home-show__secure">
+          <Lock className="home-icon home-icon--2xs" aria-hidden />
           Secure
         </span>
       }
     >
-      <div className="mt-4 flex gap-1.5">
+      <div className="home-show__people">
         {people.map((person) => (
           <button
             key={person}
@@ -348,40 +323,38 @@ function PaymentsVisual() {
               setRecipient(person);
               setSent(false);
             }}
-            className={`rounded-pill border px-2.5 py-1.5 text-[0.625rem] font-medium transition-colors ${
+            className={
               recipient === person
-                ? "border-accent bg-accent/10 text-ink"
-                : "border-line text-muted hover:text-ink"
-            }`}
+                ? "home-show__person is-active"
+                : "home-show__person"
+            }
           >
             {person}
           </button>
         ))}
       </div>
-      <p className="mt-6 text-[0.5625rem] uppercase tracking-wider text-muted">
-        Amount
+      <p className="home-show__amount-label">Amount</p>
+      <p className="home-show__amount tabular">
+        $420<span className="home-show__amount-cents">.00</span>
       </p>
-      <p className="mt-1 font-display text-4xl font-semibold tracking-[-0.04em] tabular">
-        $420<span className="text-muted">.00</span>
-      </p>
-      <div className="mt-4 flex items-center justify-between border-t border-line/70 pt-3 text-[0.625rem] text-muted">
+      <div className="home-show__transfer-meta">
         <span>Arrives instantly · no fee</span>
-        <span className="tabular">Balance after: $12,060.32</span>
+        <span className="home-show__transfer-balance tabular">Balance after: $12,060.32</span>
       </div>
       <button
         type="button"
         onClick={() => setSent(true)}
-        className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-pill bg-accent text-[0.75rem] font-semibold text-accent-ink transition-[background-color,transform] hover:bg-accent-strong active:scale-[0.99]"
+        className="home-show__send"
       >
         {sent ? (
           <>
-            <Check className="h-3.5 w-3.5" aria-hidden />
+            <Check className="home-icon home-icon--sm" aria-hidden />
             Sent to {recipient} · demo only
           </>
         ) : (
           <>
             Review transfer
-            <Send className="h-3 w-3" aria-hidden />
+            <Send className="home-icon home-icon--xs" aria-hidden />
           </>
         )}
       </button>
@@ -394,37 +367,35 @@ function AnalyticsVisual() {
   const segments = spendingByCategory.slice(0, 4);
   const circumference = 2 * Math.PI * 34;
   const toneClass = {
-    chart1: "stroke-chart1",
-    chart2: "stroke-chart2",
-    chart3: "stroke-chart3",
-    chart4: "stroke-chart4",
-    chart5: "stroke-chart5",
-    chart6: "stroke-chart6",
+    chart1: "home-show__segment--chart1",
+    chart2: "home-show__segment--chart2",
+    chart3: "home-show__segment--chart3",
+    chart4: "home-show__segment--chart4",
+    chart5: "home-show__segment--chart5",
+    chart6: "home-show__segment--chart6",
   };
   const toneBg = {
-    chart1: "bg-chart1",
-    chart2: "bg-chart2",
-    chart3: "bg-chart3",
-    chart4: "bg-chart4",
-    chart5: "bg-chart5",
-    chart6: "bg-chart6",
+    chart1: "home-show__legend-dot--chart1",
+    chart2: "home-show__legend-dot--chart2",
+    chart3: "home-show__legend-dot--chart3",
+    chart4: "home-show__legend-dot--chart4",
+    chart5: "home-show__legend-dot--chart5",
+    chart6: "home-show__legend-dot--chart6",
   };
   let offset = 0;
 
   const max = Math.max(...monthlyCashflow.slice(-6).map((m) => Math.max(m.income, m.expenses)));
 
   return (
-    <div className="space-y-3">
+    <div className="home-show__stack">
       <PanelShell
         title="Spending mix"
-        action={
-          <span className="text-[0.5625rem] text-muted">December</span>
-        }
+        action={<span className="home-show__card-note">December</span>}
       >
-        <div className="mt-3 flex items-center gap-6">
-          <div className="relative h-24 w-24 shrink-0">
-            <svg viewBox="0 0 80 80" className="h-full w-full -rotate-90" aria-hidden>
-              <circle cx="40" cy="40" r="34" fill="none" strokeWidth="8" className="stroke-raised" />
+        <div className="home-show__mix">
+          <div className="home-show__donut">
+            <svg viewBox="0 0 80 80" className="home-show__donut-svg" aria-hidden>
+              <circle cx="40" cy="40" r="34" fill="none" strokeWidth="8" className="home-show__donut-track" />
               {segments.map((segment) => {
                 const length = (segment.value / total) * circumference;
                 const dash = `${length} ${circumference - length}`;
@@ -439,26 +410,26 @@ function AnalyticsVisual() {
                     strokeDasharray={dash}
                     strokeDashoffset={-offset}
                     strokeLinecap="butt"
-                    className={toneClass[segment.tone]}
+                    className={`home-show__segment ${toneClass[segment.tone]}`}
                   />
                 );
                 offset += length;
                 return el;
               })}
             </svg>
-            <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="font-display text-sm font-semibold tabular">$4.9k</span>
-              <span className="text-[0.5rem] uppercase tracking-wider text-muted">spent</span>
+            <div className="home-show__donut-center">
+              <span className="home-show__donut-value tabular">$4.9k</span>
+              <span className="home-show__donut-label">spent</span>
             </div>
           </div>
-          <ul className="flex-1 space-y-1.5">
+          <ul className="home-show__legend">
             {segments.map((segment) => (
-              <li key={segment.category} className="flex items-center justify-between gap-2 text-[0.625rem]">
-                <span className="flex items-center gap-1.5 text-muted">
-                  <span className={`h-1.5 w-1.5 rounded-full ${toneBg[segment.tone]}`} />
+              <li key={segment.category} className="home-show__legend-item">
+                <span className="home-show__legend-name">
+                  <span className={`home-show__legend-dot ${toneBg[segment.tone]}`} />
                   {segment.category}
                 </span>
-                <span className="font-medium tabular">
+                <span className="home-show__legend-value tabular">
                   {Math.round((segment.value / total) * 100)}%
                 </span>
               </li>
@@ -469,18 +440,18 @@ function AnalyticsVisual() {
 
       <PanelShell
         title="Income vs expenses"
-        action={<span className="text-[0.5625rem] text-muted">Last 6 months</span>}
+        action={<span className="home-show__card-note">Last 6 months</span>}
       >
-        <div className="mt-4 flex h-24 items-end gap-2.5">
+        <div className="home-show__chart">
           {monthlyCashflow.slice(-6).map((month) => (
-            <div key={month.month} className="flex flex-1 flex-col items-center gap-1">
-              <div className="flex h-20 w-full items-end justify-center gap-0.5">
+            <div key={month.month} className="home-show__column">
+              <div className="home-show__bars">
                 <motion.span
                   initial={{ height: 0 }}
                   whileInView={{ height: `${(month.income / max) * 100}%` }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.7, ease: EASE }}
-                  className="w-1/2 rounded-t-[2px] bg-accent/70"
+                  className="home-show__bar home-show__bar--income"
                   title="Income"
                 />
                 <motion.span
@@ -488,11 +459,11 @@ function AnalyticsVisual() {
                   whileInView={{ height: `${(month.expenses / max) * 100}%` }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.7, delay: 0.08, ease: EASE }}
-                  className="w-1/2 rounded-t-[2px] bg-chart5/60"
+                  className="home-show__bar home-show__bar--expenses"
                   title="Expenses"
                 />
               </div>
-              <span className="text-[0.5rem] text-muted">{formatMonth(month.month)}</span>
+              <span className="home-show__month">{formatMonth(month.month)}</span>
             </div>
           ))}
         </div>

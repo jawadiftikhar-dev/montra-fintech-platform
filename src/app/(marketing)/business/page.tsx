@@ -44,78 +44,78 @@ const businessPlan = plans.find((plan) => plan.id === "business")!;
 export default function BusinessPage() {
   return (
     <>
-      <section className="relative overflow-hidden pb-14 pt-32 sm:pt-36 lg:pt-40">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="ledger-grid absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black_20%,transparent_75%)]" />
-          <div className="absolute -left-32 top-20 h-[26rem] w-[26rem] rounded-full bg-accent/[0.07] blur-[100px]" />
+      <section className="biz-hero">
+        <div aria-hidden className="biz-hero__decor">
+          <div className="biz-hero__grid" />
+          <div className="biz-hero__glow" />
         </div>
-        <div className="shell grid items-center gap-12 lg:grid-cols-12 lg:gap-6">
-          <div className="lg:col-span-6">
-            <div className="flex items-center gap-3 text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-muted">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
+        <div className="shell biz-hero__layout">
+          <div className="biz-hero__copy">
+            <div className="biz-hero__eyebrow">
+              <span className="biz-hero__dot" aria-hidden />
               MONTRA for business
             </div>
-            <h1 className="mt-6 text-display-lg">
+            <h1 className="biz-hero__title display-lg">
               Business money,
               <br />
               without the second app.
             </h1>
-            <p className="mt-5 max-w-md text-[0.9375rem] leading-relaxed text-muted">
+            <p className="biz-hero__desc">
               Corporate cards with limits that hold, approvals that do not live
               in a group chat, and the same clear analytics you get for your own
               money.
             </p>
-            <div className="mt-8 flex flex-wrap gap-2.5">
+            <div className="biz-hero__actions">
               <Link href="/signup" className={buttonStyles({ variant: "accent", size: "lg" })}>
                 Open a business account
-                <ArrowUpRight className="h-4 w-4" aria-hidden />
+                <ArrowUpRight className="biz-hero__btn-icon" aria-hidden />
               </Link>
               <Link href="#pricing" className={buttonStyles({ variant: "outline", size: "lg" })}>
                 Business pricing
-                <ArrowRight className="h-4 w-4" aria-hidden />
+                <ArrowRight className="biz-hero__btn-icon" aria-hidden />
               </Link>
             </div>
-            <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted">
+            <ul className="biz-hero__assurances">
               {["Roles and permissions", "Team cards", "Accounting exports"].map((item) => (
-                <li key={item} className="flex items-center gap-1.5">
-                  <Check className="h-3 w-3 text-accent-text" aria-hidden />
+                <li key={item} className="biz-hero__assurance">
+                  <Check className="biz-hero__check" aria-hidden />
                   {item}
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="lg:col-span-5 lg:col-start-8">
+          <div className="biz-hero__visual">
             <Reveal delay={0.1}>
-              <div className="relative rounded-xl border border-line bg-surface p-2.5 shadow-lift">
-                <div className="rounded-lg border border-line/80 bg-bg/70 p-4">
-                  <div className="flex items-start justify-between">
+              <div className="biz-spend">
+                <div className="biz-spend__inner">
+                  <div className="biz-spend__head">
                     <div>
-                      <p className="text-[0.5625rem] font-medium uppercase tracking-[0.12em] text-muted">
+                      <p className="biz-spend__label">
                         Team spend · December
                       </p>
-                      <p className="mt-1.5 font-display text-2xl font-semibold tracking-[-0.04em] tabular">
+                      <p className="biz-spend__total">
                         {formatCurrency(10240, true)}
                       </p>
                     </div>
-                    <span className="inline-flex items-center gap-1 rounded-pill bg-accent/15 px-2 py-0.5 text-[0.5625rem] font-semibold text-accent-text">
-                      <TrendingUp className="h-2.5 w-2.5" aria-hidden />
+                    <span className="biz-spend__badge">
+                      <TrendingUp className="biz-spend__badge-icon" aria-hidden />
                       On plan
                     </span>
                   </div>
-                  <ul className="mt-4 space-y-3">
+                  <ul className="biz-spend__list">
                     {teamSpend.map((member) => (
                       <li key={member.name}>
-                        <div className="flex items-center gap-2">
+                        <div className="biz-spend__member">
                           <Avatar name={member.name} size="xs" tone={member.tone} />
-                          <span className="flex-1 text-[0.625rem] font-medium">{member.name}</span>
-                          <span className="text-[0.5625rem] tabular text-muted">
+                          <span className="biz-spend__member-name">{member.name}</span>
+                          <span className="biz-spend__member-nums">
                             {formatCurrency(member.spent, true)} / {formatCurrency(member.limit, true)}
                           </span>
                         </div>
-                        <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-raised">
+                        <div className="biz-spend__meter">
                           <div
-                            className="h-full rounded-full bg-accent"
+                            className="biz-spend__meter-fill"
                             style={{ width: `${(member.spent / member.limit) * 100}%` }}
                           />
                         </div>
@@ -123,30 +123,32 @@ export default function BusinessPage() {
                     ))}
                   </ul>
                 </div>
-                <div className="mt-2.5 rounded-lg border border-line/80 bg-bg/70 p-3.5">
-                  <div className="flex items-center justify-between">
-                    <p className="text-[0.5625rem] font-medium uppercase tracking-[0.12em] text-muted">
+                <div className="biz-approvals">
+                  <div className="biz-approvals__head">
+                    <p className="biz-approvals__label">
                       Approvals
                     </p>
-                    <span className="rounded-full bg-negative/10 px-1.5 py-0.5 text-[0.5rem] font-semibold text-negative">
+                    <span className="biz-approvals__waiting">
                       1 waiting
                     </span>
                   </div>
                   {approvals.slice(0, 2).map((approval) => (
-                    <div key={approval.vendor} className="mt-2.5 flex items-center gap-2 border-t border-line/50 pt-2.5 first:border-0 first:pt-0">
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-raised text-muted">
-                        <Receipt className="h-3 w-3" aria-hidden />
+                    <div key={approval.vendor} className="biz-approvals__row">
+                      <span className="biz-approvals__icon">
+                        <Receipt className="biz-approvals__icon-svg" aria-hidden />
                       </span>
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-[0.625rem] font-medium">{approval.vendor}</p>
-                        <p className="text-[0.5rem] text-muted">{approval.person}</p>
+                      <div className="biz-approvals__main">
+                        <p className="biz-approvals__vendor">{approval.vendor}</p>
+                        <p className="biz-approvals__person">{approval.person}</p>
                       </div>
-                      <span className="text-[0.625rem] font-semibold tabular">
+                      <span className="biz-approvals__amount">
                         {formatCurrency(approval.amount)}
                       </span>
                       <span
-                        className={`h-1.5 w-1.5 rounded-full ${
-                          approval.status === "pending" ? "bg-warning" : "bg-positive"
+                        className={`biz-approvals__status ${
+                          approval.status === "pending"
+                            ? "biz-approvals__status--pending"
+                            : "biz-approvals__status--approved"
                         }`}
                         title={approval.status}
                       />
@@ -159,53 +161,53 @@ export default function BusinessPage() {
         </div>
       </section>
 
-      <section className="section border-t border-line">
+      <section className="section biz-surfaces">
         <div className="shell">
-          <div className="grid gap-6 md:grid-cols-12 md:items-end">
-            <h2 className="text-display-md md:col-span-7">
+          <div className="biz-surfaces__intro">
+            <h2 className="biz-surfaces__title display-md">
               Run the company&apos;s money like a good product.
             </h2>
-            <p className="text-sm leading-relaxed text-muted md:col-span-4 md:col-start-9">
+            <p className="biz-surfaces__desc">
               Three surfaces, one workspace. No separate admin login for the
               person who actually pays the bills.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-3 md:mt-14 md:grid-cols-12">
-            <Reveal className="md:col-span-7">
-              <article className="flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface p-6 md:p-7">
-                <CreditCard className="h-4 w-4 text-muted" aria-hidden />
-                <h3 className="mt-6 font-display text-xl font-semibold tracking-tight">
+          <div className="biz-surfaces__grid">
+            <Reveal className="biz-surfaces__cards">
+              <article className="biz-card biz-card--cards">
+                <CreditCard className="biz-card__icon" aria-hidden />
+                <h3 className="biz-card__title">
                   Corporate cards with real limits.
                 </h3>
-                <p className="mt-1.5 max-w-md text-[0.8125rem] leading-relaxed text-muted">
+                <p className="biz-card__body">
                   Issue a card per person or per vendor. Limits are enforced at
                   the moment of the charge, and freezing is instant.
                 </p>
-                <div className="relative mt-8 h-40 flex-1">
+                <div className="biz-card-stack">
                   {[0, 1, 2].map((index) => (
                     <div
                       key={index}
-                      className="absolute left-1/2 top-2 h-32 w-52 overflow-hidden rounded-md border border-line bg-ink text-bg shadow-lift"
+                      className="biz-card-stack__item"
                       style={{
                         transform: `translateX(calc(-50% + ${(index - 1) * 34}px)) rotate(${(index - 1) * 5}deg) translateY(${index === 1 ? -10 : 6}px)`,
                         zIndex: index === 1 ? 3 : index === 0 ? 2 : 1,
                       }}
                     >
-                      <div className="flex h-full flex-col justify-between p-4">
-                        <div className="flex items-center justify-between">
-                          <span className="font-display text-[0.625rem] font-bold tracking-[0.16em]">
+                      <div className="biz-card-stack__inner">
+                        <div className="biz-card-stack__top">
+                          <span className="biz-card-stack__brand">
                             MONTRA
                           </span>
-                          <span className="text-[0.5rem] uppercase tracking-wider text-bg/70">
+                          <span className="biz-card-stack__kind">
                             {index === 1 ? "Physical" : "Virtual"}
                           </span>
                         </div>
                         <div>
-                          <p className="text-[0.625rem] tracking-[0.2em] text-bg/70 tabular">
+                          <p className="biz-card-stack__number">
                             •••• {index === 1 ? "4412" : index === 0 ? "8871" : "2290"}
                           </p>
-                          <p className="mt-2 text-[0.5rem] uppercase tracking-wider text-bg/70">
+                          <p className="biz-card-stack__holder">
                             {index === 1 ? "Jordan Ellis" : index === 0 ? "Design" : "Ops"}
                           </p>
                         </div>
@@ -216,31 +218,31 @@ export default function BusinessPage() {
               </article>
             </Reveal>
 
-            <Reveal delay={0.06} className="md:col-span-5">
-              <article className="flex h-full flex-col rounded-lg border border-line bg-surface p-6 md:p-7">
-                <Users className="h-4 w-4 text-muted" aria-hidden />
-                <h3 className="mt-6 font-display text-xl font-semibold tracking-tight">
+            <Reveal delay={0.06} className="biz-surfaces__team">
+              <article className="biz-card">
+                <Users className="biz-card__icon" aria-hidden />
+                <h3 className="biz-card__title">
                   Team expenses, settled in one place.
                 </h3>
-                <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-muted">
+                <p className="biz-card__body">
                   Receipts attached, categories correct, approvals visible to
                   everyone who needs them.
                 </p>
-                <ul className="mt-6 divide-y divide-line/60">
+                <ul className="biz-team">
                   {approvals.map((approval) => (
-                    <li key={approval.vendor} className="flex items-center gap-2.5 py-3 first:pt-0">
+                    <li key={approval.vendor} className="biz-team__row">
                       <Avatar name={approval.person} size="xs" />
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-[0.6875rem] font-medium">{approval.vendor}</p>
-                        <p className="text-[0.5625rem] text-muted">{approval.person}</p>
+                      <div className="biz-team__main">
+                        <p className="biz-team__vendor">{approval.vendor}</p>
+                        <p className="biz-team__person">{approval.person}</p>
                       </div>
-                      <span className="text-[0.6875rem] font-semibold tabular">
+                      <span className="biz-team__amount">
                         {formatCurrency(approval.amount)}
                       </span>
                       {approval.status === "pending" ? (
-                        <Clock3 className="h-3 w-3 text-warning" aria-label="Pending" />
+                        <Clock3 className="biz-team__status biz-team__status--pending" aria-label="Pending" />
                       ) : (
-                        <CircleCheck className="h-3 w-3 text-positive" aria-label="Approved" />
+                        <CircleCheck className="biz-team__status biz-team__status--approved" aria-label="Approved" />
                       )}
                     </li>
                   ))}
@@ -248,61 +250,65 @@ export default function BusinessPage() {
               </article>
             </Reveal>
 
-            <Reveal delay={0.1} className="md:col-span-12">
-              <article className="grid gap-8 rounded-lg border border-line bg-surface p-6 md:grid-cols-12 md:p-8">
-                <div className="md:col-span-4">
-                  <Layers className="h-4 w-4 text-muted" aria-hidden />
-                  <h3 className="mt-6 font-display text-xl font-semibold tracking-tight">
+            <Reveal delay={0.1} className="biz-surfaces__analytics">
+              <article className="biz-card biz-analytics">
+                <div className="biz-analytics__copy">
+                  <Layers className="biz-card__icon" aria-hidden />
+                  <h3 className="biz-card__title">
                     Business analytics that end in a decision.
                   </h3>
-                  <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-muted">
+                  <p className="biz-card__body">
                     Burn, runway, category mix and team spend against plan, all
                     filterable and exportable.
                   </p>
                   <Link
                     href="/dashboard/analytics"
-                    className="mt-5 inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-ink"
+                    className="biz-card__link"
                   >
-                    <span className="link-underline">Open analytics demo</span>
-                    <ArrowRight className="h-3 w-3" aria-hidden />
+                    <span className="biz-card__link-label">Open analytics demo</span>
+                    <ArrowRight className="biz-card__link-icon" aria-hidden />
                   </Link>
                 </div>
-                <div className="md:col-span-8">
-                  <div className="grid grid-cols-3 gap-2.5">
+                <div className="biz-analytics__viz">
+                  <div className="biz-analytics__metrics">
                     {[
                       { label: "Net burn", value: "−$4.2k" },
                       { label: "Runway", value: "14 mo" },
                       { label: "Team spend", value: "$10.2k" },
                     ].map((metric) => (
-                      <div key={metric.label} className="rounded-md border border-line bg-bg/50 p-3">
-                        <p className="text-[0.5625rem] uppercase tracking-wider text-muted">
+                      <div key={metric.label} className="biz-metric">
+                        <p className="biz-metric__label">
                           {metric.label}
                         </p>
-                        <p className="mt-1 font-display text-base font-semibold tabular">
+                        <p className="biz-metric__value">
                           {metric.value}
                         </p>
                       </div>
                     ))}
                   </div>
-                  <div className="mt-4 flex h-28 items-end gap-2 rounded-md border border-line bg-bg/50 p-3">
+                  <div className="biz-analytics__chart">
                     {[42, 58, 46, 66, 54, 72, 62, 84, 70, 92, 78, 88].map((height, index) => (
-                      <div key={index} className="flex flex-1 flex-col items-center gap-1">
+                      <div key={index} className="biz-analytics__bar-col">
                         <div
-                          className={`w-full rounded-t-[2px] ${index % 2 === 0 ? "bg-accent/70" : "bg-chart5/50"}`}
+                          className={`biz-analytics__bar ${
+                            index % 2 === 0
+                              ? "biz-analytics__bar--accent"
+                              : "biz-analytics__bar--alt"
+                          }`}
                           style={{ height: `${height}%` }}
                         />
                         {index % 3 === 0 && (
-                          <span className="text-[0.4375rem] text-muted">
+                          <span className="biz-analytics__axis">
                             {["J", "A", "J", "O"][index / 3]}
                           </span>
                         )}
                       </div>
                     ))}
                   </div>
-                  <div className="mt-2 flex items-center gap-4 text-[0.5rem] text-muted">
-                    <span className="flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-accent/70" /> Operating</span>
-                    <span className="flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-chart5/50" /> Payroll</span>
-                    <span className="ml-auto">Jan – Dec 2026</span>
+                  <div className="biz-analytics__legend">
+                    <span className="biz-analytics__legend-item"><span className="biz-analytics__legend-dot biz-analytics__legend-dot--accent" /> Operating</span>
+                    <span className="biz-analytics__legend-item"><span className="biz-analytics__legend-dot biz-analytics__legend-dot--alt" /> Payroll</span>
+                    <span className="biz-analytics__period">Jan – Dec 2026</span>
                   </div>
                 </div>
               </article>
@@ -311,24 +317,24 @@ export default function BusinessPage() {
         </div>
       </section>
 
-      <section className="section border-t border-line bg-surface/40">
-        <div className="shell grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <h2 className="text-display-md md:sticky md:top-28">Everyone gets the right view.</h2>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
+      <section className="section biz-roles">
+        <div className="shell biz-roles__layout">
+          <div className="biz-roles__intro">
+            <h2 className="biz-roles__title display-md">Everyone gets the right view.</h2>
+            <p className="biz-roles__desc">
               Permissions are explicit and visible. Nobody has to share a password to pay an invoice.
             </p>
           </div>
-          <div className="grid gap-3 md:col-span-7 md:col-start-6 sm:grid-cols-2">
-            <figure className="overflow-hidden rounded-lg border border-line bg-surface sm:col-span-2">
+          <div className="biz-roles__content">
+            <figure className="biz-roles__figure">
               <Image
                 src="/images/business-team.jpg"
                 alt="A team meeting around a table in a bright office"
                 width={960}
                 height={640}
-                className="h-56 w-full object-cover md:h-72"
+                className="biz-roles__image"
               />
-              <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-4 py-2.5 text-[0.625rem] text-muted">
+              <figcaption className="biz-roles__caption">
                 <span>Spending decisions are better when the whole team can see them.</span>
                 <span>CC0 · StockSnap</span>
               </figcaption>
@@ -339,16 +345,16 @@ export default function BusinessPage() {
               { role: "Member", detail: "Their own card and receipts, nothing else.", items: ["Own card", "Upload receipts", "View own spend"] },
               { role: "Accountant", detail: "Read-only visibility with clean exports.", items: ["View only", "CSV / OFX export", "No card access"] },
             ].map((role) => (
-              <div key={role.role} className="rounded-lg border border-line bg-surface p-5">
-                <div className="flex items-center justify-between">
-                  <h3 className="font-display text-sm font-semibold tracking-tight">{role.role}</h3>
-                  <ShieldCheck className="h-3.5 w-3.5 text-muted" aria-hidden />
+              <div key={role.role} className="biz-role">
+                <div className="biz-role__head">
+                  <h3 className="biz-role__title">{role.role}</h3>
+                  <ShieldCheck className="biz-role__shield" aria-hidden />
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-muted">{role.detail}</p>
-                <ul className="mt-4 space-y-1.5 border-t border-line pt-3">
+                <p className="biz-role__desc">{role.detail}</p>
+                <ul className="biz-role__items">
                   {role.items.map((item) => (
-                    <li key={item} className="flex items-center gap-1.5 text-[0.6875rem] text-ink/75">
-                      <Check className="h-2.5 w-2.5 text-accent-text" aria-hidden />
+                    <li key={item} className="biz-role__item">
+                      <Check className="biz-role__check" aria-hidden />
                       {item}
                     </li>
                   ))}
@@ -359,46 +365,46 @@ export default function BusinessPage() {
         </div>
       </section>
 
-      <section id="pricing" className="section scroll-mt-24 border-t border-line">
+      <section id="pricing" className="section biz-pricing">
         <div className="shell">
-          <div className="grid gap-8 rounded-xl border border-line bg-surface p-7 md:grid-cols-12 md:p-10">
-            <div className="md:col-span-6">
-              <div className="flex items-center gap-3 text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-muted">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
+          <div className="biz-pricing__panel">
+            <div className="biz-pricing__copy">
+              <div className="biz-pricing__eyebrow">
+                <span className="biz-pricing__dot" aria-hidden />
                 Business plan
               </div>
-              <h2 className="mt-4 text-display-md">One plan for the whole team.</h2>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
+              <h2 className="biz-pricing__title display-md">One plan for the whole team.</h2>
+              <p className="biz-pricing__desc">
                 {businessPlan.tagline} Includes everything in Pro, plus team
                 workspaces, approvals and accounting exports. View-only guests
                 are free.
               </p>
-              <div className="mt-6 flex items-baseline gap-1.5">
-                <span className="font-display text-4xl font-semibold tracking-[-0.05em] tabular">
+              <div className="biz-pricing__price">
+                <span className="biz-pricing__amount">
                   ${businessPlan.monthly}
                 </span>
-                <span className="text-xs text-muted">/ month · or ${businessPlan.yearlyMonthly} billed yearly</span>
+                <span className="biz-pricing__period">/ month · or ${businessPlan.yearlyMonthly} billed yearly</span>
               </div>
-              <div className="mt-6 flex flex-wrap gap-2.5">
+              <div className="biz-pricing__actions">
                 <Link href="/signup" className={buttonStyles({ variant: "accent", size: "md" })}>
                   Start a business workspace
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                  <ArrowUpRight className="biz-pricing__btn-icon" aria-hidden />
                 </Link>
                 <Link href="/contact" className={buttonStyles({ variant: "outline", size: "md" })}>
                   Talk to sales
                 </Link>
               </div>
             </div>
-            <div className="md:col-span-5 md:col-start-8">
-              <ul className="grid gap-2.5">
+            <div className="biz-pricing__features-wrap">
+              <ul className="biz-pricing__features">
                 {businessPlan.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2 text-[0.8125rem] text-ink/80">
-                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-text" aria-hidden />
+                  <li key={feature} className="biz-pricing__feature">
+                    <Check className="biz-pricing__check" aria-hidden />
                     {feature}
                   </li>
                 ))}
               </ul>
-              <p className="mt-5 border-t border-line pt-4 text-[0.6875rem] leading-relaxed text-muted">
+              <p className="biz-pricing__note">
                 Demo note: business banking in this concept is simulated. A
                 production deployment would operate through regulated partners.
               </p>

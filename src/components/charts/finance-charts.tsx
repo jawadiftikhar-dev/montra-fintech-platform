@@ -28,22 +28,20 @@ function TooltipCard({
   rows: { name: string; value: number; color?: string; currency?: boolean }[];
 }) {
   return (
-    <div className="rounded-sm border border-line bg-surface px-3 py-2 shadow-lift">
-      <p className="text-[0.5625rem] font-medium uppercase tracking-[0.12em] text-muted">
-        {label}
-      </p>
-      <div className="mt-1.5 space-y-1">
+    <div className="chart-tooltip">
+      <p className="chart-tooltip__label">{label}</p>
+      <div className="chart-tooltip__rows">
         {rows.map((row) => (
-          <div key={row.name} className="flex items-center gap-2 text-[0.6875rem]">
+          <div key={row.name} className="chart-tooltip__row">
             {row.color && (
               <span
-                className="h-1.5 w-1.5 shrink-0 rounded-full"
+                className="chart-tooltip__dot"
                 style={{ background: row.color }}
                 aria-hidden
               />
             )}
-            <span className="text-muted">{row.name}</span>
-            <span className="ml-auto font-semibold tabular">
+            <span className="chart-tooltip__name">{row.name}</span>
+            <span className="chart-tooltip__value">
               {row.currency === false
                 ? formatCompact(row.value)
                 : formatCurrency(row.value, true)}
@@ -319,7 +317,7 @@ export function SpendingDonut({
   const colors = useChartColors();
 
   return (
-    <div className={`relative ${className ?? ""}`} style={{ height }}>
+    <div className={`chart-donut ${className ?? ""}`} style={{ height }}>
       <ResponsiveContainer width="100%" height="100%">
         <PieChart>
           <Pie
@@ -361,16 +359,12 @@ export function SpendingDonut({
         </PieChart>
       </ResponsiveContainer>
       {(centerLabel || centerValue) && (
-        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+        <div className="chart-donut__center">
           {centerLabel && (
-            <span className="text-[0.5625rem] font-medium uppercase tracking-[0.12em] text-muted">
-              {centerLabel}
-            </span>
+            <span className="chart-donut__label">{centerLabel}</span>
           )}
           {centerValue && (
-            <span className="mt-0.5 font-display text-lg font-semibold tracking-tight tabular">
-              {centerValue}
-            </span>
+            <span className="chart-donut__value">{centerValue}</span>
           )}
         </div>
       )}

@@ -47,19 +47,19 @@ export function LoginForm() {
   }
 
   return (
-    <div className="w-full max-w-sm">
-      <p className="flex items-center gap-2 text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-muted">
-        <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
+    <div className="auth-form">
+      <p className="auth-form__kicker">
+        <span className="auth-form__dot" aria-hidden />
         Welcome back
       </p>
-      <h1 className="mt-3 text-3xl font-semibold tracking-[-0.04em] md:text-4xl">
+      <h1 className="auth-form__title">
         Sign in to MONTRA.
       </h1>
-      <p className="mt-2 text-sm leading-relaxed text-muted">
+      <p className="auth-form__lede">
         Your accounts, cards and budgets in one clear view.
       </p>
 
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-7 space-y-4">
+      <form onSubmit={handleSubmit(onSubmit)} noValidate className="auth-form__body">
         <Field label="Email" htmlFor="login-email" error={errors.email?.message}>
           <Input
             id="login-email"
@@ -80,59 +80,59 @@ export function LoginForm() {
           />
         </Field>
 
-        <div className="flex items-center justify-between gap-3">
-          <label className="flex cursor-pointer items-center gap-2 text-xs text-muted">
+        <div className="auth-form__options">
+          <label className="checkbox auth-form__remember">
             <input
               type="checkbox"
-              className="h-3.5 w-3.5 rounded-xs border-line accent-accent"
+              className="auth-form__checkbox"
               {...register("remember")}
             />
             Keep me signed in
           </label>
           <Link
             href="/forgot-password"
-            className="text-xs font-medium text-ink underline decoration-accent underline-offset-4"
+            className="auth-form__forgot"
           >
             Forgot password?
           </Link>
         </div>
 
-        <Button type="submit" variant="accent" size="lg" disabled={isSubmitting} className="w-full">
+        <Button type="submit" variant="accent" size="lg" disabled={isSubmitting} className="btn--block auth-form__submit">
           {isSubmitting ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+              <Loader2 className="auth-form__spinner" aria-hidden />
               Signing in…
             </>
           ) : (
             <>
               Sign in
-              <ArrowRight className="h-4 w-4" aria-hidden />
+              <ArrowRight className="auth-form__icon" aria-hidden />
             </>
           )}
         </Button>
       </form>
 
-      <div className="my-5 flex items-center gap-3">
-        <span className="h-px flex-1 bg-line" aria-hidden />
-        <span className="text-[0.5625rem] uppercase tracking-[0.16em] text-muted">or</span>
-        <span className="h-px flex-1 bg-line" aria-hidden />
+      <div className="auth-form__divider">
+        <span className="auth-form__divider-line" aria-hidden />
+        <span className="auth-form__divider-label">or</span>
+        <span className="auth-form__divider-line" aria-hidden />
       </div>
 
-      <div className="space-y-2">
-        <Button variant="outline" size="md" className="w-full" onClick={fillDemo}>
+      <div className="auth-form__alternates">
+        <Button variant="outline" size="md" className="btn--block" onClick={fillDemo}>
           Use demo credentials
         </Button>
-        <Button variant="ghost" size="md" className="w-full text-muted"
+        <Button variant="ghost" size="md" className="btn--block auth-form__skip"
           onClick={() => router.push("/dashboard")}
         >
-          <Play className="h-3.5 w-3.5" aria-hidden />
+          <Play className="auth-form__play" aria-hidden />
           Skip to the dashboard demo
         </Button>
       </div>
 
-      <p className="mt-6 text-center text-xs text-muted">
+      <p className="auth-form__switch">
         New to MONTRA?{" "}
-        <Link href="/signup" className="font-medium text-ink underline decoration-accent underline-offset-4">
+        <Link href="/signup" className="auth-form__switch-link">
           Create an account
         </Link>
       </p>

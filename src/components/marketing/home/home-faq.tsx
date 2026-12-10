@@ -5,30 +5,27 @@ import { homeFaqs } from "@/data/site-content";
 
 export function HomeFaq() {
   return (
-    <section className="section border-t border-line">
+    <section className="section home-faq">
       <div className="shell">
-        <div className="grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <div className="md:sticky md:top-28">
-              <h2 className="text-display-md">
+        <div className="home-faq__grid">
+          <div className="home-faq__aside">
+            <div className="home-faq__sticky">
+              <h2 className="home-faq__title display-md">
                 Questions,
                 <br />
                 answered.
               </h2>
-              <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
+              <p className="home-faq__body">
                 The honest version, including what this product is and is not
                 yet.
               </p>
-              <Link
-                href="/contact"
-                className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-ink"
-              >
-                <span className="link-underline">Ask us something else</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+              <Link href="/contact" className="home-faq__link">
+                <span className="home-link">Ask us something else</span>
+                <ArrowUpRight className="home-icon home-icon--sm" aria-hidden />
               </Link>
             </div>
           </div>
-          <div className="md:col-span-7 md:col-start-6">
+          <div className="home-faq__accordion">
             <Accordion items={homeFaqs} defaultOpen="home-1" />
           </div>
         </div>

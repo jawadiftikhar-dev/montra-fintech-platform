@@ -17,18 +17,16 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-bg px-4 py-16">
-      <div className="w-full max-w-lg">
-        <p className="mb-4 text-center text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-muted">
-          MONTRA · Something broke
-        </p>
-        <div className="rounded-xl border border-line bg-surface p-5">
+    <div className="app-error">
+      <div className="app-error__inner">
+        <p className="app-error__eyebrow">MONTRA · Something broke</p>
+        <div className="app-error__card">
           <ErrorState
             title="This view could not load"
             description="Something failed while rendering. Your demo data was not changed. Try again, or head back to a known page."
             onRetry={reset}
           />
-          <div className="mt-4 flex justify-center gap-2">
+          <div className="app-error__actions">
             <Link href="/" className={buttonStyles({ variant: "outline", size: "sm" })}>
               Back home
             </Link>

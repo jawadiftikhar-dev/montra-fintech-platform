@@ -16,51 +16,46 @@ export function Pagination({
 }) {
   if (totalPages <= 1) return null;
 
-  const pages = Array.from({ length: totalPages }, (_, i) => i + 1).filter(
-    (p) => p === 1 || p === totalPages || Math.abs(p - page) <= 1,
+  const pages = Array.from({ length: totalPages }, (_, index) => index + 1).filter(
+    (value) =>
+      value === 1 ||
+      value === totalPages ||
+      Math.abs(value - page) <= 1,
   );
 
   return (
-    <nav
-      aria-label="Pagination"
-      className={cn("flex items-center justify-between gap-3", className)}
-    >
+    <nav aria-label="Pagination" className={cn("pager", className)}>
       <button
         type="button"
         onClick={() => onPageChange(page - 1)}
         disabled={page === 1}
-        className="inline-flex h-9 items-center gap-1.5 rounded-pill border border-line px-3.5 text-xs font-medium text-ink transition-colors hover:bg-raised disabled:pointer-events-none disabled:opacity-40"
+        className="pager__btn"
       >
-        <ChevronLeft className="h-3.5 w-3.5" aria-hidden />
+        <ChevronLeft size={14} aria-hidden />
         Previous
       </button>
 
-      <div className="hidden items-center gap-1 sm:flex">
-        {pages.map((p, index) => {
+      <div className="pager__pages">
+        {pages.map((value, index) => {
           const previous = pages[index - 1];
-          const gap = previous !== undefined && p - previous > 1;
+          const gap = previous !== undefined && value - previous > 1;
           return (
-            <span key={p} className="flex items-center gap-1">
-              {gap && <span className="px-1 text-xs text-muted">…</span>}
+            <span key={value} className="cluster" style={{ gap: "0.25rem" }}>
+              {gap && <span className="pager__ellipsis">…</span>}
               <button
                 type="button"
-                aria-current={p === page ? "page" : undefined}
-                onClick={() => onPageChange(p)}
-                className={cn(
-                  "h-9 min-w-9 rounded-full px-2 text-xs font-semibold tabular transition-colors",
-                  p === page
-                    ? "bg-ink text-bg"
-                    : "text-muted hover:bg-raised hover:text-ink",
-                )}
+                aria-current={value === page ? "page" : undefined}
+                onClick={() => onPageChange(value)}
+                className="pager__page"
               >
-                {p}
+                {value}
               </button>
             </span>
           );
         })}
       </div>
 
-      <span className="text-xs tabular text-muted sm:hidden">
+      <span className="pager__status">
         {page} / {totalPages}
       </span>
 
@@ -68,10 +63,10 @@ export function Pagination({
         type="button"
         onClick={() => onPageChange(page + 1)}
         disabled={page === totalPages}
-        className="inline-flex h-9 items-center gap-1.5 rounded-pill border border-line px-3.5 text-xs font-medium text-ink transition-colors hover:bg-raised disabled:pointer-events-none disabled:opacity-40"
+        className="pager__btn"
       >
         Next
-        <ChevronRight className="h-3.5 w-3.5" aria-hidden />
+        <ChevronRight size={14} aria-hidden />
       </button>
     </nav>
   );

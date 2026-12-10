@@ -36,35 +36,25 @@ export function DashboardSidebar() {
   return (
     <aside
       aria-label="Dashboard navigation"
-      className={cn(
-        "fixed inset-y-0 left-0 z-40 hidden flex-col border-r border-line bg-surface transition-[width] duration-300 ease-out lg:flex",
-        sidebarCollapsed ? "w-[4.75rem]" : "w-[16.5rem]",
-      )}
+      className={cn("dash-sidebar", sidebarCollapsed && "is-collapsed")}
     >
-      <div
-        className={cn(
-          "flex h-16 shrink-0 items-center border-b border-line px-4",
-          sidebarCollapsed ? "justify-center px-0" : "justify-between",
-        )}
-      >
+      <div className="dash-sidebar__head">
         {sidebarCollapsed ? (
           <Link href="/dashboard" aria-label="MONTRA dashboard">
-            <LogoMark className="h-8 w-8" />
+            <LogoMark className="dash-sidebar__mark" />
           </Link>
         ) : (
           <Logo href="/dashboard" />
         )}
       </div>
 
-      <nav className="flex-1 overflow-y-auto px-3 py-5 no-scrollbar">
+      <nav className="dash-sidebar__nav">
         {dashboardNav.map((group) => (
-          <div key={group.group} className="mb-5 last:mb-0">
+          <div key={group.group} className="dash-sidebar__group">
             {!sidebarCollapsed && (
-              <p className="mb-2 px-3 text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-muted">
-                {group.group}
-              </p>
+              <p className="dash-sidebar__group-label">{group.group}</p>
             )}
-            <ul className="space-y-0.5">
+            <ul className="dash-sidebar__list">
               {group.items.map((item) => {
                 const active = pathname === item.href;
                 const badge =
@@ -73,33 +63,24 @@ export function DashboardSidebar() {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "group relative flex items-center gap-3 rounded-md py-2 text-[0.8125rem] font-medium transition-colors",
-                      sidebarCollapsed ? "justify-center px-0" : "px-3",
-                      active
-                        ? "bg-raised text-ink"
-                        : "text-muted hover:bg-raised/60 hover:text-ink",
-                    )}
+                    className={cn("dash-sidebar__link", active && "is-active")}
                   >
                     {active && (
-                      <span
-                        aria-hidden
-                        className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-accent"
-                      />
+                      <span aria-hidden className="dash-sidebar__indicator" />
                     )}
-                    <item.icon className="h-4 w-4 shrink-0" aria-hidden />
+                    <item.icon className="dash-sidebar__icon" aria-hidden />
                     {!sidebarCollapsed && (
                       <>
-                        <span className="flex-1">{item.label}</span>
+                        <span className="dash-sidebar__label">{item.label}</span>
                         {badge && (
-                          <span className="rounded-full bg-accent px-1.5 py-0.5 text-[0.5625rem] font-bold leading-none text-accent-ink tabular">
+                          <span className="dash-sidebar__badge tabular">
                             {badge}
                           </span>
                         )}
                       </>
                     )}
                     {sidebarCollapsed && badge && (
-                      <span className="absolute right-2 top-1.5 h-1.5 w-1.5 rounded-full bg-accent" />
+                      <span className="dash-sidebar__dot" />
                     )}
                   </Link>
                 );
@@ -107,7 +88,7 @@ export function DashboardSidebar() {
                 return (
                   <li key={item.href}>
                     {sidebarCollapsed ? (
-                      <Tooltip label={item.label} className="w-full">
+                      <Tooltip label={item.label} className="dash-sidebar__tooltip">
                         {link}
                       </Tooltip>
                     ) : (
@@ -121,14 +102,14 @@ export function DashboardSidebar() {
         ))}
       </nav>
 
-      <div className="shrink-0 border-t border-line p-3">
+      <div className="dash-sidebar__foot">
         {!sidebarCollapsed && (
-          <div className="mb-3 rounded-md border border-line bg-bg/60 p-3">
-            <p className="flex items-center gap-1.5 text-[0.625rem] font-semibold">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
+          <div className="dash-sidebar__demo">
+            <p className="dash-sidebar__demo-title">
+              <span className="dash-sidebar__demo-dot" aria-hidden />
               Demo workspace
             </p>
-            <p className="mt-1 text-[0.625rem] leading-relaxed text-muted">
+            <p className="dash-sidebar__demo-text">
               Sample data only. No real accounts or money.
             </p>
           </div>
@@ -142,23 +123,20 @@ export function DashboardSidebar() {
               id={id}
               onClick={toggle}
               aria-haspopup="menu"
-              className={cn(
-                "flex w-full items-center gap-2.5 rounded-md p-1.5 text-left transition-colors hover:bg-raised",
-                sidebarCollapsed && "justify-center",
-              )}
+              className="dash-sidebar__user"
             >
               <Avatar name="Jordan Ellis" size="sm" tone="accent" />
               {!sidebarCollapsed && (
                 <>
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-xs font-semibold">
+                  <span className="dash-sidebar__user-meta">
+                    <span className="dash-sidebar__user-name">
                       Jordan Ellis
                     </span>
-                    <span className="block truncate text-[0.625rem] text-muted">
+                    <span className="dash-sidebar__user-plan">
                       Pro · Personal
                     </span>
                   </span>
-                  <ChevronsUpDown className="h-3.5 w-3.5 text-muted" aria-hidden />
+                  <ChevronsUpDown className="dash-sidebar__chevrons" aria-hidden />
                 </>
               )}
             </button>
@@ -203,16 +181,13 @@ export function DashboardSidebar() {
           type="button"
           onClick={toggleSidebar}
           aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-          className={cn(
-            "mt-2 flex w-full items-center gap-2 rounded-md p-2 text-[0.6875rem] font-medium text-muted transition-colors hover:bg-raised hover:text-ink",
-            sidebarCollapsed && "justify-center",
-          )}
+          className="dash-sidebar__collapse"
         >
           {sidebarCollapsed ? (
-            <PanelLeftOpen className="h-4 w-4" aria-hidden />
+            <PanelLeftOpen className="dash-sidebar__collapse-icon" aria-hidden />
           ) : (
             <>
-              <PanelLeftClose className="h-4 w-4" aria-hidden />
+              <PanelLeftClose className="dash-sidebar__collapse-icon" aria-hidden />
               <span>Collapse sidebar</span>
             </>
           )}

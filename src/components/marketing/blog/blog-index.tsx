@@ -42,20 +42,16 @@ export function BlogIndex({
   }
 
   return (
-    <div>
-      <div className="flex flex-col gap-4 border-y border-line py-4 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-wrap items-center gap-1.5">
+    <div className="blog-index">
+      <div className="blog-index__bar">
+        <div className="blog-index__cats">
           {categories.map((item) => (
             <button
               key={item}
               type="button"
               aria-pressed={category === item}
               onClick={() => setCategory(item)}
-              className={`rounded-pill px-3 py-1.5 text-[0.75rem] font-medium transition-colors ${
-                category === item
-                  ? "bg-ink text-bg"
-                  : "text-muted hover:bg-raised hover:text-ink"
-              }`}
+              className="blog-index__cat"
             >
               {item}
             </button>
@@ -64,15 +60,15 @@ export function BlogIndex({
             <button
               type="button"
               onClick={reset}
-              className="ml-1 inline-flex items-center gap-1 rounded-pill px-2 py-1.5 text-[0.75rem] text-muted underline decoration-line underline-offset-4 hover:text-ink"
+              className="blog-index__reset"
             >
-              <X className="h-3 w-3" aria-hidden />
+              <X className="blog-index__reset-icon" aria-hidden />
               Reset
             </button>
           )}
         </div>
-        <div className="relative w-full md:w-64">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted" aria-hidden />
+        <div className="blog-index__search">
+          <Search className="blog-index__search-icon" aria-hidden />
           <label htmlFor="blog-search" className="sr-only">
             Search the journal
           </label>
@@ -82,16 +78,16 @@ export function BlogIndex({
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search the journal"
-            className="h-9 w-full rounded-pill border border-line bg-surface pl-9 pr-8 text-[0.8125rem] text-ink placeholder:text-muted transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+            className="blog-index__input"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label="Clear search"
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted hover:text-ink"
+              className="blog-index__clear"
             >
-              <X className="h-3 w-3" />
+              <X className="blog-index__clear-icon" />
             </button>
           )}
         </div>
@@ -99,14 +95,14 @@ export function BlogIndex({
 
       {filtered.length === 0 ? (
         <EmptyState
-          className="mt-8"
+          className="blog-index__empty"
           title="No articles match that"
           description="Try a different term or clear the topic filter."
           action={
             <button
               type="button"
               onClick={reset}
-              className="rounded-pill border border-line px-4 py-2 text-xs font-medium hover:bg-raised"
+              className="blog-index__empty-action"
             >
               Clear filters
             </button>
@@ -117,65 +113,65 @@ export function BlogIndex({
           {featured && (
             <Link
               href={`/blog/${featured.slug}`}
-              className="group mt-6 grid gap-6 overflow-hidden rounded-xl border border-line bg-surface p-3 transition-colors hover:border-ink/20 md:grid-cols-12 md:p-4"
+              className="blog-featured"
             >
               <PostCover
                 post={featured}
                 index={posts.findIndex((post) => post.slug === featured.slug)}
                 large
-                className="min-h-[15rem] md:col-span-7 md:min-h-[19rem]"
+                className="blog-featured__cover"
               />
-              <div className="flex flex-col justify-between px-2 pb-3 md:col-span-5 md:py-4 md:pr-4">
+              <div className="blog-featured__body">
                 <div>
-                  <p className="text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-muted">
+                  <p className="blog-featured__kicker">
                     {isFiltered ? "Top match" : "Featured"}
                   </p>
-                  <h2 className="mt-4 font-display text-2xl font-semibold leading-[1.12] tracking-[-0.03em] md:text-[1.75rem]">
+                  <h2 className="blog-featured__title">
                     {featured.title}
                   </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">
+                  <p className="blog-featured__excerpt">
                     {featured.excerpt}
                   </p>
                 </div>
-                <div className="mt-8 flex items-center justify-between border-t border-line pt-4">
-                  <div className="text-[0.6875rem] text-muted">
-                    <span className="font-medium text-ink">{featured.author.name}</span>
-                    <span className="mx-1.5">·</span>
+                <div className="blog-featured__foot">
+                  <div className="blog-featured__byline">
+                    <span className="blog-featured__name">{featured.author.name}</span>
+                    <span className="blog-featured__sep">·</span>
                     {formatDate(featured.date)}
                   </div>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-bg">
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                  <span className="blog-featured__arrow">
+                    <ArrowUpRight className="blog-featured__arrow-icon" aria-hidden />
                   </span>
                 </div>
               </div>
             </Link>
           )}
 
-          <div className="mt-3 grid gap-3 md:grid-cols-2">
+          <div className="blog-grid">
             {rest.map((post) => (
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="group flex gap-4 rounded-lg border border-line bg-surface p-3 transition-colors hover:border-ink/20 md:flex-col md:gap-0"
+                className="blog-card"
               >
                 <PostCover
                   post={post}
                   index={posts.findIndex((item) => item.slug === post.slug)}
-                  className="h-28 w-28 shrink-0 md:h-40 md:w-full"
+                  className="blog-card__cover"
                 />
-                <div className="flex min-w-0 flex-1 flex-col justify-between py-1 md:px-2 md:pb-2 md:pt-5">
+                <div className="blog-card__body">
                   <div>
-                    <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.14em] text-muted">
+                    <p className="blog-card__meta">
                       {post.category} · {post.readTime} min
                     </p>
-                    <h3 className="mt-2 font-display text-base font-semibold leading-snug tracking-[-0.02em]">
+                    <h3 className="blog-card__title">
                       {post.title}
                     </h3>
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted">
+                    <p className="blog-card__excerpt">
                       {post.excerpt}
                     </p>
                   </div>
-                  <p className="mt-4 text-[0.625rem] text-muted">
+                  <p className="blog-card__foot">
                     {post.author.name} · {formatDate(post.date)}
                   </p>
                 </div>

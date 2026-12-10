@@ -42,19 +42,19 @@ const quickActions = [
 ];
 
 const accountTone: Record<string, string> = {
-  lime: "bg-chart1",
-  sky: "bg-chart3",
-  violet: "bg-chart5",
-  sand: "bg-chart4",
+  lime: "dash-dot--chart1",
+  sky: "dash-dot--chart3",
+  violet: "dash-dot--chart5",
+  sand: "dash-dot--chart4",
 };
 
 const spendTone: Record<string, string> = {
-  chart1: "bg-chart1",
-  chart2: "bg-chart2",
-  chart3: "bg-chart3",
-  chart4: "bg-chart4",
-  chart5: "bg-chart5",
-  chart6: "bg-chart6",
+  chart1: "dash-dot--chart1",
+  chart2: "dash-dot--chart2",
+  chart3: "dash-dot--chart3",
+  chart4: "dash-dot--chart4",
+  chart5: "dash-dot--chart5",
+  chart6: "dash-dot--chart6",
 };
 
 export default function DashboardPage() {
@@ -77,48 +77,41 @@ export default function DashboardPage() {
   const net = december.income - december.expenses;
 
   return (
-    <div>
+    <div className="dash-overview">
       <PageHeader
         eyebrow="Thursday, December 10"
         title="Good morning, Jordan."
         description="Here is where December stands so far: cash in, cash out, and what is left to decide."
         actions={
           <>
-            <span className="inline-flex h-9 items-center gap-1.5 rounded-pill border border-line bg-surface px-3.5 text-xs text-muted">
-              December 2026
-            </span>
-            <Link
-              href="/dashboard/payments"
-              className="inline-flex h-9 items-center gap-1.5 rounded-pill bg-accent px-4 text-xs font-semibold text-accent-ink transition-[background-color,transform] hover:bg-accent-strong active:scale-[0.98]"
-            >
-              <Send className="h-3.5 w-3.5" aria-hidden />
+            <span className="dash-chip">December 2026</span>
+            <Link href="/dashboard/payments" className="dash-action-btn">
+              <Send className="dash-action-btn__icon" aria-hidden />
               Send money
             </Link>
           </>
         }
       />
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="relative overflow-hidden rounded-lg bg-accent p-5 text-accent-ink">
-          <div className="flex items-center justify-between">
-            <p className="text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-accent-ink/80">
-              Total balance
-            </p>
-            <Wallet className="h-4 w-4 text-accent-ink/80" aria-hidden />
+      <div className="dash-stat-grid">
+        <div className="dash-stat dash-stat--accent">
+          <div className="dash-stat__head">
+            <p className="dash-stat__label">Total balance</p>
+            <Wallet className="dash-stat__icon" aria-hidden />
           </div>
-          <p className="mt-3 font-display text-[1.75rem] font-semibold leading-none tracking-[-0.04em] tabular">
+          <p className="dash-stat__value tabular">
             {formatCurrency(totalBalance)}
           </p>
-          <div className="mt-4 flex items-end justify-between gap-4">
-            <span className="inline-flex items-center gap-1 text-[0.6875rem] font-medium">
-              <TrendingUp className="h-3 w-3" aria-hidden />
+          <div className="dash-stat__foot">
+            <span className="dash-stat__trend">
+              <TrendingUp className="dash-stat__trend-icon" aria-hidden />
               +2.4% this month
             </span>
-            <div className="h-7 w-24 opacity-70">
+            <div className="dash-stat__spark">
               <Sparkline
                 values={[58, 62, 60, 68, 64, 72, 69, 78, 74, 84, 80, 92]}
                 height={28}
-                className="h-full w-full"
+                className="dash-spark-svg"
                 stroke="rgb(var(--accent-ink))"
                 fill={false}
                 strokeWidth={1.5}
@@ -128,92 +121,91 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-lg border border-line bg-surface p-5">
-          <div className="flex items-center justify-between">
-            <p className="text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-muted">
-              Income · Dec
-            </p>
-            <ArrowDownLeft className="h-4 w-4 text-positive" aria-hidden />
+        <div className="dash-stat">
+          <div className="dash-stat__head">
+            <p className="dash-stat__label">Income · Dec</p>
+            <ArrowDownLeft className="dash-stat__icon dash-tone--positive" aria-hidden />
           </div>
-          <p className="mt-3 font-display text-[1.75rem] font-semibold leading-none tracking-[-0.04em] tabular">
+          <p className="dash-stat__value tabular">
             {formatCurrency(december.income, true)}
           </p>
-          <p className="mt-4 text-[0.6875rem] text-muted">
-            Payroll + one client payment
-          </p>
+          <p className="dash-stat__note">Payroll + one client payment</p>
         </div>
 
-        <div className="rounded-lg border border-line bg-surface p-5">
-          <div className="flex items-center justify-between">
-            <p className="text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-muted">
-              Expenses · Dec
-            </p>
-            <ArrowUpRight className="h-4 w-4 text-muted" aria-hidden />
+        <div className="dash-stat">
+          <div className="dash-stat__head">
+            <p className="dash-stat__label">Expenses · Dec</p>
+            <ArrowUpRight className="dash-stat__icon" aria-hidden />
           </div>
-          <p className="mt-3 font-display text-[1.75rem] font-semibold leading-none tracking-[-0.04em] tabular">
+          <p className="dash-stat__value tabular">
             {formatCurrency(december.expenses, true)}
           </p>
-          <div className="mt-4 flex items-center gap-2">
-            <Progress value={december.expenses} max={7150} label="Monthly spending plan" className="flex-1" />
-            <span className="text-[0.625rem] tabular text-muted">68%</span>
+          <div className="dash-stat__progress-row">
+            <Progress
+              value={december.expenses}
+              max={7150}
+              label="Monthly spending plan"
+              className="dash-stat__progress"
+            />
+            <span className="dash-stat__pct tabular">68%</span>
           </div>
         </div>
 
-        <div className="rounded-lg border border-line bg-surface p-5">
-          <div className="flex items-center justify-between">
-            <p className="text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-muted">
-              Saved · Dec
-            </p>
-            <Target className="h-4 w-4 text-accent-text" aria-hidden />
+        <div className="dash-stat">
+          <div className="dash-stat__head">
+            <p className="dash-stat__label">Saved · Dec</p>
+            <Target className="dash-stat__icon dash-tone--accent" aria-hidden />
           </div>
-          <p className="mt-3 font-display text-[1.75rem] font-semibold leading-none tracking-[-0.04em] tabular">
-            {formatCurrency(net, true)}
-          </p>
-          <p className="mt-4 text-[0.6875rem] text-muted">
+          <p className="dash-stat__value tabular">{formatCurrency(net, true)}</p>
+          <p className="dash-stat__note">
             {analyticsSummary.savingsRate}% of income kept
           </p>
         </div>
       </div>
 
-      <div className="mt-6 flex items-center justify-between">
-        <h2 className="font-display text-sm font-semibold tracking-tight">Your accounts</h2>
-        <Link
-          href="/dashboard/accounts"
-          className="inline-flex items-center gap-1 text-[0.6875rem] font-medium text-muted transition-colors hover:text-ink"
-        >
+      <div className="dash-section-head">
+        <h2 className="dash-section-head__title">Your accounts</h2>
+        <Link href="/dashboard/accounts" className="dash-section-head__link">
           Manage
-          <ChevronRight className="h-3 w-3" aria-hidden />
+          <ChevronRight className="dash-section-head__icon" aria-hidden />
         </Link>
       </div>
-      <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="dash-account-grid">
         {accounts.map((account) => (
           <Link
             key={account.id}
             href="/dashboard/accounts"
-            className="group rounded-lg border border-line bg-surface p-4 transition-colors hover:border-ink/20"
+            className="dash-account"
           >
-            <div className="flex items-center gap-2">
-              <span className={`h-1.5 w-1.5 rounded-full ${accountTone[account.tone]}`} aria-hidden />
-              <p className="truncate text-[0.6875rem] font-medium">{account.name}</p>
-              <span className="ml-auto text-[0.5625rem] tabular text-muted">
+            <div className="dash-account__head">
+              <span
+                className={`dash-dot ${accountTone[account.tone]}`}
+                aria-hidden
+              />
+              <p className="dash-account__name">{account.name}</p>
+              <span className="dash-account__last4 tabular">
                 {account.last4}
               </span>
             </div>
-            <div className="mt-3 flex items-end justify-between gap-2">
+            <div className="dash-account__body">
               <div>
-                <p className="font-display text-lg font-semibold tracking-[-0.03em] tabular">
+                <p className="dash-account__balance tabular">
                   {formatCurrency(account.balance, true)}
                 </p>
-                <p className={`mt-0.5 text-[0.5625rem] font-medium ${account.change >= 0 ? "text-positive" : "text-negative"}`}>
+                <p
+                  className={`dash-account__change ${
+                    account.change >= 0 ? "dash-tone--positive" : "dash-tone--negative"
+                  }`}
+                >
                   {account.change >= 0 ? "+" : ""}
                   {account.change}% this month
                 </p>
               </div>
-              <div className="h-8 w-16 opacity-80">
+              <div className="dash-account__spark">
                 <Sparkline
                   values={account.trend}
                   height={32}
-                  className="h-full w-full"
+                  className="dash-spark-svg"
                   stroke={`rgb(var(--chart-${account.tone === "lime" ? 1 : account.tone === "sky" ? 3 : account.tone === "violet" ? 5 : 4}))`}
                   fill={false}
                   strokeWidth={1.5}
@@ -225,16 +217,12 @@ export default function DashboardPage() {
         ))}
       </div>
 
-      <div className="mt-6 grid gap-3 xl:grid-cols-12">
-        <section className="rounded-lg border border-line bg-surface p-5 xl:col-span-8">
-          <div className="flex flex-wrap items-start justify-between gap-3">
+      <div className="dash-overview__row">
+        <section className="dash-card dash-card--pad dash-span-8">
+          <div className="dash-card__row">
             <div>
-              <h2 className="font-display text-sm font-semibold tracking-tight">
-                Cashflow
-              </h2>
-              <p className="mt-0.5 text-[0.6875rem] text-muted">
-                Income against expenses, by month
-              </p>
+              <h2 className="dash-card__title">Cashflow</h2>
+              <p className="dash-card__desc">Income against expenses, by month</p>
             </div>
             <Tabs
               ariaLabel="Cashflow range"
@@ -247,29 +235,33 @@ export default function DashboardPage() {
               onChange={setRange}
             />
           </div>
-          <div className="mt-5">
+          <div className="dash-chart">
             <CashflowChart data={chartData} height={248} />
           </div>
-          <div className="mt-3 flex flex-wrap items-center gap-4 border-t border-line pt-3 text-[0.625rem] text-muted">
-            <span className="flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
+          <div className="dash-legend">
+            <span className="dash-legend__item">
+              <span
+                className="dash-legend__dot dash-legend__dot--accent"
+                aria-hidden
+              />
               Income
             </span>
-            <span className="flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-chart6" aria-hidden />
+            <span className="dash-legend__item">
+              <span
+                className="dash-legend__dot dash-legend__dot--chart6"
+                aria-hidden
+              />
               Expenses
             </span>
-            <span className="ml-auto">Updated Dec 10, 09:42 PT</span>
+            <span className="dash-legend__stamp">Updated Dec 10, 09:42 PT</span>
           </div>
         </section>
 
-        <section className="rounded-lg border border-line bg-surface p-5 xl:col-span-4">
-          <div className="flex items-start justify-between">
+        <section className="dash-card dash-card--pad dash-span-4">
+          <div className="dash-card__row">
             <div>
-              <h2 className="font-display text-sm font-semibold tracking-tight">
-                Where it went
-              </h2>
-              <p className="mt-0.5 text-[0.6875rem] text-muted">December spending</p>
+              <h2 className="dash-card__title">Where it went</h2>
+              <p className="dash-card__desc">December spending</p>
             </div>
             <Badge variant="outline">6 categories</Badge>
           </div>
@@ -278,117 +270,109 @@ export default function DashboardPage() {
             height={188}
             centerLabel="Spent"
             centerValue={formatCurrency(totalSpent, true)}
-            className="mt-4"
+            className="dash-donut"
           />
-          <ul className="mt-4 space-y-2 border-t border-line pt-4">
+          <ul className="dash-spend-list">
             {spendingByCategory.slice(0, 4).map((item) => (
-              <li key={item.category} className="flex items-center gap-2 text-[0.6875rem]">
+              <li key={item.category} className="dash-spend-list__item">
                 <span
-                  className={`h-1.5 w-1.5 rounded-full ${spendTone[item.tone]}`}
+                  className={`dash-dot ${spendTone[item.tone]}`}
                   aria-hidden
                 />
-                <span className="text-muted">{item.category}</span>
-                <span className="ml-auto font-medium tabular">
+                <span className="dash-spend-list__name">{item.category}</span>
+                <span className="dash-spend-list__value tabular">
                   {formatCurrency(item.value, true)}
                 </span>
-                <span className="w-8 text-right text-[0.5625rem] tabular text-muted">
+                <span className="dash-spend-list__pct tabular">
                   {Math.round((item.value / totalSpent) * 100)}%
                 </span>
               </li>
             ))}
           </ul>
-          <Link
-            href="/dashboard/analytics"
-            className="mt-4 inline-flex items-center gap-1 text-[0.6875rem] font-medium text-ink"
-          >
-            <span className="link-underline">Full analytics</span>
-            <ArrowRight className="h-3 w-3" aria-hidden />
+          <Link href="/dashboard/analytics" className="dash-inline-link">
+            <span className="dash-inline-link__label">Full analytics</span>
+            <ArrowRight className="dash-inline-link__icon" aria-hidden />
           </Link>
         </section>
       </div>
 
-      <div className="mt-6 grid gap-3 xl:grid-cols-12">
-        <section className="rounded-lg border border-line bg-surface xl:col-span-7">
-          <div className="flex items-center justify-between border-b border-line px-5 py-4">
+      <div className="dash-overview__row">
+        <section className="dash-card dash-span-7">
+          <div className="dash-card__bar">
             <div>
-              <h2 className="font-display text-sm font-semibold tracking-tight">
-                Recent activity
-              </h2>
-              <p className="mt-0.5 text-[0.6875rem] text-muted">Across all accounts</p>
+              <h2 className="dash-card__title">Recent activity</h2>
+              <p className="dash-card__desc">Across all accounts</p>
             </div>
-            <Link
-              href="/dashboard/transactions"
-              className="inline-flex items-center gap-1 text-[0.6875rem] font-medium text-muted transition-colors hover:text-ink"
-            >
+            <Link href="/dashboard/transactions" className="dash-card__link">
               View all
-              <ArrowRight className="h-3 w-3" aria-hidden />
+              <ArrowRight className="dash-card__link-icon" aria-hidden />
             </Link>
           </div>
-          <ul className="divide-y divide-line/70">
+          <ul className="dash-activity">
             {recent.map((tx) => (
-              <li key={tx.id} className="flex items-center gap-3 px-5 py-3">
+              <li key={tx.id} className="dash-activity__item">
                 <CategoryIcon category={tx.category} />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-[0.8125rem] font-medium">{tx.merchant}</p>
-                  <p className="text-[0.625rem] text-muted">
+                <div className="dash-activity__body">
+                  <p className="dash-activity__merchant">{tx.merchant}</p>
+                  <p className="dash-activity__meta">
                     {tx.category} · {formatDate(tx.date)}
                   </p>
                 </div>
-                <div className="text-right">
-                  <p className={`text-[0.8125rem] font-semibold tabular ${tx.amount > 0 ? "text-positive" : "text-ink"}`}>
+                <div className="dash-activity__amount-col">
+                  <p
+                    className={`dash-activity__amount tabular ${
+                      tx.amount > 0 ? "dash-tone--positive" : ""
+                    }`}
+                  >
                     {tx.amount > 0 ? "+" : "−"}
                     {formatCurrency(Math.abs(tx.amount))}
                   </p>
-                  <p className="text-[0.5625rem] text-muted">{tx.method}</p>
+                  <p className="dash-activity__method">{tx.method}</p>
                 </div>
               </li>
             ))}
           </ul>
         </section>
 
-        <div className="flex flex-col gap-3 xl:col-span-5">
-          <section className="rounded-lg border border-line bg-surface p-5">
-            <h2 className="font-display text-sm font-semibold tracking-tight">
-              Quick actions
-            </h2>
-            <div className="mt-4 grid grid-cols-2 gap-2">
+        <div className="dash-side-stack dash-span-5">
+          <section className="dash-card dash-card--pad">
+            <h2 className="dash-card__title">Quick actions</h2>
+            <div className="dash-quick-grid">
               {quickActions.map((action) => (
                 <Link
                   key={action.label}
                   href={action.href}
-                  className="group flex flex-col justify-between rounded-md border border-line bg-bg/40 p-3.5 transition-colors hover:border-ink/20 hover:bg-raised/60"
+                  className="dash-quick"
                 >
-                  <div className="flex items-center justify-between">
-                    <action.icon className="h-4 w-4 text-muted transition-colors group-hover:text-ink" aria-hidden />
-                    <ArrowUpRight className="h-3 w-3 text-muted/50 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
-                  </div>
-                  <span className="mt-6 text-[0.6875rem] font-medium">{action.label}</span>
+                  <span className="dash-quick__top">
+                    <action.icon className="dash-quick__icon" aria-hidden />
+                    <ArrowUpRight className="dash-quick__arrow" aria-hidden />
+                  </span>
+                  <span className="dash-quick__label">{action.label}</span>
                 </Link>
               ))}
             </div>
           </section>
 
-          <section className="flex-1 rounded-lg border border-line bg-surface p-5">
-            <div className="flex items-center justify-between">
-              <h2 className="font-display text-sm font-semibold tracking-tight">
-                Budgets
-              </h2>
+          <section className="dash-card dash-card--pad dash-card--grow">
+            <div className="dash-card__row dash-card__row--center">
+              <h2 className="dash-card__title">Budgets</h2>
               <Link
                 href="/dashboard/budgets"
-                className="text-[0.625rem] font-medium text-muted transition-colors hover:text-ink"
+                className="dash-card__link dash-card__link--plain"
               >
                 Manage
               </Link>
             </div>
-            <ul className="mt-4 space-y-4">
+            <ul className="dash-budget-list">
               {budgets.slice(0, 3).map((budget) => {
                 const pct = Math.round((budget.spent / budget.limit) * 100);
                 const remaining = budget.limit - budget.spent;
                 return (
                   <li key={budget.id}>
-                    <div className="flex items-center justify-between text-[0.6875rem]">
-                      <span className="font-medium">{budget.name}</span>
-                      <span className="tabular text-muted">
+                    <div className="dash-budget__head">
+                      <span className="dash-budget__name">{budget.name}</span>
+                      <span className="dash-budget__left tabular">
                         {formatCurrency(remaining, true)} left
                       </span>
                     </div>
@@ -397,14 +381,14 @@ export default function DashboardPage() {
                       max={budget.limit}
                       label={`${budget.name} budget`}
                       tone={pct > 90 ? "negative" : "accent"}
-                      className="mt-1.5"
+                      className="dash-budget__progress"
                     />
                   </li>
                 );
               })}
             </ul>
-            <div className="mt-4 flex items-center gap-2 border-t border-line pt-3 text-[0.625rem] text-muted">
-              <CreditCard className="h-3 w-3" aria-hidden />
+            <div className="dash-budget__foot">
+              <CreditCard className="dash-budget__foot-icon" aria-hidden />
               3 cards · 1 frozen
             </div>
           </section>

@@ -47,14 +47,14 @@ function Panel({
   footer?: React.ReactNode;
 }) {
   return (
-    <div>
-      <h2 className="font-display text-base font-semibold tracking-tight">{title}</h2>
-      <p className="mt-1 max-w-md text-[0.75rem] leading-relaxed text-muted">
+    <div className="dash-settings-block">
+      <h2 className="dash-settings-block__title">{title}</h2>
+      <p className="dash-settings-block__desc">
         {description}
       </p>
-      <div className="mt-5">{children}</div>
+      <div className="dash-settings-block__content">{children}</div>
       {footer && (
-        <div className="mt-6 flex flex-wrap items-center justify-end gap-2 border-t border-line pt-4">
+        <div className="dash-settings-block__footer">
           {footer}
         </div>
       )}
@@ -74,10 +74,10 @@ function SettingRow({
   onChange: (value: boolean) => void;
 }) {
   return (
-    <div className="flex items-start justify-between gap-6 border-b border-line/70 py-3.5 last:border-0">
-      <div>
-        <p className="text-[0.75rem] font-medium">{title}</p>
-        <p className="mt-0.5 max-w-sm text-[0.625rem] leading-relaxed text-muted">
+    <div className="dash-setting-row">
+      <div className="dash-setting-row__body">
+        <p className="dash-setting-row__title">{title}</p>
+        <p className="dash-setting-row__desc">
           {description}
         </p>
       </div>
@@ -92,16 +92,16 @@ function ThemePreview({ theme }: { theme: Theme }) {
 
   if (theme === "system") {
     return (
-      <div className="flex h-16 overflow-hidden rounded-md border border-line">
-        <div className="flex-1 p-2" style={{ background: light.bg }}>
-          <div className="h-1.5 w-1/2 rounded-full" style={{ background: light.ink }} />
-          <div className="mt-1.5 h-1.5 w-3/4 rounded-full" style={{ background: light.line }} />
-          <div className="mt-1.5 h-2 w-1/3 rounded-full" style={{ background: light.accent }} />
+      <div className="dash-theme-preview dash-theme-preview--split">
+        <div className="dash-theme-preview__half" style={{ background: light.bg }}>
+          <div className="dash-theme-preview__line dash-theme-preview__line--half" style={{ background: light.ink }} />
+          <div className="dash-theme-preview__line dash-theme-preview__line--three-quarter" style={{ background: light.line }} />
+          <div className="dash-theme-preview__line dash-theme-preview__line--third dash-theme-preview__line--accent" style={{ background: light.accent }} />
         </div>
-        <div className="flex-1 p-2" style={{ background: dark.bg }}>
-          <div className="h-1.5 w-1/2 rounded-full" style={{ background: dark.ink }} />
-          <div className="mt-1.5 h-1.5 w-3/4 rounded-full" style={{ background: dark.line }} />
-          <div className="mt-1.5 h-2 w-1/3 rounded-full" style={{ background: dark.accent }} />
+        <div className="dash-theme-preview__half" style={{ background: dark.bg }}>
+          <div className="dash-theme-preview__line dash-theme-preview__line--half" style={{ background: dark.ink }} />
+          <div className="dash-theme-preview__line dash-theme-preview__line--three-quarter" style={{ background: dark.line }} />
+          <div className="dash-theme-preview__line dash-theme-preview__line--third dash-theme-preview__line--accent" style={{ background: dark.accent }} />
         </div>
       </div>
     );
@@ -109,13 +109,13 @@ function ThemePreview({ theme }: { theme: Theme }) {
 
   const palette = theme === "dark" ? dark : light;
   return (
-    <div className="h-16 rounded-md border border-line p-2" style={{ background: palette.bg }}>
-      <div className="flex h-full gap-1.5">
-        <div className="w-1/4 rounded-sm" style={{ background: palette.surface }} />
-        <div className="flex-1 space-y-1.5 py-0.5">
-          <div className="h-1.5 w-1/2 rounded-full" style={{ background: palette.ink }} />
-          <div className="h-1.5 w-3/4 rounded-full" style={{ background: palette.line }} />
-          <div className="h-2 w-1/3 rounded-full" style={{ background: palette.accent }} />
+    <div className="dash-theme-preview" style={{ background: palette.bg }}>
+      <div className="dash-theme-preview__layout">
+        <div className="dash-theme-preview__aside" style={{ background: palette.surface }} />
+        <div className="dash-theme-preview__stack">
+          <div className="dash-theme-preview__line dash-theme-preview__line--half" style={{ background: palette.ink }} />
+          <div className="dash-theme-preview__line dash-theme-preview__line--three-quarter" style={{ background: palette.line }} />
+          <div className="dash-theme-preview__line dash-theme-preview__line--third dash-theme-preview__line--accent" style={{ background: palette.accent }} />
         </div>
       </div>
     </div>
@@ -217,50 +217,47 @@ export default function SettingsPage() {
         description="Profile, preferences, notifications, security and appearance. All of it reversible."
       />
 
-      <div className="grid gap-3 xl:grid-cols-12">
-        <aside className="min-w-0 xl:col-span-3">
-          <div className="rounded-lg border border-line bg-surface p-5">
+      <div className="dash-settings-layout">
+        <aside className="dash-settings-aside">
+          <div className="dash-settings-profile">
             <Avatar name={profile.name} size="lg" tone="accent" />
-            <p className="mt-4 font-display text-base font-semibold tracking-tight">
+            <p className="dash-settings-profile__name">
               {profile.name}
             </p>
-            <p className="text-[0.6875rem] text-muted">{profile.email}</p>
-            <div className="mt-3 flex flex-wrap gap-1.5">
+            <p className="dash-settings-profile__email">{profile.email}</p>
+            <div className="dash-settings-profile__badges">
               <Badge variant="accent">Pro plan</Badge>
               <Badge variant="outline">Personal</Badge>
             </div>
-            <dl className="mt-5 space-y-2 border-t border-line pt-4 text-[0.625rem]">
-              <div className="flex justify-between">
-                <dt className="text-muted">Member since</dt>
-                <dd className="font-medium">March 2021</dd>
+            <dl className="dash-settings-profile__facts">
+              <div className="dash-settings-profile__fact">
+                <dt className="dash-settings-profile__fact-label">Member since</dt>
+                <dd className="dash-settings-profile__fact-value">March 2021</dd>
               </div>
-              <div className="flex justify-between">
-                <dt className="text-muted">Workspace</dt>
-                <dd className="font-medium">Meridian Labs</dd>
+              <div className="dash-settings-profile__fact">
+                <dt className="dash-settings-profile__fact-label">Workspace</dt>
+                <dd className="dash-settings-profile__fact-value">Meridian Labs</dd>
               </div>
-              <div className="flex justify-between">
-                <dt className="text-muted">Theme</dt>
-                <dd className="font-medium capitalize">{theme}</dd>
+              <div className="dash-settings-profile__fact">
+                <dt className="dash-settings-profile__fact-label">Theme</dt>
+                <dd className="dash-settings-profile__fact-value dash-settings-profile__fact-value--capitalize">{theme}</dd>
               </div>
             </dl>
-            <p className="mt-4 rounded-md border border-line bg-bg/50 p-2.5 text-[0.5625rem] leading-relaxed text-muted">
+            <p className="dash-settings-profile__note">
               Demo account. Changes live in this session and reset on refresh.
             </p>
-            <Link
-              href="/contact"
-              className="mt-3 inline-flex text-[0.625rem] font-medium text-ink underline decoration-accent underline-offset-4"
-            >
+            <Link href="/contact" className="dash-settings-profile__support">
               Contact support
             </Link>
           </div>
         </aside>
 
-        <div className="min-w-0 xl:col-span-9">
-          <div className="overflow-x-auto pb-1 no-scrollbar">
+        <div className="dash-settings-main">
+          <div className="dash-settings-tabs">
             <Tabs ariaLabel="Settings sections" tabs={tabs} value={tab} onChange={setTab} />
           </div>
 
-          <div className="mt-3 rounded-lg border border-line bg-surface p-5 md:p-6">
+          <div className="dash-settings-panel">
             {tab === "profile" && (
               <Panel
                 title="Profile"
@@ -276,7 +273,7 @@ export default function SettingsPage() {
                   </>
                 }
               >
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="dash-settings-fields">
                   <Field label="Full name" htmlFor="set-name" error={profileErrors.name}>
                     <Input
                       id="set-name"
@@ -310,7 +307,7 @@ export default function SettingsPage() {
                       onChange={(event) => setProfile({ ...profile, company: event.target.value })}
                     />
                   </Field>
-                  <Field label="Timezone" htmlFor="set-timezone" className="sm:col-span-2">
+                  <Field label="Timezone" htmlFor="set-timezone" className="dash-settings-fields__wide">
                     <Select
                       id="set-timezone"
                       value={profile.timezone}
@@ -336,7 +333,7 @@ export default function SettingsPage() {
                   </Button>
                 }
               >
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="dash-settings-fields">
                   <Field label="Currency" htmlFor="pref-currency">
                     <Select
                       id="pref-currency"
@@ -379,7 +376,7 @@ export default function SettingsPage() {
                     </Select>
                   </Field>
                 </div>
-                <div className="mt-5">
+                <div className="dash-settings-rows">
                   <SettingRow
                     title="Compact numbers"
                     description="Show $128.8K instead of $128,821.17 in summary cards."
@@ -407,10 +404,10 @@ export default function SettingsPage() {
                 }
               >
                 <div>
-                  <p className="text-[0.625rem] font-semibold uppercase tracking-[0.12em] text-muted">
+                  <p className="dash-settings-group-label">
                     In-app
                   </p>
-                  <div className="mt-1">
+                  <div className="dash-settings-group">
                     <SettingRow
                       title="Transactions"
                       description="Large purchases, failed charges and incoming payments."
@@ -437,11 +434,11 @@ export default function SettingsPage() {
                     />
                   </div>
                 </div>
-                <div className="mt-6">
-                  <p className="text-[0.625rem] font-semibold uppercase tracking-[0.12em] text-muted">
+                <div className="dash-settings-group-block">
+                  <p className="dash-settings-group-label">
                     Outside the app
                   </p>
-                  <div className="mt-1">
+                  <div className="dash-settings-group">
                     <SettingRow
                       title="Email digest"
                       description="A weekly summary, plus anything urgent immediately."
@@ -464,12 +461,12 @@ export default function SettingsPage() {
                 title="Security"
                 description="Password, second factor and the devices that can currently reach your account."
               >
-                <div className="rounded-md border border-line bg-bg/40 p-4">
-                  <div className="flex items-center gap-2">
-                    <KeyRound className="h-3.5 w-3.5 text-muted" aria-hidden />
-                    <p className="text-[0.75rem] font-medium">Change password</p>
+                <div className="dash-security-block">
+                  <div className="dash-security-block__head">
+                    <KeyRound className="dash-security-block__icon" aria-hidden />
+                    <p className="dash-security-block__title">Change password</p>
                   </div>
-                  <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                  <div className="dash-security-block__grid">
                     <Field label="Current" htmlFor="pw-current">
                       <PasswordInput
                         id="pw-current"
@@ -496,21 +493,21 @@ export default function SettingsPage() {
                     </Field>
                   </div>
                   {passwordError && (
-                    <p role="alert" className="mt-2 text-xs font-medium text-negative">
+                    <p role="alert" className="dash-security-block__error">
                       {passwordError}
                     </p>
                   )}
-                  <Button variant="outline" size="sm" className="mt-3" onClick={changePassword}>
+                  <Button variant="outline" size="sm" className="dash-security-block__action" onClick={changePassword}>
                     Update password
                   </Button>
                 </div>
 
-                <div className="mt-5 flex items-start justify-between gap-6 border-b border-line py-3.5">
-                  <div className="flex items-start gap-2.5">
-                    <ShieldCheck className="mt-0.5 h-4 w-4 text-accent-text" aria-hidden />
+                <div className="dash-security-2fa">
+                  <div className="dash-security-2fa__left">
+                    <ShieldCheck className="dash-security-2fa__icon" aria-hidden />
                     <div>
-                      <p className="text-[0.75rem] font-medium">Two-factor authentication</p>
-                      <p className="mt-0.5 text-[0.625rem] text-muted">
+                      <p className="dash-security-2fa__title">Two-factor authentication</p>
+                      <p className="dash-security-2fa__text">
                         Passkey or authenticator app. SMS is never the only factor.
                       </p>
                     </div>
@@ -529,27 +526,27 @@ export default function SettingsPage() {
                   />
                 </div>
 
-                <div className="mt-5">
-                  <div className="flex items-center justify-between">
-                    <p className="text-[0.75rem] font-medium">Active sessions</p>
-                    <span className="text-[0.5625rem] text-muted">{sessions.length} devices</span>
+                <div className="dash-sessions">
+                  <div className="dash-sessions__head">
+                    <p className="dash-sessions__title">Active sessions</p>
+                    <span className="dash-sessions__count">{sessions.length} devices</span>
                   </div>
-                  <ul className="mt-2 divide-y divide-line/70">
+                  <ul className="dash-sessions__list">
                     {sessions.map((session) => (
-                      <li key={session.id} className="flex items-center gap-3 py-2.5">
-                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-raised text-muted">
-                          <session.icon className="h-3.5 w-3.5" aria-hidden />
+                      <li key={session.id} className="dash-sessions__item">
+                        <span className="dash-sessions__icon">
+                          <session.icon className="dash-sessions__icon-glyph" aria-hidden />
                         </span>
-                        <div className="min-w-0 flex-1">
-                          <p className="truncate text-[0.6875rem] font-medium">
+                        <div className="dash-sessions__body">
+                          <p className="dash-sessions__device">
                             {session.device}
                             {session.current && (
-                              <span className="ml-2 rounded-pill bg-accent/15 px-1.5 py-0.5 text-[0.5rem] font-semibold text-accent-text">
+                              <span className="dash-sessions__current">
                                 This device
                               </span>
                             )}
                           </p>
-                          <p className="text-[0.5625rem] text-muted">{session.lastActive}</p>
+                          <p className="dash-sessions__active">{session.lastActive}</p>
                         </div>
                         <button
                           type="button"
@@ -561,7 +558,7 @@ export default function SettingsPage() {
                               variant: "info",
                             });
                           }}
-                          className="rounded-pill px-2 py-1 text-[0.5625rem] font-medium text-negative transition-colors hover:bg-negative/10"
+                          className="dash-sessions__revoke"
                         >
                           Revoke
                         </button>
@@ -570,10 +567,10 @@ export default function SettingsPage() {
                   </ul>
                 </div>
 
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-md border border-negative/20 bg-negative/[0.04] p-3.5">
+                <div className="dash-danger-zone">
                   <div>
-                    <p className="text-[0.75rem] font-medium">Sign out everywhere</p>
-                    <p className="text-[0.625rem] text-muted">
+                    <p className="dash-danger-zone__title">Sign out everywhere</p>
+                    <p className="dash-danger-zone__text">
                       Ends every session except this one.
                     </p>
                   </div>
@@ -585,7 +582,7 @@ export default function SettingsPage() {
                       toast({ title: "Signed out of 2 devices", description: "Demo action only.", variant: "info" });
                     }}
                   >
-                    <LogOut className="h-3 w-3" aria-hidden />
+                    <LogOut className="dash-btn-icon" aria-hidden />
                     Sign out others
                   </Button>
                 </div>
@@ -597,7 +594,7 @@ export default function SettingsPage() {
                 title="Appearance"
                 description="The theme follows your system by default and is applied before the first paint, so there is no flash."
               >
-                <div className="grid gap-2 sm:grid-cols-3">
+                <div className="dash-theme-options">
                   {themeOptions.map((option) => {
                     const active = theme === option.id;
                     return (
@@ -606,21 +603,17 @@ export default function SettingsPage() {
                         type="button"
                         onClick={() => setTheme(option.id)}
                         aria-pressed={active}
-                        className={`rounded-lg border p-2.5 text-left transition-colors ${
-                          active
-                            ? "border-accent bg-accent/[0.05]"
-                            : "border-line hover:border-ink/20"
-                        }`}
+                        className="dash-theme-option"
                       >
                         <ThemePreview theme={option.id} />
-                        <span className="mt-2.5 flex items-center justify-between px-0.5">
-                          <span className="flex items-center gap-1.5 text-[0.6875rem] font-medium">
-                            <option.icon className="h-3 w-3 text-muted" aria-hidden />
+                        <span className="dash-theme-option__caption">
+                          <span className="dash-theme-option__name">
+                            <option.icon className="dash-theme-option__icon" aria-hidden />
                             {option.label}
                           </span>
-                          {active && <Check className="h-3 w-3 text-accent-text" aria-hidden />}
+                          {active && <Check className="dash-theme-option__check" aria-hidden />}
                         </span>
-                        <span className="mt-0.5 block px-0.5 text-[0.5625rem] text-muted">
+                        <span className="dash-theme-option__hint">
                           {option.id === "system"
                             ? "Match this device"
                             : option.id === "dark"
@@ -632,22 +625,22 @@ export default function SettingsPage() {
                   })}
                 </div>
 
-                <div className="mt-6 rounded-md border border-line bg-bg/40 p-4">
-                  <p className="text-[0.625rem] font-semibold uppercase tracking-[0.12em] text-muted">
+                <div className="dash-appearance-preview">
+                  <p className="dash-appearance-preview__label">
                     Preview
                   </p>
-                  <div className="mt-3 flex flex-wrap items-center gap-2">
-                    <span className="rounded-pill bg-accent px-3 py-1.5 text-[0.625rem] font-semibold text-accent-ink">
+                  <div className="dash-appearance-preview__row">
+                    <span className="dash-appearance-preview__accent">
                       Accent button
                     </span>
-                    <span className="rounded-pill border border-line px-3 py-1.5 text-[0.625rem] font-medium">
+                    <span className="dash-appearance-preview__outline">
                       Outline
                     </span>
-                    <span className="rounded-pill bg-raised px-3 py-1.5 text-[0.625rem] font-medium text-muted">
+                    <span className="dash-appearance-preview__secondary">
                       Secondary
                     </span>
-                    <span className="ml-auto flex items-center gap-1 text-[0.5625rem] text-muted">
-                      <LockKeyhole className="h-2.5 w-2.5" aria-hidden />
+                    <span className="dash-appearance-preview__saved">
+                      <LockKeyhole className="dash-appearance-preview__lock" aria-hidden />
                       Saved in this browser
                     </span>
                   </div>

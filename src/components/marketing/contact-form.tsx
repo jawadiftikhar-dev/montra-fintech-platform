@@ -49,29 +49,29 @@ export function ContactForm() {
 
   if (sent) {
     return (
-      <div className="flex h-full flex-col justify-center rounded-xl border border-line bg-surface p-7 md:p-9">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-accent-ink">
-          <Check className="h-5 w-5" aria-hidden />
+      <div className="contact-success">
+        <span className="contact-success__icon">
+          <Check className="contact-success__icon-glyph" aria-hidden />
         </span>
-        <h2 className="mt-6 font-display text-2xl font-semibold tracking-[-0.03em]">
+        <h2 className="contact-success__title">
           Thank you, {sent.name.split(" ")[0]}.
         </h2>
-        <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">
-          Your note about <span className="text-ink">{sent.topic.toLowerCase()}</span> is in.
+        <p className="contact-success__text">
+          Your note about <span className="contact-success__topic">{sent.topic.toLowerCase()}</span> is in.
           We reply from a real address within one business day, usually sooner.
         </p>
-        <div className="mt-6 rounded-md border border-line bg-bg/60 p-4 text-xs leading-relaxed text-muted">
-          <span className="font-medium text-ink">What happens next:</span> your
+        <div className="contact-success__note">
+          <span className="contact-success__note-label">What happens next:</span> your
           message is triaged by the team closest to it, not a chatbot. If it is
           urgent, email{" "}
-          <a href="mailto:support@montra.finance" className="text-ink underline decoration-accent underline-offset-4">
+          <a href="mailto:support@montra.finance" className="contact-success__link">
             support@montra.finance
           </a>
           .
         </div>
         <Button
           variant="outline"
-          className="mt-6 w-fit"
+          className="contact-success__button"
           onClick={() => {
             setSent(null);
             reset();
@@ -87,21 +87,21 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="rounded-xl border border-line bg-surface p-6 md:p-8"
+      className="contact-form"
     >
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="font-display text-lg font-semibold tracking-tight">
+      <div className="contact-form__head">
+        <h2 className="contact-form__title">
           Send us a note
         </h2>
-        <span className="rounded-pill border border-line px-2.5 py-1 text-[0.5625rem] font-medium text-muted">
+        <span className="contact-form__sla">
           Replies in &lt; 1 business day
         </span>
       </div>
-      <p className="mt-1 text-xs text-muted">
+      <p className="contact-form__hint">
         Fields marked with an asterisk are required.
       </p>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      <div className="contact-form__grid">
         <Field label="Name *" htmlFor="contact-name" error={errors.name?.message}>
           <Input
             id="contact-name"
@@ -144,7 +144,7 @@ export function ContactForm() {
           htmlFor="contact-message"
           hint="20–1,200 characters"
           error={errors.message?.message}
-          className="sm:col-span-2"
+          className="contact-form__message"
         >
           <Textarea
             id="contact-message"
@@ -155,20 +155,20 @@ export function ContactForm() {
         </Field>
       </div>
 
-      <div className="mt-6 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-[16rem] text-[0.625rem] leading-relaxed text-muted">
+      <div className="contact-form__foot">
+        <p className="contact-form__privacy">
           We only use this to reply. No list, no sequence, no sales automation.
         </p>
-        <Button type="submit" variant="accent" disabled={isSubmitting} className="w-full sm:w-auto">
+        <Button type="submit" variant="accent" disabled={isSubmitting} className="contact-form__submit">
           {isSubmitting ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+              <Loader2 className="contact-form__spinner" aria-hidden />
               Sending…
             </>
           ) : (
             <>
               Send message
-              <ArrowUpRight className="h-4 w-4" aria-hidden />
+              <ArrowUpRight className="contact-form__btn-icon" aria-hidden />
             </>
           )}
         </Button>

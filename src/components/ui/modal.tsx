@@ -64,21 +64,19 @@ export function Modal({
     };
   }, [open, onClose]);
 
-  const sizes = { sm: "max-w-sm", md: "max-w-lg", lg: "max-w-2xl" };
-
   if (!mounted) return null;
 
   return createPortal(
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-[80] flex items-end justify-center p-0 sm:items-center sm:p-6">
+        <div className="overlay">
           <motion.div
             key="overlay"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="absolute inset-0 bg-black/45 backdrop-blur-[3px]"
+            className="overlay__backdrop"
             onClick={onClose}
             aria-hidden
           />
@@ -94,24 +92,15 @@ export function Modal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className={cn(
-              "relative flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-line bg-surface shadow-lift outline-none sm:rounded-xl",
-              sizes[size],
-            )}
+            className={cn("modal", `modal--${size}`)}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
+            <div className="modal__head">
               <div>
-                <h2
-                  id={titleId}
-                  className="font-display text-base font-semibold tracking-tight"
-                >
+                <h2 id={titleId} className="modal__title">
                   {title}
                 </h2>
                 {description && (
-                  <p
-                    id={`${titleId}-desc`}
-                    className="mt-1 text-xs leading-relaxed text-muted"
-                  >
+                  <p id={`${titleId}-desc`} className="modal__desc">
                     {description}
                   </p>
                 )}
@@ -120,17 +109,13 @@ export function Modal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close dialog"
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-raised hover:text-ink"
+                className="modal__close"
               >
-                <X className="h-4 w-4" />
+                <X size={16} />
               </button>
             </div>
-            <div className="overflow-y-auto px-5 py-5">{children}</div>
-            {footer && (
-              <div className="flex items-center justify-end gap-2 border-t border-line bg-bg/50 px-5 py-3.5">
-                {footer}
-              </div>
-            )}
+            <div className="modal__body">{children}</div>
+            {footer && <div className="modal__foot">{footer}</div>}
           </motion.div>
         </div>
       )}

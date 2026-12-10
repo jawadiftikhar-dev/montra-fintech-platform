@@ -3,63 +3,60 @@ import { ArrowRight, Check } from "lucide-react";
 import { plans } from "@/data/pricing";
 import { buttonStyles } from "@/components/ui/button";
 import { SectionIntro } from "../section-intro";
-import { cn } from "@/lib/utils";
 
 export function PricingPreview() {
   return (
-    <section className="section">
+    <section className="section home-pricing">
       <div className="shell">
         <SectionIntro
           title="Priced like a tool, not a habit."
           description="A free plan that stays useful, a Pro plan for people running their own money, and Business when a team spends together."
           action={
-            <Link
-              href="/pricing"
-              className="link-underline inline-flex w-fit items-center gap-1.5 text-sm font-medium text-ink"
-            >
+            <Link href="/pricing" className="home-link home-pricing__action">
               Compare all plans
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+              <ArrowRight className="home-icon home-icon--sm" aria-hidden />
             </Link>
           }
         />
 
-        <div className="mt-10 overflow-hidden rounded-lg border border-line bg-surface md:mt-14">
-          <div className="grid divide-y divide-line md:grid-cols-3 md:divide-x md:divide-y-0">
+        <div className="home-pricing__frame">
+          <div className="home-pricing__grid">
             {plans.map((plan) => (
               <div
                 key={plan.id}
-                className={cn(
-                  "relative flex flex-col p-6 md:p-7",
-                  plan.featured && "bg-raised/30",
-                )}
+                className={
+                  plan.featured
+                    ? "home-pricing__plan home-pricing__plan--featured"
+                    : "home-pricing__plan"
+                }
               >
                 {plan.featured && (
-                  <span className="absolute inset-x-0 top-0 h-0.5 bg-accent" />
+                  <span className="home-pricing__flag" />
                 )}
-                <div className="flex items-center justify-between">
-                  <h3 className="font-display text-base font-semibold tracking-tight">
+                <div className="home-pricing__head">
+                  <h3 className="home-pricing__name">
                     {plan.name}
                   </h3>
                   {plan.featured && (
-                    <span className="rounded-pill bg-accent/15 px-2 py-0.5 text-[0.5625rem] font-semibold uppercase tracking-[0.1em] text-accent-text">
+                    <span className="home-pricing__badge">
                       Popular
                     </span>
                   )}
                 </div>
-                <p className="mt-1 text-xs text-muted">{plan.tagline}</p>
-                <p className="mt-5 flex items-baseline gap-1">
-                  <span className="font-display text-3xl font-semibold tracking-[-0.04em] tabular">
+                <p className="home-pricing__tagline">{plan.tagline}</p>
+                <p className="home-pricing__price">
+                  <span className="home-pricing__amount tabular">
                     ${plan.monthly}
                   </span>
-                  <span className="text-xs text-muted">/ month</span>
+                  <span className="home-pricing__unit">/ month</span>
                 </p>
-                <ul className="mt-5 flex-1 space-y-2">
+                <ul className="home-pricing__features">
                   {plan.features.slice(0, 4).map((feature) => (
                     <li
                       key={feature}
-                      className="flex items-start gap-2 text-[0.8125rem] text-ink/75"
+                      className="home-pricing__feature"
                     >
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-text" aria-hidden />
+                      <Check className="home-icon home-icon--sm home-pricing__feature-icon" aria-hidden />
                       {feature}
                     </li>
                   ))}
@@ -69,7 +66,7 @@ export function PricingPreview() {
                   className={buttonStyles({
                     variant: plan.featured ? "accent" : "outline",
                     size: "md",
-                    className: "mt-6 w-full",
+                    className: "home-pricing__cta",
                   })}
                 >
                   {plan.cta}

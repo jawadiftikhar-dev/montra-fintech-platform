@@ -56,54 +56,54 @@ export default async function FeatureDetailPage({
 
   return (
     <>
-      <section className="relative overflow-hidden pb-12 pt-28 sm:pt-32 lg:pt-36">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="ledger-grid absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black_20%,transparent_75%)]" />
-          <div className="absolute -right-32 top-0 h-[24rem] w-[24rem] rounded-full bg-accent/[0.07] blur-[100px]" />
+      <section className="feat-detail-hero">
+        <div aria-hidden className="feat-detail-hero__decor">
+          <div className="feat-detail-hero__grid" />
+          <div className="feat-detail-hero__glow" />
         </div>
         <div className="shell">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-muted">
-            <Link href="/features" className="inline-flex items-center gap-1 transition-colors hover:text-ink">
-              <ArrowLeft className="h-3 w-3" aria-hidden />
+          <nav aria-label="Breadcrumb" className="feat-breadcrumb">
+            <Link href="/features" className="feat-breadcrumb__link">
+              <ArrowLeft className="feat-breadcrumb__icon" aria-hidden />
               Features
             </Link>
             <span aria-hidden>/</span>
-            <span className="text-ink">{feature.name}</span>
+            <span className="feat-breadcrumb__current">{feature.name}</span>
           </nav>
 
-          <div className="mt-8 grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-6">
+          <div className="feat-detail-hero__layout">
+            <div className="feat-detail-hero__copy">
               <Reveal>
-                <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface">
-                    <FeatureIcon name={feature.icon} className="h-[1.125rem] w-[1.125rem]" />
+                <div className="feat-detail-hero__meta">
+                  <span className="feat-detail-hero__icon">
+                    <FeatureIcon name={feature.icon} className="feat-detail-hero__icon-svg" />
                   </span>
-                  <span className="text-[0.625rem] font-medium uppercase tracking-[0.14em] text-muted">
+                  <span className="feat-detail-hero__kicker">
                     {feature.category} · MONTRA product
                   </span>
                 </div>
-                <h1 className="mt-6 text-display-lg">{feature.name}</h1>
-                <p className="mt-3 font-display text-lg font-medium text-accent-text">
+                <h1 className="feat-detail-hero__title display-lg">{feature.name}</h1>
+                <p className="feat-detail-hero__tagline">
                   {feature.tagline}
                 </p>
-                <p className="mt-5 max-w-lg text-[0.9375rem] leading-relaxed text-muted">
+                <p className="feat-detail-hero__desc">
                   {feature.description}
                 </p>
-                <div className="mt-8 flex flex-wrap gap-2.5">
+                <div className="feat-detail-hero__actions">
                   <Link href="/signup" className={buttonStyles({ variant: "accent", size: "lg" })}>
                     Open an account
-                    <ArrowUpRight className="h-4 w-4" aria-hidden />
+                    <ArrowUpRight className="feat-detail-hero__btn-icon" aria-hidden />
                   </Link>
                   <Link href="/dashboard" className={buttonStyles({ variant: "outline", size: "lg" })}>
                     See it in the dashboard
-                    <ArrowRight className="h-4 w-4" aria-hidden />
+                    <ArrowRight className="feat-detail-hero__btn-icon" aria-hidden />
                   </Link>
                 </div>
               </Reveal>
             </div>
-            <Reveal delay={0.1} className="lg:col-span-5 lg:col-start-8">
-              <div className="relative">
-                <div aria-hidden className="dot-grid absolute -inset-5 -z-10 rounded-xl opacity-50" />
+            <Reveal delay={0.1} className="feat-detail-hero__visual">
+              <div className="feat-demo-wrap">
+                <div aria-hidden className="feat-demo-wrap__dots" />
                 <FeatureDemo variant={feature.demo} />
               </div>
             </Reveal>
@@ -111,26 +111,26 @@ export default async function FeatureDetailPage({
         </div>
       </section>
 
-      <section className="section border-t border-line">
+      <section className="section feat-benefits">
         <div className="shell">
-          <div className="grid gap-6 md:grid-cols-12 md:items-end">
-            <h2 className="text-display-md md:col-span-7">Why it earns its place.</h2>
-            <p className="text-sm leading-relaxed text-muted md:col-span-4 md:col-start-9">
+          <div className="feat-benefits__intro">
+            <h2 className="feat-benefits__title display-md">Why it earns its place.</h2>
+            <p className="feat-benefits__aside">
               Three outcomes, in plain language. No feature list dressed up as a
               philosophy.
             </p>
           </div>
-          <Stagger className="mt-10 grid gap-x-8 gap-y-0 md:mt-14 md:grid-cols-3">
+          <Stagger className="feat-benefits__grid">
             {feature.benefits.map((benefit, index) => (
               <StaggerItem key={benefit.title}>
-                <div className="h-full border-t border-line py-7">
-                  <span className="font-display text-xs font-semibold tabular text-muted">
+                <div className="feat-benefit">
+                  <span className="feat-benefit__num">
                     0{index + 1}
                   </span>
-                  <h3 className="mt-4 font-display text-lg font-semibold tracking-tight">
+                  <h3 className="feat-benefit__title">
                     {benefit.title}
                   </h3>
-                  <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted">
+                  <p className="feat-benefit__body">
                     {benefit.body}
                   </p>
                 </div>
@@ -140,28 +140,28 @@ export default async function FeatureDetailPage({
         </div>
       </section>
 
-      <section className="section border-t border-line bg-surface/40">
-        <div className="shell grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <h2 className="text-display-sm md:sticky md:top-28">How it works.</h2>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">
+      <section className="section feat-steps">
+        <div className="shell feat-steps__layout">
+          <div className="feat-steps__intro">
+            <h2 className="feat-steps__title display-sm">How it works.</h2>
+            <p className="feat-steps__note">
               Three steps, then out of your way.
             </p>
           </div>
-          <ol className="md:col-span-7 md:col-start-6">
+          <ol className="feat-steps__list">
             {feature.steps.map((step, index) => (
-              <li key={step.title} className="relative flex gap-5 pb-9 last:pb-0">
+              <li key={step.title} className="feat-step">
                 {index < feature.steps.length - 1 && (
-                  <span aria-hidden className="absolute left-[1.05rem] top-10 h-[calc(100%-2rem)] w-px bg-line" />
+                  <span aria-hidden className="feat-step__rail" />
                 )}
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-bg font-display text-xs font-semibold text-ink">
+                <span className="feat-step__num">
                   {index + 1}
                 </span>
-                <div className="pt-1.5">
-                  <h3 className="font-display text-base font-semibold tracking-tight">
+                <div className="feat-step__body">
+                  <h3 className="feat-step__title">
                     {step.title}
                   </h3>
-                  <p className="mt-1.5 max-w-md text-sm leading-relaxed text-muted">
+                  <p className="feat-step__text">
                     {step.body}
                   </p>
                 </div>
@@ -171,26 +171,26 @@ export default async function FeatureDetailPage({
         </div>
       </section>
 
-      <section className="section border-t border-line">
+      <section className="section feat-included">
         <div className="shell">
-          <div className="relative overflow-hidden rounded-xl border border-line bg-surface p-8 md:p-12">
-            <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full border border-accent/20" />
-            <div aria-hidden className="pointer-events-none absolute -right-6 -top-6 h-44 w-44 rounded-full border border-accent/20" />
-            <div className="relative max-w-2xl">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-accent-ink">
-                <Check className="h-4 w-4" aria-hidden />
+          <div className="feat-included__panel">
+            <div aria-hidden className="feat-included__ring feat-included__ring--lg" />
+            <div aria-hidden className="feat-included__ring feat-included__ring--sm" />
+            <div className="feat-included__inner">
+              <span className="feat-included__icon">
+                <Check className="feat-included__check" aria-hidden />
               </span>
-              <h2 className="mt-6 font-display text-2xl font-semibold leading-[1.15] tracking-[-0.03em] md:text-[2rem]">
+              <h2 className="feat-included__title">
                 {feature.tagline}
               </h2>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
+              <p className="feat-included__desc">
                 Included on every plan where it makes sense, with the limits
                 written down instead of discovered later.
               </p>
-              <div className="mt-6 flex flex-wrap gap-2.5">
+              <div className="feat-included__actions">
                 <Link href="/pricing" className={buttonStyles({ variant: "primary", size: "md" })}>
                   Compare plans
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                  <ArrowRight className="feat-included__btn-icon" aria-hidden />
                 </Link>
                 <Link href="/contact" className={buttonStyles({ variant: "ghost", size: "md" })}>
                   Ask a question
@@ -201,32 +201,32 @@ export default async function FeatureDetailPage({
         </div>
       </section>
 
-      <section className="section border-t border-line pb-20">
+      <section className="section feat-related">
         <div className="shell">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="text-display-sm">Related.</h2>
-            <Link href="/features" className="inline-flex items-center gap-1.5 text-sm font-medium text-ink">
-              <span className="link-underline">All features</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+          <div className="feat-related__head">
+            <h2 className="feat-related__title display-sm">Related.</h2>
+            <Link href="/features" className="feat-related__all">
+              <span className="feat-related__all-label">All features</span>
+              <ArrowRight className="feat-related__all-icon" aria-hidden />
             </Link>
           </div>
-          <div className="mt-8 grid gap-3 md:grid-cols-3">
+          <div className="feat-related__grid">
             {related.map((item) => (
               <Link
                 key={item.slug}
                 href={`/features/${item.slug}`}
-                className="group flex flex-col rounded-lg border border-line bg-surface p-5 transition-colors hover:border-ink/20"
+                className="feat-related-card"
               >
-                <div className="flex items-center justify-between">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink">
-                    <FeatureIcon name={item.icon} className="h-3.5 w-3.5" />
+                <div className="feat-related-card__top">
+                  <span className="feat-related-card__icon">
+                    <FeatureIcon name={item.icon} className="feat-related-card__icon-svg" />
                   </span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-muted transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" aria-hidden />
+                  <ArrowUpRight className="feat-related-card__arrow" aria-hidden />
                 </div>
-                <h3 className="mt-8 font-display text-[0.9375rem] font-semibold tracking-tight">
+                <h3 className="feat-related-card__title">
                   {item.name}
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-muted">{item.short}</p>
+                <p className="feat-related-card__desc">{item.short}</p>
               </Link>
             ))}
           </div>

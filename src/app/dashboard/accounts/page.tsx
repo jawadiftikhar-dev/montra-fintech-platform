@@ -26,10 +26,10 @@ import { formatCurrency, formatDate } from "@/lib/utils";
 import { downloadCsv } from "@/lib/download";
 
 const toneDot: Record<string, string> = {
-  lime: "bg-chart1",
-  sky: "bg-chart3",
-  violet: "bg-chart5",
-  sand: "bg-chart4",
+  lime: "dash-dot--chart1",
+  sky: "dash-dot--chart3",
+  violet: "dash-dot--chart5",
+  sand: "dash-dot--chart4",
 };
 
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -87,31 +87,26 @@ export default function AccountsPage() {
         actions={
           <>
             <Button variant="outline" size="sm" onClick={exportAccount}>
-              <Download className="h-3.5 w-3.5" aria-hidden />
+              <Download className="dash-btn-icon" aria-hidden />
               Export
             </Button>
-            <Link
-              href="/dashboard/payments"
-              className="inline-flex h-9 items-center gap-1.5 rounded-pill bg-accent px-4 text-xs font-semibold text-accent-ink transition-[background-color,transform] hover:bg-accent-strong active:scale-[0.98]"
-            >
-              <Send className="h-3.5 w-3.5" aria-hidden />
+            <Link href="/dashboard/payments" className="dash-action-btn">
+              <Send className="dash-action-btn__icon" aria-hidden />
               Transfer
             </Link>
           </>
         }
       />
 
-      <div className="grid gap-3 xl:grid-cols-12">
-        <div className="min-w-0 xl:col-span-4">
-          <div className="flex items-center justify-between pb-3">
-            <h2 className="font-display text-sm font-semibold tracking-tight">
-              All accounts
-            </h2>
-            <span className="text-[0.625rem] tabular text-muted">
+      <div className="dash-accounts-layout">
+        <div className="dash-accounts-col">
+          <div className="dash-accounts-col__head">
+            <h2 className="dash-accounts-col__title">All accounts</h2>
+            <span className="dash-accounts-col__total tabular">
               {formatCurrency(totalBalance, true)} total
             </span>
           </div>
-          <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar xl:flex-col xl:overflow-visible">
+          <div className="dash-account-tabs">
             {accounts.map((account) => {
               const active = account.id === selected.id;
               return (
@@ -120,40 +115,39 @@ export default function AccountsPage() {
                   type="button"
                   onClick={() => setSelectedId(account.id)}
                   aria-pressed={active}
-                  className={`group min-w-[15rem] flex-1 rounded-lg border p-4 text-left transition-[border-color,background-color] xl:min-w-0 ${
-                    active
-                      ? "border-accent/60 bg-surface shadow-soft"
-                      : "border-line bg-surface/60 hover:border-ink/20 hover:bg-surface"
-                  }`}
+                  className="dash-account-tab"
                 >
-                  <div className="flex items-center gap-2">
-                    <span className={`h-1.5 w-1.5 rounded-full ${toneDot[account.tone]}`} aria-hidden />
-                    <span className="truncate text-[0.6875rem] font-medium">
+                  <div className="dash-account-tab__head">
+                    <span
+                      className={`dash-dot ${toneDot[account.tone]}`}
+                      aria-hidden
+                    />
+                    <span className="dash-account-tab__name">
                       {account.name}
                     </span>
-                    <span className="ml-auto text-[0.5625rem] uppercase tracking-wider text-muted">
+                    <span className="dash-account-tab__type">
                       {accountTypeLabels[account.type]}
                     </span>
                   </div>
-                  <div className="mt-3 flex items-end justify-between gap-2">
+                  <div className="dash-account-tab__body">
                     <div>
-                      <p className="font-display text-lg font-semibold tracking-[-0.03em] tabular">
+                      <p className="dash-account-tab__balance tabular">
                         {formatCurrency(account.balance, true)}
                       </p>
                       <p
-                        className={`mt-0.5 text-[0.5625rem] font-medium ${
-                          account.change >= 0 ? "text-positive" : "text-negative"
+                        className={`dash-account-tab__change ${
+                          account.change >= 0 ? "dash-tone--positive" : "dash-tone--negative"
                         }`}
                       >
                         {account.change >= 0 ? "+" : ""}
                         {account.change}% this month
                       </p>
                     </div>
-                    <div className="h-7 w-14 opacity-70">
+                    <div className="dash-account-tab__spark">
                       <Sparkline
                         values={account.trend}
                         height={28}
-                        className="h-full w-full"
+                        className="dash-spark-svg"
                         stroke="rgb(var(--accent))"
                         fill={false}
                         strokeWidth={1.5}
@@ -166,42 +160,42 @@ export default function AccountsPage() {
             })}
           </div>
 
-          <div className="mt-3 rounded-lg border border-line bg-surface p-4">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="h-3.5 w-3.5 text-muted" aria-hidden />
-              <p className="text-[0.6875rem] font-medium">All accounts verified</p>
+          <div className="dash-verified">
+            <div className="dash-verified__head">
+              <ShieldCheck className="dash-verified__icon" aria-hidden />
+              <p className="dash-verified__title">All accounts verified</p>
             </div>
-            <p className="mt-1.5 text-[0.625rem] leading-relaxed text-muted">
+            <p className="dash-verified__text">
               Balances are illustrative demo data. No external institution is
               connected in this concept.
             </p>
           </div>
         </div>
 
-        <section className="min-w-0 rounded-lg border border-line bg-surface xl:col-span-8">
-          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line p-5">
+        <section className="dash-account-detail">
+          <div className="dash-account-detail__head">
             <div>
-              <div className="flex items-center gap-2">
-                <h2 className="font-display text-base font-semibold tracking-tight">
+              <div className="dash-account-detail__title-row">
+                <h2 className="dash-account-detail__title">
                   {selected.name}
                 </h2>
                 <Badge variant="outline">{accountTypeLabels[selected.type]}</Badge>
               </div>
-              <p className="mt-0.5 text-[0.6875rem] text-muted">
+              <p className="dash-account-detail__meta">
                 {selected.institution} · •••• {selected.last4} · USD
               </p>
             </div>
-            <div className="text-right">
-              <p className="font-display text-2xl font-semibold tracking-[-0.04em] tabular">
+            <div className="dash-account-detail__balance">
+              <p className="dash-account-detail__balance-value tabular">
                 {formatCurrency(selected.balance)}
               </p>
-              <p className="text-[0.625rem] text-muted">
+              <p className="dash-account-detail__balance-note">
                 {formatCurrency(selected.available)} available
               </p>
             </div>
           </div>
 
-          <div className="px-5 pt-4">
+          <div className="dash-account-detail__tabs">
             <Tabs
               ariaLabel="Account detail views"
               variant="underline"
@@ -215,48 +209,42 @@ export default function AccountsPage() {
           </div>
 
           {tab === "activity" ? (
-            <div className="p-5">
-              <div className="flex items-center justify-between">
-                <p className="text-[0.6875rem] font-medium">Balance, last 12 months</p>
-                <span className="inline-flex items-center gap-1 text-[0.625rem] font-medium text-positive">
-                  <ArrowUpRight className="h-3 w-3" aria-hidden />
+            <div className="dash-account-detail__body">
+              <div className="dash-balance-head">
+                <p className="dash-balance-head__label">Balance, last 12 months</p>
+                <span className="dash-balance-head__change">
+                  <ArrowUpRight className="dash-balance-head__icon" aria-hidden />
                   {selected.change}%
                 </span>
               </div>
-              <BalanceLine data={series} height={190} className="mt-2" />
+              <BalanceLine data={series} height={190} className="dash-balance-chart" />
 
-              <div className="mt-5 flex items-center justify-between border-t border-line pt-4">
-                <h3 className="font-display text-[0.8125rem] font-semibold">
-                  Recent activity
-                </h3>
+              <div className="dash-account-detail__subhead">
+                <h3 className="dash-account-detail__subtitle">Recent activity</h3>
                 <Link
                   href="/dashboard/transactions"
-                  className="inline-flex items-center gap-1 text-[0.625rem] font-medium text-muted transition-colors hover:text-ink"
+                  className="dash-account-detail__all"
                 >
                   All transactions
-                  <ArrowRight className="h-3 w-3" aria-hidden />
+                  <ArrowRight className="dash-account-detail__all-icon" aria-hidden />
                 </Link>
               </div>
               {accountTransactions.length === 0 ? (
-                <p className="py-8 text-center text-xs text-muted">
-                  No activity on this account yet.
-                </p>
+                <p className="dash-account-empty">No activity on this account yet.</p>
               ) : (
-                <ul className="mt-2 divide-y divide-line/70">
+                <ul className="dash-tx-list">
                   {accountTransactions.map((tx) => (
-                    <li key={tx.id} className="flex items-center gap-3 py-2.5">
+                    <li key={tx.id} className="dash-tx">
                       <CategoryIcon category={tx.category} size="sm" />
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-[0.75rem] font-medium">
-                          {tx.merchant}
-                        </p>
-                        <p className="text-[0.5625rem] text-muted">
+                      <div className="dash-tx__body">
+                        <p className="dash-tx__merchant">{tx.merchant}</p>
+                        <p className="dash-tx__meta">
                           {tx.category} · {formatDate(tx.date)}
                         </p>
                       </div>
                       <span
-                        className={`text-[0.75rem] font-semibold tabular ${
-                          tx.amount > 0 ? "text-positive" : "text-ink"
+                        className={`dash-tx__amount tabular ${
+                          tx.amount > 0 ? "dash-tone--positive" : ""
                         }`}
                       >
                         {tx.amount > 0 ? "+" : "−"}
@@ -268,8 +256,8 @@ export default function AccountsPage() {
               )}
             </div>
           ) : (
-            <div className="p-5">
-              <dl className="grid gap-x-8 gap-y-0 sm:grid-cols-2">
+            <div className="dash-account-detail__body">
+              <dl className="dash-detail-list">
                 {[
                   ["Account holder", "Jordan Ellis"],
                   ["Account type", accountTypeLabels[selected.type]],
@@ -280,49 +268,46 @@ export default function AccountsPage() {
                   ["Opened", "March 2021"],
                   ["Monthly limit", formatCurrency(selected.type === "business" ? 12000 : 5000, true)],
                 ].map(([label, value]) => (
-                  <div key={label} className="flex items-baseline justify-between border-b border-line/70 py-3 text-[0.75rem]">
-                    <dt className="text-muted">{label}</dt>
-                    <dd className="font-medium tabular">{value}</dd>
+                  <div key={label} className="dash-detail-list__row">
+                    <dt className="dash-detail-list__label">{label}</dt>
+                    <dd className="dash-detail-list__value tabular">{value}</dd>
                   </div>
                 ))}
               </dl>
 
-              <div className="mt-5 grid gap-2 sm:grid-cols-2">
-                <div className="flex items-start gap-2.5 rounded-md border border-line bg-bg/50 p-3.5">
-                  <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted" aria-hidden />
+              <div className="dash-protect-grid">
+                <div className="dash-protect">
+                  <Lock className="dash-protect__icon" aria-hidden />
                   <div>
-                    <p className="text-[0.6875rem] font-medium">Details are protected</p>
-                    <p className="mt-0.5 text-[0.625rem] leading-relaxed text-muted">
+                    <p className="dash-protect__title">Details are protected</p>
+                    <p className="dash-protect__text">
                       Full numbers require re-authentication in the product.
                     </p>
                   </div>
                 </div>
-                <div className="flex items-start gap-2.5 rounded-md border border-line bg-bg/50 p-3.5">
-                  <Landmark className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted" aria-hidden />
+                <div className="dash-protect">
+                  <Landmark className="dash-protect__icon" aria-hidden />
                   <div>
-                    <p className="text-[0.6875rem] font-medium">No external link</p>
-                    <p className="mt-0.5 text-[0.625rem] leading-relaxed text-muted">
+                    <p className="dash-protect__title">No external link</p>
+                    <p className="dash-protect__text">
                       This demo account does not connect to a real bank.
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-4 flex flex-wrap gap-2">
+              <div className="dash-account-detail__actions">
                 <Button variant="outline" size="sm" onClick={exportAccount}>
-                  <Download className="h-3.5 w-3.5" aria-hidden />
+                  <Download className="dash-btn-icon" aria-hidden />
                   Download statement
                 </Button>
-                <Link
-                  href="/dashboard/payments"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-pill border border-line px-4 text-xs font-medium transition-colors hover:bg-raised"
-                >
-                  <Send className="h-3.5 w-3.5" aria-hidden />
+                <Link href="/dashboard/payments" className="dash-outline-link">
+                  <Send className="dash-btn-icon" aria-hidden />
                   Move money
                 </Link>
               </div>
-              <p className="mt-4 flex items-center gap-1.5 text-[0.5625rem] text-muted">
-                <ArrowDownLeft className="h-2.5 w-2.5" aria-hidden />
+              <p className="dash-account-detail__stamp">
+                <ArrowDownLeft className="dash-account-detail__stamp-icon" aria-hidden />
                 Last reconciled today at 09:42 PT
               </p>
             </div>

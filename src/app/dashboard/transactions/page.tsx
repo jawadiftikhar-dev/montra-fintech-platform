@@ -136,26 +136,24 @@ export default function TransactionsPage() {
         description="Search, filter and sort the full ledger. Click any row for the receipt-level detail."
         actions={
           <Button variant="outline" size="sm" onClick={exportFiltered}>
-            <Download className="h-3.5 w-3.5" aria-hidden />
+            <Download className="dash-btn-icon" aria-hidden />
             Export CSV
           </Button>
         }
       />
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="dash-summary-grid">
         {[
-          { label: "Money in", value: moneyIn, icon: ArrowDownLeft, tone: "text-positive" },
-          { label: "Money out", value: moneyOut, icon: ArrowUpRight, tone: "text-ink" },
-          { label: "Net", value: moneyIn - moneyOut, icon: ArrowUpDown, tone: moneyIn - moneyOut >= 0 ? "text-positive" : "text-negative" },
+          { label: "Money in", value: moneyIn, icon: ArrowDownLeft, tone: "dash-tone--positive" },
+          { label: "Money out", value: moneyOut, icon: ArrowUpRight, tone: "dash-tone--ink" },
+          { label: "Net", value: moneyIn - moneyOut, icon: ArrowUpDown, tone: moneyIn - moneyOut >= 0 ? "dash-tone--positive" : "dash-tone--negative" },
         ].map((item) => (
-          <div key={item.label} className="rounded-lg border border-line bg-surface p-4">
-            <div className="flex items-center justify-between">
-              <p className="text-[0.625rem] font-medium uppercase tracking-[0.1em] text-muted">
-                {item.label}
-              </p>
-              <item.icon className="h-3.5 w-3.5 text-muted" aria-hidden />
+          <div key={item.label} className="dash-summary">
+            <div className="dash-summary__head">
+              <p className="dash-summary__label">{item.label}</p>
+              <item.icon className="dash-summary__icon" aria-hidden />
             </div>
-            <p className={`mt-2 font-display text-xl font-semibold tracking-[-0.03em] tabular ${item.tone}`}>
+            <p className={`dash-summary__value tabular ${item.tone}`}>
               {item.value < 0 ? "−" : ""}
               {formatCurrency(Math.abs(item.value))}
             </p>
@@ -163,10 +161,10 @@ export default function TransactionsPage() {
         ))}
       </div>
 
-      <div className="mt-4 rounded-lg border border-line bg-surface">
-        <div className="flex flex-col gap-2 border-b border-line p-3.5 lg:flex-row lg:items-center">
-          <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted" aria-hidden />
+      <div className="dash-ledger">
+        <div className="dash-ledger__toolbar">
+          <div className="dash-ledger__search">
+            <Search className="dash-ledger__search-icon" aria-hidden />
             <label htmlFor="tx-search" className="sr-only">
               Search transactions
             </label>
@@ -176,16 +174,16 @@ export default function TransactionsPage() {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search merchant, category or note…"
-              className="h-9 w-full rounded-md border border-line bg-bg/50 pl-9 pr-3 text-xs text-ink placeholder:text-muted transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+              className="dash-ledger__search-input"
             />
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="dash-ledger__filters">
             <label htmlFor="tx-category" className="sr-only">Category</label>
             <select
               id="tx-category"
               value={category}
               onChange={(event) => setCategory(event.target.value)}
-              className="h-9 rounded-md border border-line bg-bg/50 px-2.5 text-xs text-ink focus:border-accent focus:outline-none"
+              className="dash-ledger__select"
             >
               <option value="All">All categories</option>
               {transactionCategories.map((item) => (
@@ -197,7 +195,7 @@ export default function TransactionsPage() {
               id="tx-type"
               value={type}
               onChange={(event) => setType(event.target.value)}
-              className="h-9 rounded-md border border-line bg-bg/50 px-2.5 text-xs text-ink focus:border-accent focus:outline-none"
+              className="dash-ledger__select"
             >
               {["All", "Income", "Expense"].map((item) => (
                 <option key={item} value={item}>{item === "All" ? "All types" : item}</option>
@@ -208,35 +206,31 @@ export default function TransactionsPage() {
               id="tx-period"
               value={period}
               onChange={(event) => setPeriod(event.target.value)}
-              className="h-9 rounded-md border border-line bg-bg/50 px-2.5 text-xs text-ink focus:border-accent focus:outline-none"
+              className="dash-ledger__select"
             >
               {periods.map((item) => (
                 <option key={item.id} value={item.id}>{item.label}</option>
               ))}
             </select>
             {isFiltered && (
-              <button
-                type="button"
-                onClick={reset}
-                className="inline-flex h-9 items-center gap-1 rounded-md px-2 text-xs text-muted transition-colors hover:bg-raised hover:text-ink"
-              >
-                <FilterX className="h-3.5 w-3.5" aria-hidden />
+              <button type="button" onClick={reset} className="dash-ledger__reset">
+                <FilterX className="dash-ledger__reset-icon" aria-hidden />
                 Reset
               </button>
             )}
           </div>
         </div>
 
-        <div className="flex items-center justify-between px-3.5 py-2 text-[0.625rem] text-muted">
-          <span className="inline-flex items-center gap-1.5">
-            <SlidersHorizontal className="h-3 w-3" aria-hidden />
+        <div className="dash-ledger__meta">
+          <span className="dash-ledger__count">
+            <SlidersHorizontal className="dash-ledger__count-icon" aria-hidden />
             {filtered.length} {filtered.length === 1 ? "transaction" : "transactions"}
           </span>
-          <span className="tabular">Page {page} of {totalPages}</span>
+          <span className="dash-ledger__pages tabular">Page {page} of {totalPages}</span>
         </div>
 
         {filtered.length === 0 ? (
-          <div className="p-3.5">
+          <div className="dash-ledger__empty">
             <EmptyState
               title="No transactions match"
               description="Try a broader search or clear one of the filters."
@@ -250,7 +244,7 @@ export default function TransactionsPage() {
           </div>
         ) : (
           <>
-            <div className="hidden md:block">
+            <div className="dash-ledger__table">
               <TableWrap>
                 <Thead>
                   <tr>
@@ -263,9 +257,9 @@ export default function TransactionsPage() {
                           : "none"
                       }
                     >
-                      <button type="button" onClick={() => toggleSort("date")} className="inline-flex items-center gap-1 hover:text-ink">
+                      <button type="button" onClick={() => toggleSort("date")} className="dash-sort">
                         Date
-                        <ArrowUpDown className="h-2.5 w-2.5" aria-hidden />
+                        <ArrowUpDown className="dash-sort__icon" aria-hidden />
                       </button>
                     </Th>
                     <Th
@@ -277,16 +271,16 @@ export default function TransactionsPage() {
                           : "none"
                       }
                     >
-                      <button type="button" onClick={() => toggleSort("merchant")} className="inline-flex items-center gap-1 hover:text-ink">
+                      <button type="button" onClick={() => toggleSort("merchant")} className="dash-sort">
                         Merchant
-                        <ArrowUpDown className="h-2.5 w-2.5" aria-hidden />
+                        <ArrowUpDown className="dash-sort__icon" aria-hidden />
                       </button>
                     </Th>
                     <Th>Category</Th>
                     <Th>Account</Th>
                     <Th>Status</Th>
                     <Th
-                      className="text-right"
+                      className="cell-right"
                       aria-sort={
                         sortKey === "amount"
                           ? sortDir === "asc"
@@ -295,9 +289,9 @@ export default function TransactionsPage() {
                           : "none"
                       }
                     >
-                      <button type="button" onClick={() => toggleSort("amount")} className="inline-flex items-center gap-1 hover:text-ink">
+                      <button type="button" onClick={() => toggleSort("amount")} className="dash-sort">
                         Amount
-                        <ArrowUpDown className="h-2.5 w-2.5" aria-hidden />
+                        <ArrowUpDown className="dash-sort__icon" aria-hidden />
                       </button>
                     </Th>
                     <Th><span className="sr-only">Details</span></Th>
@@ -306,20 +300,20 @@ export default function TransactionsPage() {
                 <Tbody>
                   {pageItems.map((tx) => (
                     <Tr key={tx.id}>
-                      <Td className="whitespace-nowrap text-[0.6875rem] text-muted">
+                      <Td className="dash-cell dash-cell--date">
                         {formatDate(tx.date)}
                       </Td>
                       <Td>
-                        <div className="flex items-center gap-2.5">
+                        <div className="dash-cell__merchant">
                           <CategoryIcon category={tx.category} size="sm" />
-                          <div className="min-w-0">
-                            <p className="max-w-[12rem] truncate text-[0.75rem] font-medium">{tx.merchant}</p>
-                            <p className="text-[0.5625rem] text-muted">{tx.method}</p>
+                          <div className="dash-cell__merchant-body">
+                            <p className="dash-cell__merchant-name">{tx.merchant}</p>
+                            <p className="dash-cell__method">{tx.method}</p>
                           </div>
                         </div>
                       </Td>
-                      <Td className="text-[0.6875rem] text-muted">{tx.category}</Td>
-                      <Td className="whitespace-nowrap text-[0.6875rem] text-muted">
+                      <Td className="dash-cell dash-cell--muted">{tx.category}</Td>
+                      <Td className="dash-cell dash-cell--account">
                         {accounts.find((account) => account.id === tx.accountId)?.name}
                       </Td>
                       <Td>
@@ -327,18 +321,18 @@ export default function TransactionsPage() {
                           {tx.status}
                         </Badge>
                       </Td>
-                      <Td className={`whitespace-nowrap text-right text-[0.75rem] font-semibold tabular ${tx.amount > 0 ? "text-positive" : "text-ink"}`}>
+                      <Td className={`dash-cell dash-cell--amount tabular ${tx.amount > 0 ? "dash-tone--positive" : ""}`}>
                         {tx.amount > 0 ? "+" : "−"}
                         {formatCurrency(Math.abs(tx.amount))}
                       </Td>
-                      <Td className="text-right">
+                      <Td className="dash-cell--action">
                         <button
                           type="button"
                           onClick={() => setSelected(tx)}
                           aria-label={`View details for ${tx.merchant}`}
-                          className="rounded-full p-1.5 text-muted transition-colors hover:bg-raised hover:text-ink"
+                          className="dash-row-action"
                         >
-                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                          <ArrowUpRight className="dash-row-action__icon" aria-hidden />
                         </button>
                       </Td>
                     </Tr>
@@ -347,27 +341,27 @@ export default function TransactionsPage() {
               </TableWrap>
             </div>
 
-            <ul className="divide-y divide-line/70 md:hidden">
+            <ul className="dash-tx-mobile">
               {pageItems.map((tx) => (
                 <li key={tx.id}>
                   <button
                     type="button"
                     onClick={() => setSelected(tx)}
-                    className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors active:bg-raised"
+                    className="dash-tx-mobile__item"
                   >
                     <CategoryIcon category={tx.category} size="sm" />
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-[0.75rem] font-medium">{tx.merchant}</p>
-                      <p className="text-[0.5625rem] text-muted">
+                    <div className="dash-tx-mobile__body">
+                      <p className="dash-tx-mobile__merchant">{tx.merchant}</p>
+                      <p className="dash-tx-mobile__meta">
                         {tx.category} · {formatDate(tx.date)}
                       </p>
                     </div>
-                    <div className="text-right">
-                      <p className={`text-[0.75rem] font-semibold tabular ${tx.amount > 0 ? "text-positive" : "text-ink"}`}>
+                    <div className="dash-tx-mobile__amount-col">
+                      <p className={`dash-tx-mobile__amount tabular ${tx.amount > 0 ? "dash-tone--positive" : ""}`}>
                         {tx.amount > 0 ? "+" : "−"}
                         {formatCurrency(Math.abs(tx.amount))}
                       </p>
-                      <p className="text-[0.5rem] capitalize text-muted">{tx.status}</p>
+                      <p className="dash-tx-mobile__status">{tx.status}</p>
                     </div>
                   </button>
                 </li>
@@ -376,7 +370,7 @@ export default function TransactionsPage() {
           </>
         )}
 
-        <div className="border-t border-line px-3.5 py-3">
+        <div className="dash-ledger__foot">
           <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
         </div>
       </div>
@@ -389,22 +383,22 @@ export default function TransactionsPage() {
       >
         {selected && (
           <div>
-            <div className="flex flex-col items-center border-b border-line pb-6 text-center">
+            <div className="dash-tx-detail__hero">
               <CategoryIcon category={selected.category} size="lg" />
-              <p className="mt-3 text-sm font-medium">{selected.merchant}</p>
-              <p className={`mt-1 font-display text-3xl font-semibold tracking-[-0.04em] tabular ${selected.amount > 0 ? "text-positive" : "text-ink"}`}>
+              <p className="dash-tx-detail__merchant">{selected.merchant}</p>
+              <p className={`dash-tx-detail__amount tabular ${selected.amount > 0 ? "dash-tone--positive" : ""}`}>
                 {selected.amount > 0 ? "+" : "−"}
                 {formatCurrency(Math.abs(selected.amount))}
               </p>
-              <div className="mt-2 flex items-center gap-2">
+              <div className="dash-tx-detail__badges">
                 <Badge variant={selected.status === "completed" ? "positive" : "warning"} dot>
                   {selected.status}
                 </Badge>
-                <span className="text-[0.625rem] text-muted">{formatDate(selected.date, "long")}</span>
+                <span className="dash-tx-detail__date">{formatDate(selected.date, "long")}</span>
               </div>
             </div>
 
-            <dl className="mt-2">
+            <dl className="dash-tx-detail__list">
               {[
                 ["Category", selected.category],
                 ["Account", accounts.find((account) => account.id === selected.accountId)?.name ?? "Account"],
@@ -413,14 +407,14 @@ export default function TransactionsPage() {
                 ["Note", selected.note ?? "No note"],
                 ["Reference", `MTR-${selected.id.slice(-2).toUpperCase()}-2026`],
               ].map(([label, value]) => (
-                <div key={label} className="flex items-baseline justify-between gap-4 border-b border-line/70 py-3 text-xs">
-                  <dt className="text-muted">{label}</dt>
-                  <dd className="text-right font-medium">{value}</dd>
+                <div key={label} className="dash-tx-detail__row">
+                  <dt className="dash-tx-detail__label">{label}</dt>
+                  <dd className="dash-tx-detail__value">{value}</dd>
                 </div>
               ))}
             </dl>
 
-            <div className="mt-5 flex flex-col gap-2">
+            <div className="dash-tx-detail__actions">
               <Button
                 variant="outline"
                 size="md"
@@ -432,13 +426,13 @@ export default function TransactionsPage() {
                   toast({ title: "Receipt downloaded", description: "A simple CSV receipt for this transaction." });
                 }}
               >
-                <Download className="h-3.5 w-3.5" aria-hidden />
+                <Download className="dash-btn-icon" aria-hidden />
                 Download receipt
               </Button>
               <Button
                 variant="ghost"
                 size="md"
-                className="text-muted"
+                className="dash-tx-detail__dispute"
                 onClick={() => {
                   toast({
                     title: "Issue flagged",
@@ -451,7 +445,7 @@ export default function TransactionsPage() {
                 Report an issue with this charge
               </Button>
             </div>
-            <p className="mt-4 text-[0.5625rem] leading-relaxed text-muted">
+            <p className="dash-tx-detail__note">
               Demo data. No dispute was filed and no money moved.
             </p>
           </div>

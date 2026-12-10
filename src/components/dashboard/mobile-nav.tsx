@@ -20,14 +20,12 @@ export function MobileNav() {
       title="Workspace"
       side="left"
     >
-      <div className="flex h-full flex-col">
-        <div className="flex-1">
+      <div className="dash-mobile">
+        <div className="dash-mobile__body">
           {dashboardNav.map((group) => (
-            <div key={group.group} className="mb-5">
-              <p className="mb-2 px-2 text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-muted">
-                {group.group}
-              </p>
-              <ul className="space-y-0.5">
+            <div key={group.group} className="dash-mobile__group">
+              <p className="dash-mobile__group-label">{group.group}</p>
+              <ul className="dash-mobile__list">
                 {group.items.map((item) => {
                   const active = pathname === item.href;
                   return (
@@ -36,16 +34,11 @@ export function MobileNav() {
                         href={item.href}
                         onClick={() => setMobileNavOpen(false)}
                         aria-current={active ? "page" : undefined}
-                        className={cn(
-                          "flex items-center gap-3 rounded-md px-2.5 py-2.5 text-sm font-medium transition-colors",
-                          active
-                            ? "bg-raised text-ink"
-                            : "text-muted hover:bg-raised/60 hover:text-ink",
-                        )}
+                        className={cn("dash-mobile__link", active && "is-active")}
                       >
-                        <item.icon className="h-4 w-4" aria-hidden />
-                        <span className="flex-1">{item.label}</span>
-                        <ChevronRight className="h-3 w-3 text-muted/50" aria-hidden />
+                        <item.icon className="dash-mobile__icon" aria-hidden />
+                        <span className="dash-mobile__label">{item.label}</span>
+                        <ChevronRight className="dash-mobile__chevron" aria-hidden />
                       </Link>
                     </li>
                   );
@@ -54,15 +47,15 @@ export function MobileNav() {
             </div>
           ))}
         </div>
-        <div className="mt-4 border-t border-line pt-4">
-          <div className="flex items-center gap-2.5">
+        <div className="dash-mobile__foot">
+          <div className="dash-mobile__user">
             <Avatar name="Jordan Ellis" size="sm" tone="accent" />
-            <div className="min-w-0">
-              <p className="truncate text-xs font-semibold">Jordan Ellis</p>
-              <p className="truncate text-[0.625rem] text-muted">Pro · Personal</p>
+            <div className="dash-mobile__user-meta">
+              <p className="dash-mobile__user-name">Jordan Ellis</p>
+              <p className="dash-mobile__user-plan">Pro · Personal</p>
             </div>
           </div>
-          <p className="mt-4 rounded-md border border-line bg-bg/60 p-3 text-[0.625rem] leading-relaxed text-muted">
+          <p className="dash-mobile__note">
             Demo workspace. Sample data only, no real accounts or money.
           </p>
         </div>

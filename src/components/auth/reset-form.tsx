@@ -48,41 +48,41 @@ export function ResetForm() {
 
   if (done) {
     return (
-      <div className="w-full max-w-md rounded-xl border border-line bg-surface p-7 md:p-9">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-accent-ink">
-          <CircleCheck className="h-5 w-5" aria-hidden />
+      <div className="auth-card">
+        <span className="auth-card__icon auth-card__icon--accent">
+          <CircleCheck className="auth-card__icon-glyph" aria-hidden />
         </span>
-        <h1 className="mt-6 text-2xl font-semibold tracking-[-0.03em]">
+        <h1 className="auth-card__title">
           Password updated.
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-muted">
+        <p className="auth-card__text">
           In a real workspace, every other session would be signed out now.
           This demo has no backend, so nothing changed.
         </p>
         <Link
           href="/login"
-          className="mt-6 inline-flex h-11 w-full items-center justify-center gap-2 rounded-pill bg-accent text-sm font-medium text-accent-ink transition-[background-color,transform] hover:bg-accent-strong active:scale-[0.99]"
+          className="auth-card__primary auth-card__primary--spaced"
         >
           Back to sign in
-          <ArrowRight className="h-4 w-4" aria-hidden />
+          <ArrowRight className="auth-card__arrow" aria-hidden />
         </Link>
       </div>
     );
   }
 
   return (
-    <div className="w-full max-w-md rounded-xl border border-line bg-surface p-7 md:p-9">
-      <span className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink">
-        <LockKeyhole className="h-4 w-4" aria-hidden />
+    <div className="auth-card">
+      <span className="auth-card__icon">
+        <LockKeyhole className="auth-card__icon-glyph" aria-hidden />
       </span>
-      <h1 className="mt-6 text-2xl font-semibold tracking-[-0.03em] md:text-3xl">
+      <h1 className="auth-card__title">
         Choose a new password.
       </h1>
-      <p className="mt-2 text-sm leading-relaxed text-muted">
+      <p className="auth-card__text">
         This link is single-use. Signing you out everywhere else is automatic.
       </p>
 
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-7 space-y-4">
+      <form onSubmit={handleSubmit(onSubmit)} noValidate className="auth-card__form">
         <Field label="New password" htmlFor="reset-password" error={errors.password?.message}>
           <PasswordInput
             id="reset-password"
@@ -93,20 +93,18 @@ export function ResetForm() {
           />
         </Field>
 
-        <ul className="grid gap-1.5 sm:grid-cols-2" aria-live="polite">
+        <ul className="auth-reqs" aria-live="polite">
           {passwordRequirements.map((requirement) => {
             const met = requirement.test(password);
             return (
               <li
                 key={requirement.id}
-                className={`flex items-center gap-1.5 text-[0.6875rem] ${
-                  met ? "text-positive" : "text-muted"
-                }`}
+                className={`auth-reqs__item ${met ? "is-met" : ""}`}
               >
                 {met ? (
-                  <Check className="h-3 w-3" aria-hidden />
+                  <Check className="auth-reqs__check" aria-hidden />
                 ) : (
-                  <span className="h-1 w-1 rounded-full bg-current" aria-hidden />
+                  <span className="auth-reqs__dot" aria-hidden />
                 )}
                 {requirement.label}
               </li>
@@ -124,16 +122,16 @@ export function ResetForm() {
           />
         </Field>
 
-        <Button type="submit" variant="accent" size="lg" disabled={isSubmitting} className="w-full">
+        <Button type="submit" variant="accent" size="lg" disabled={isSubmitting} className="btn--block">
           {isSubmitting ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+              <Loader2 className="auth-card__spinner" aria-hidden />
               Updating…
             </>
           ) : (
             <>
               Update password
-              <ArrowRight className="h-4 w-4" aria-hidden />
+              <ArrowRight className="auth-card__arrow" aria-hidden />
             </>
           )}
         </Button>
@@ -141,7 +139,7 @@ export function ResetForm() {
 
       <Link
         href="/login"
-        className="mt-5 inline-flex text-xs font-medium text-muted transition-colors hover:text-ink"
+        className="auth-card__return"
       >
         Cancel and return to sign in
       </Link>

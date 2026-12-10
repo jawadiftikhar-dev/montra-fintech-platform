@@ -28,7 +28,7 @@ import {
 import { EmptyState } from "@/components/ui/states";
 import { useToast } from "@/components/ui/toast";
 import { useBankStore } from "@/stores/bank-store";
-import { budgetTones, type Budget } from "@/data/budgets";
+import { type Budget } from "@/data/budgets";
 import { formatCurrency } from "@/lib/utils";
 
 const schema = z.object({
@@ -43,6 +43,15 @@ const schema = z.object({
 type Values = z.infer<typeof schema>;
 
 const tones: Budget["tone"][] = ["lime", "sky", "violet", "sand", "clay", "mint"];
+
+const budgetToneClass: Record<Budget["tone"], string> = {
+  lime: "dash-dot--chart1",
+  sky: "dash-dot--chart3",
+  violet: "dash-dot--chart5",
+  sand: "dash-dot--chart4",
+  clay: "dash-dot--chart6",
+  mint: "dash-dot--chart2",
+};
 
 const categoryOptions = [
   "Groceries",
@@ -105,36 +114,34 @@ export default function BudgetsPage() {
         description="Monthly limits that update as you spend, with a nudge before the overspend, not after."
         actions={
           <Button variant="accent" size="sm" onClick={() => setModalOpen(true)}>
-            <Plus className="h-3.5 w-3.5" aria-hidden />
+            <Plus className="dash-btn-icon" aria-hidden />
             New budget
           </Button>
         }
       />
 
-      <div className="rounded-lg border border-line bg-surface p-5">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+      <div className="dash-budget-summary">
+        <div className="dash-budget-summary__head">
           <div>
-            <p className="text-[0.625rem] font-medium uppercase tracking-[0.1em] text-muted">
-              December plan
-            </p>
-            <p className="mt-1.5 font-display text-2xl font-semibold tracking-[-0.04em] tabular">
+            <p className="dash-budget-summary__label">December plan</p>
+            <p className="dash-budget-summary__total tabular">
               {formatCurrency(totalSpent)}{" "}
-              <span className="text-sm font-normal text-muted">
+              <span className="dash-budget-summary__total-sub">
                 of {formatCurrency(totalLimit, true)}
               </span>
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-5 text-[0.6875rem]">
+          <div className="dash-budget-summary__metrics">
             <div>
-              <p className="text-muted">Remaining</p>
-              <p className={`mt-0.5 font-semibold tabular ${remaining < 0 ? "text-negative" : "text-positive"}`}>
+              <p className="dash-budget-summary__metric-label">Remaining</p>
+              <p className={`dash-budget-summary__metric-value tabular ${remaining < 0 ? "dash-tone--negative" : "dash-tone--positive"}`}>
                 {remaining < 0 ? "−" : ""}
                 {formatCurrency(Math.abs(remaining), true)}
               </p>
             </div>
             <div>
-              <p className="text-muted">Over budget</p>
-              <p className="mt-0.5 font-semibold tabular">{overCount} category</p>
+              <p className="dash-budget-summary__metric-label">Over budget</p>
+              <p className="dash-budget-summary__metric-value tabular">{overCount} category</p>
             </div>
             <Badge variant={overCount > 0 ? "warning" : "positive"} dot>
               {overCount > 0 ? "Needs attention" : "On plan"}
@@ -146,16 +153,16 @@ export default function BudgetsPage() {
           max={totalLimit}
           label="Overall budget usage"
           tone={totalSpent > totalLimit ? "negative" : "accent"}
-          className="mt-4 h-2"
+          className="dash-budget-summary__progress"
         />
-        <p className="mt-2 text-[0.625rem] text-muted">
+        <p className="dash-budget-summary__usage">
           {Math.round((totalSpent / totalLimit) * 100)}% used · resets in 21 days
         </p>
       </div>
 
       {budgets.length === 0 ? (
         <EmptyState
-          className="mt-4"
+          className="dash-budgets__empty"
           title="No budgets yet"
           description="Create your first limit and MONTRA will track it against every charge."
           icon={Target}
@@ -166,24 +173,19 @@ export default function BudgetsPage() {
           }
         />
       ) : (
-        <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="dash-budgets-grid">
           {budgets.map((budget) => {
             const pct = Math.round((budget.spent / budget.limit) * 100);
             const left = budget.limit - budget.spent;
             const over = left < 0;
             return (
-              <article
-                key={budget.id}
-                className="group flex flex-col rounded-lg border border-line bg-surface p-5 transition-colors hover:border-ink/20"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-2.5">
-                    <span className={`h-2 w-2 rounded-full ${budgetTones[budget.tone]}`} aria-hidden />
+              <article key={budget.id} className="dash-budget-card">
+                <div className="dash-budget-card__head">
+                  <div className="dash-budget-card__identity">
+                    <span className={`dash-dot ${budgetToneClass[budget.tone]}`} aria-hidden />
                     <div>
-                      <h2 className="font-display text-[0.875rem] font-semibold tracking-tight">
-                        {budget.name}
-                      </h2>
-                      <p className="text-[0.5625rem] uppercase tracking-[0.1em] text-muted">
+                      <h2 className="dash-budget-card__name">{budget.name}</h2>
+                      <p className="dash-budget-card__meta">
                         {budget.category} · Monthly
                       </p>
                     </div>
@@ -194,9 +196,9 @@ export default function BudgetsPage() {
                         type="button"
                         onClick={toggle}
                         aria-label={`Actions for ${budget.name}`}
-                        className="rounded-full p-1.5 text-muted transition-colors hover:bg-raised hover:text-ink"
+                        className="dash-budget-card__menu-btn"
                       >
-                        <MoreHorizontal className="h-4 w-4" aria-hidden />
+                        <MoreHorizontal className="dash-budget-card__menu-icon" aria-hidden />
                       </button>
                     )}
                   >
@@ -249,11 +251,11 @@ export default function BudgetsPage() {
                   </Dropdown>
                 </div>
 
-                <div className="mt-5 flex items-baseline justify-between">
-                  <p className="font-display text-xl font-semibold tracking-[-0.03em] tabular">
+                <div className="dash-budget-card__figures">
+                  <p className="dash-budget-card__spent tabular">
                     {formatCurrency(budget.spent, true)}
                   </p>
-                  <p className="text-[0.625rem] tabular text-muted">
+                  <p className="dash-budget-card__limit tabular">
                     of {formatCurrency(budget.limit, true)}
                   </p>
                 </div>
@@ -262,20 +264,20 @@ export default function BudgetsPage() {
                   max={budget.limit}
                   label={`${budget.name} budget usage`}
                   tone={over ? "negative" : pct > 80 ? "warning" : "accent"}
-                  className="mt-2.5"
+                  className="dash-budget-card__progress"
                 />
-                <div className="mt-3 flex items-center justify-between border-t border-line pt-3 text-[0.625rem]">
-                  <span className={`inline-flex items-center gap-1 font-medium ${over ? "text-negative" : "text-positive"}`}>
+                <div className="dash-budget-card__foot">
+                  <span className={`dash-budget-card__delta ${over ? "dash-tone--negative" : "dash-tone--positive"}`}>
                     {over ? (
-                      <TrendingDown className="h-3 w-3" aria-hidden />
+                      <TrendingDown className="dash-budget-card__delta-icon" aria-hidden />
                     ) : (
-                      <TrendingUp className="h-3 w-3" aria-hidden />
+                      <TrendingUp className="dash-budget-card__delta-icon" aria-hidden />
                     )}
                     {over
                       ? `Over by ${formatCurrency(Math.abs(left))}`
                       : `${formatCurrency(left)} left`}
                   </span>
-                  <span className="tabular text-muted">{pct}%</span>
+                  <span className="dash-budget-card__pct tabular">{pct}%</span>
                 </div>
               </article>
             );
@@ -283,7 +285,7 @@ export default function BudgetsPage() {
         </div>
       )}
 
-      <p className="mt-4 text-[0.625rem] leading-relaxed text-muted">
+      <p className="dash-budgets-note">
         Budgets in this demo are stored in the session only and reset on
         refresh. Nothing is synced to a bank.
       </p>
@@ -304,7 +306,7 @@ export default function BudgetsPage() {
           </>
         }
       >
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
+        <form onSubmit={handleSubmit(onSubmit)} noValidate className="dash-budget-form">
           <Field label="Budget name" htmlFor="budget-name" error={errors.name?.message}>
             <Input
               id="budget-name"
@@ -313,7 +315,7 @@ export default function BudgetsPage() {
               {...register("name")}
             />
           </Field>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="dash-budget-form__grid">
             <Field label="Category" htmlFor="budget-category" error={errors.category?.message}>
               <Select id="budget-category" {...register("category")}>
                 {categoryOptions.map((category) => (
@@ -335,7 +337,7 @@ export default function BudgetsPage() {
               />
             </Field>
           </div>
-          <p className="rounded-md border border-line bg-bg/50 p-3 text-[0.625rem] leading-relaxed text-muted">
+          <p className="dash-budget-form__note">
             Starts at $0 spent. New charges in this category will count against
             it in the full product; this demo does not connect to a live ledger.
           </p>

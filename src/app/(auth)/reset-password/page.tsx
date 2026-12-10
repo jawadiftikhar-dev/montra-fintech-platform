@@ -9,9 +9,9 @@ export const metadata: Metadata = {
 
 export default function ResetPasswordPage() {
   return (
-    <section className="shell relative flex flex-1 items-center justify-center overflow-hidden py-12">
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="dot-grid absolute inset-0 opacity-30 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,black,transparent_75%)]" />
+    <section className="auth-recovery shell">
+      <div aria-hidden className="auth-recovery__decor">
+        <div className="auth-recovery__dots" />
       </div>
       <ResetForm />
     </section>

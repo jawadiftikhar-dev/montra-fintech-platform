@@ -3,64 +3,58 @@ import { testimonials } from "@/data/site-content";
 import { SectionIntro } from "../section-intro";
 
 const accentBar = {
-  lime: "bg-chart1",
-  sky: "bg-chart3",
-  violet: "bg-chart5",
+  lime: "home-quotes__bar--lime",
+  sky: "home-quotes__bar--sky",
+  violet: "home-quotes__bar--violet",
 } as const;
 
 export function Testimonials() {
   const [lead, ...rest] = testimonials;
 
   return (
-    <section className="section border-t border-line bg-surface/40">
+    <section className="section home-quotes">
       <div className="shell">
         <SectionIntro
           title="The details people notice."
           description="Not a rebrand story. The small moments where a money tool either respects you or wastes your time."
         />
 
-        <div className="mt-10 grid gap-3 md:mt-14 md:grid-cols-12">
-          <figure className="relative flex flex-col justify-between overflow-hidden rounded-lg border border-line bg-surface p-7 md:col-span-7 md:p-9">
-            <span
-              aria-hidden
-              className="absolute right-7 top-4 font-display text-[7rem] leading-none text-accent/20"
-            >
+        <div className="home-quotes__grid">
+          <figure className="home-quotes__lead">
+            <span aria-hidden className="home-quotes__mark">
               &ldquo;
             </span>
-            <blockquote className="relative max-w-xl font-display text-xl font-medium leading-[1.35] tracking-[-0.02em] text-ink md:text-[1.6rem]">
+            <blockquote className="home-quotes__quote">
               {lead.quote}
             </blockquote>
-            <figcaption className="mt-10 flex items-center gap-3">
+            <figcaption className="home-quotes__byline">
               <Avatar name={lead.name} tone="accent" />
               <div>
-                <p className="text-sm font-semibold">{lead.name}</p>
-                <p className="text-xs text-muted">{lead.role}</p>
+                <p className="home-quotes__name">{lead.name}</p>
+                <p className="home-quotes__role">{lead.role}</p>
               </div>
               <span
                 aria-hidden
-                className={`ml-auto h-8 w-1 rounded-full ${accentBar[lead.tone]}`}
+                className={`home-quotes__bar ${accentBar[lead.tone]}`}
               />
             </figcaption>
           </figure>
 
-          <div className="grid gap-3 md:col-span-5">
+          <div className="home-quotes__side">
             {rest.map((item) => (
-              <figure
-                key={item.name}
-                className="flex flex-col justify-between rounded-lg border border-line bg-surface p-6"
-              >
-                <blockquote className="text-[0.9375rem] leading-relaxed text-ink/85">
+              <figure key={item.name} className="home-quotes__item">
+                <blockquote className="home-quotes__item-quote">
                   &ldquo;{item.quote}&rdquo;
                 </blockquote>
-                <figcaption className="mt-6 flex items-center gap-3">
+                <figcaption className="home-quotes__byline home-quotes__byline--sm">
                   <Avatar name={item.name} size="sm" />
                   <div>
-                    <p className="text-[0.8125rem] font-semibold">{item.name}</p>
-                    <p className="text-[0.6875rem] text-muted">{item.role}</p>
+                    <p className="home-quotes__name home-quotes__name--sm">{item.name}</p>
+                    <p className="home-quotes__role home-quotes__role--sm">{item.role}</p>
                   </div>
                   <span
                     aria-hidden
-                    className={`ml-auto h-5 w-1 rounded-full ${accentBar[item.tone]}`}
+                    className={`home-quotes__bar home-quotes__bar--sm ${accentBar[item.tone]}`}
                   />
                 </figcaption>
               </figure>

@@ -19,20 +19,20 @@ import {
 import { cn } from "@/lib/utils";
 
 const map: Record<string, { icon: LucideIcon; tone: string }> = {
-  Income: { icon: ArrowDownLeft, tone: "bg-positive/[0.12] text-ink" },
-  Groceries: { icon: ShoppingBasket, tone: "bg-chart1/20 text-ink" },
-  Dining: { icon: UtensilsCrossed, tone: "bg-chart6/20 text-ink" },
-  Transport: { icon: Car, tone: "bg-chart3/20 text-ink" },
-  Subscriptions: { icon: Repeat, tone: "bg-chart5/20 text-ink" },
-  Shopping: { icon: ShoppingBag, tone: "bg-chart4/20 text-ink" },
-  Housing: { icon: House, tone: "bg-chart3/20 text-ink" },
-  Utilities: { icon: Zap, tone: "bg-chart4/20 text-ink" },
-  Health: { icon: HeartPulse, tone: "bg-negative/[0.12] text-ink" },
-  Travel: { icon: Plane, tone: "bg-chart2/20 text-ink" },
-  Transfer: { icon: ArrowLeftRight, tone: "bg-raised text-ink" },
-  Software: { icon: Code2, tone: "bg-chart5/20 text-ink" },
-  Interest: { icon: Percent, tone: "bg-positive/[0.12] text-ink" },
-  Refund: { icon: RotateCcw, tone: "bg-positive/[0.12] text-ink" },
+  Income: { icon: ArrowDownLeft, tone: "dash-cat--positive" },
+  Groceries: { icon: ShoppingBasket, tone: "dash-cat--chart1" },
+  Dining: { icon: UtensilsCrossed, tone: "dash-cat--chart6" },
+  Transport: { icon: Car, tone: "dash-cat--chart3" },
+  Subscriptions: { icon: Repeat, tone: "dash-cat--chart5" },
+  Shopping: { icon: ShoppingBag, tone: "dash-cat--chart4" },
+  Housing: { icon: House, tone: "dash-cat--chart3" },
+  Utilities: { icon: Zap, tone: "dash-cat--chart4" },
+  Health: { icon: HeartPulse, tone: "dash-cat--negative" },
+  Travel: { icon: Plane, tone: "dash-cat--chart2" },
+  Transfer: { icon: ArrowLeftRight, tone: "dash-cat--raised" },
+  Software: { icon: Code2, tone: "dash-cat--chart5" },
+  Interest: { icon: Percent, tone: "dash-cat--positive" },
+  Refund: { icon: RotateCcw, tone: "dash-cat--positive" },
 };
 
 export function CategoryIcon({
@@ -46,22 +46,17 @@ export function CategoryIcon({
 }) {
   const entry = map[category] ?? {
     icon: CircleDollarSign,
-    tone: "bg-raised text-muted",
+    tone: "dash-cat--muted",
   };
   const Icon = entry.icon;
   const sizes = {
-    sm: "h-7 w-7 [&_svg]:h-3 [&_svg]:w-3",
-    md: "h-9 w-9 [&_svg]:h-4 [&_svg]:w-4",
-    lg: "h-11 w-11 [&_svg]:h-5 [&_svg]:w-5",
+    sm: "dash-cat--sm",
+    md: "dash-cat--md",
+    lg: "dash-cat--lg",
   };
   return (
     <span
-      className={cn(
-        "flex shrink-0 items-center justify-center rounded-full",
-        entry.tone,
-        sizes[size],
-        className,
-      )}
+      className={cn("dash-cat", entry.tone, sizes[size], className)}
       aria-hidden
     >
       <Icon />
