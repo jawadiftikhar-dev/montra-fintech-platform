@@ -13,6 +13,7 @@ const basePath = isGithubPages ? `/${repoName}` : "";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  images: { unoptimized: true },
   ...(isGithubPages
     ? {
         output: "export" as const,

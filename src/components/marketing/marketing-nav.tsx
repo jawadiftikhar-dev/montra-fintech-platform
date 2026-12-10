@@ -6,8 +6,6 @@ import { usePathname } from "next/navigation";
 import {
   AnimatePresence,
   motion,
-  useScroll,
-  useSpring,
 } from "framer-motion";
 import { ArrowUpRight, Github, Menu, X } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
@@ -20,12 +18,6 @@ export function MarketingNav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 220,
-    damping: 40,
-    restDelta: 0.001,
-  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -134,12 +126,6 @@ export function MarketingNav() {
                 <Menu className="h-4 w-4" />
               </button>
             </div>
-
-            <motion.span
-              aria-hidden
-              style={{ scaleX: progress }}
-              className="absolute inset-x-4 bottom-0 h-px origin-left rounded-full bg-accent/70"
-            />
           </div>
         </div>
       </header>

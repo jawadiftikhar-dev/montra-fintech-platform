@@ -1,0 +1,125 @@
+/* ==========================================================================
+   MONTRA · design tokens
+   Palette: "Cobalt & Chalk" - porcelain light, midnight navy dark,
+   one saturated cobalt accent and a warm clay secondary.
+   Colours are RGB triplets so rgb(var(--token) / alpha) works everywhere.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* --- colour ------------------------------------------------------- */
+  --bg: 244 243 238;
+  --surface: 255 255 255;
+  --raised: 233 232 223;
+  --ink: 15 23 38;
+  --muted: 86 96 112;
+  --line: 219 219 209;
+
+  --accent: 47 85 224;
+  --accent-strong: 30 63 184;
+  --accent-text: 36 64 168;
+  --accent-ink: 255 255 255;
+
+  --positive: 25 112 71;
+  --negative: 176 48 35;
+  --warning: 128 82 10;
+  --info: 32 84 128;
+
+  --inverse: 15 23 38;
+  --on-inverse: 244 243 238;
+  --scrim: 7 11 20;
+  --on-scrim: 244 243 238;
+
+  --chart-1: 47 85 224;
+  --chart-2: 14 124 123;
+  --chart-3: 201 138 18;
+  --chart-4: 192 85 47;
+  --chart-5: 123 75 148;
+  --chart-6: 107 127 90;
+
+  /* --- type --------------------------------------------------------- */
+  --font-display: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: var(--font-inter), Inter, system-ui, sans-serif;
+
+  --text-2xs: 0.625rem;
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.9375rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+
+  --display-sm: clamp(1.5rem, 2.2vw, 2rem);
+  --display-md: clamp(1.85rem, 3.2vw, 2.75rem);
+  --display-lg: clamp(2.3rem, 4.4vw, 3.75rem);
+  --display-xl: clamp(2.9rem, 6vw, 5rem);
+  --display-2xl: clamp(3.4rem, 8vw, 7rem);
+
+  /* --- space & layout ----------------------------------------------- */
+  --shell: 1240px;
+  --shell-wide: 1440px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-y: clamp(4rem, 9vw, 7.5rem);
+  --nav-h: 4.5rem;
+
+  /* --- shape -------------------------------------------------------- */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* --- depth -------------------------------------------------------- */
+  --shadow-sm: 0 1px 2px rgb(7 11 20 / 0.06), 0 8px 24px -14px rgb(7 11 20 / 0.16);
+  --shadow-md: 0 2px 4px rgb(7 11 20 / 0.05), 0 24px 60px -24px rgb(7 11 20 / 0.28);
+  --shadow-lg: 0 4px 10px rgb(7 11 20 / 0.06), 0 40px 90px -30px rgb(7 11 20 / 0.4);
+  --shadow-accent: 0 12px 36px -16px rgb(var(--accent) / 0.6);
+
+  /* --- motion ------------------------------------------------------- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 160ms;
+  --dur: 260ms;
+  --dur-slow: 420ms;
+  --dur-reveal: 700ms;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg: 7 11 20;
+  --surface: 14 21 36;
+  --raised: 23 32 54;
+  --ink: 242 244 248;
+  --muted: 153 163 181;
+  --line: 35 44 65;
+
+  --accent: 124 147 255;
+  --accent-strong: 166 181 255;
+  --accent-text: 159 176 255;
+  --accent-ink: 7 16 33;
+
+  --positive: 90 214 160;
+  --negative: 255 138 120;
+  --warning: 240 192 96;
+  --info: 124 196 240;
+
+  --inverse: 242 244 248;
+  --on-inverse: 11 18 32;
+  --scrim: 7 11 20;
+  --on-scrim: 244 243 238;
+
+  --chart-1: 124 147 255;
+  --chart-2: 79 209 197;
+  --chart-3: 240 184 74;
+  --chart-4: 255 138 101;
+  --chart-5: 195 155 232;
+  --chart-6: 168 192 138;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -14px rgb(0 0 0 / 0.5);
+  --shadow-md: 0 2px 4px rgb(0 0 0 / 0.25), 0 24px 60px -24px rgb(0 0 0 / 0.6);
+  --shadow-lg: 0 4px 10px rgb(0 0 0 / 0.3), 0 40px 90px -30px rgb(0 0 0 / 0.7);
+}

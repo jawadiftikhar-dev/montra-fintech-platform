@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -319,6 +320,19 @@ export default function BusinessPage() {
             </p>
           </div>
           <div className="grid gap-3 md:col-span-7 md:col-start-6 sm:grid-cols-2">
+            <figure className="overflow-hidden rounded-lg border border-line bg-surface sm:col-span-2">
+              <Image
+                src="/images/business-team.jpg"
+                alt="A team meeting around a table in a bright office"
+                width={960}
+                height={640}
+                className="h-56 w-full object-cover md:h-72"
+              />
+              <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-4 py-2.5 text-[0.625rem] text-muted">
+                <span>Spending decisions are better when the whole team can see them.</span>
+                <span>CC0 · StockSnap</span>
+              </figcaption>
+            </figure>
             {[
               { role: "Owner", detail: "Full access, billing, roles, account closure.", items: ["All accounts", "Team management", "Approvals"] },
               { role: "Finance", detail: "Cards, approvals, exports and reporting.", items: ["Cards & limits", "Approve spend", "Exports"] },

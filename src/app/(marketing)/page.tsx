@@ -3,6 +3,7 @@ import { Hero } from "@/components/marketing/home/hero";
 import { CapabilityRail } from "@/components/marketing/home/capability-rail";
 import { FeatureBento } from "@/components/marketing/home/feature-bento";
 import { ProductShowcase } from "@/components/marketing/home/product-showcase";
+import { StudioBand } from "@/components/marketing/home/studio-band";
 import { SecurityBand } from "@/components/marketing/home/security-band";
 import { Testimonials } from "@/components/marketing/home/testimonials";
 import { PricingPreview } from "@/components/marketing/home/pricing-preview";
@@ -23,6 +24,7 @@ export default function HomePage() {
       <CapabilityRail />
       <FeatureBento />
       <ProductShowcase />
+      <StudioBand />
       <SecurityBand />
       <Testimonials />
       <PricingPreview />

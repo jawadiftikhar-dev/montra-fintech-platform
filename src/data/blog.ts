@@ -15,6 +15,7 @@ export type BlogPost = {
   readTime: number;
   featured?: boolean;
   accent: "lime" | "sky" | "violet" | "sand" | "clay" | "mint";
+  cover: string;
   blocks: BlogBlock[];
 };
 
@@ -30,6 +31,7 @@ export const blogPosts: BlogPost[] = [
     readTime: 6,
     featured: true,
     accent: "lime",
+    cover: "/images/blog-budget-ratio.jpg",
     blocks: [
       {
         type: "p",
@@ -91,6 +93,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-12-05",
     readTime: 8,
     accent: "sky",
+    cover: "/images/blog-cashflow.jpg",
     blocks: [
       {
         type: "p",
@@ -151,6 +154,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-12-02",
     readTime: 5,
     accent: "violet",
+    cover: "/images/blog-subscriptions.jpg",
     blocks: [
       {
         type: "p",
@@ -197,6 +201,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-11-27",
     readTime: 6,
     accent: "mint",
+    cover: "/images/blog-security.jpg",
     blocks: [
       {
         type: "p",
@@ -247,6 +252,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-11-21",
     readTime: 7,
     accent: "sand",
+    cover: "/images/blog-freelance.jpg",
     blocks: [
       {
         type: "p",
@@ -292,6 +298,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-11-14",
     readTime: 5,
     accent: "clay",
+    cover: "/images/blog-fewer-apps.webp",
     blocks: [
       {
         type: "p",

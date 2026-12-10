@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
@@ -96,6 +97,23 @@ export default function AboutPage() {
               </div>
             ))}
           </dl>
+
+          <Reveal className="mt-10">
+            <figure className="overflow-hidden rounded-xl border border-line bg-surface">
+              <Image
+                src="/images/about-studio.jpg"
+                alt="A quiet studio workspace with a desk, computer and daylight"
+                width={960}
+                height={640}
+                priority
+                className="h-[18rem] w-full object-cover md:h-[26rem]"
+              />
+              <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-4 py-2.5 text-[0.625rem] text-muted">
+                <span>The studio, in a rare moment of tidiness.</span>
+                <span className="tabular">San Francisco · 2026</span>
+              </figcaption>
+            </figure>
+          </Reveal>
         </div>
       </section>
 

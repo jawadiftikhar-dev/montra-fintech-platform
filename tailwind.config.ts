@@ -24,6 +24,8 @@ const config: Config = {
         info: token("--info"),
         inverse: token("--inverse"),
         "on-inverse": token("--on-inverse"),
+        scrim: token("--scrim"),
+        "on-scrim": token("--on-scrim"),
         chart1: token("--chart-1"),
         chart2: token("--chart-2"),
         chart3: token("--chart-3"),

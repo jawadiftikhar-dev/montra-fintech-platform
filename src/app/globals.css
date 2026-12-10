@@ -10,32 +10,34 @@
 :root {
   color-scheme: light;
 
-  --bg: 247 248 245;
+  --bg: 244 243 238;
   --surface: 255 255 255;
-  --raised: 238 241 234;
-  --ink: 23 32 25;
-  --muted: 92 103 94;
-  --line: 228 233 224;
+  --raised: 233 232 223;
+  --ink: 15 23 38;
+  --muted: 86 96 112;
+  --line: 219 219 209;
 
-  --accent: 119 184 61;
-  --accent-strong: 166 219 112;
-  --accent-text: 74 116 27;
-  --accent-ink: 12 24 10;
+  --accent: 47 85 224;
+  --accent-strong: 30 63 184;
+  --accent-text: 36 64 168;
+  --accent-ink: 255 255 255;
 
-  --positive: 47 125 70;
-  --negative: 190 66 45;
-  --warning: 154 103 12;
-  --info: 44 110 155;
+  --positive: 25 112 71;
+  --negative: 176 48 35;
+  --warning: 128 82 10;
+  --info: 32 84 128;
 
-  --inverse: 18 28 21;
-  --on-inverse: 245 247 242;
+  --inverse: 15 23 38;
+  --on-inverse: 244 243 238;
+  --scrim: 7 11 20;
+  --on-scrim: 244 243 238;
 
-  --chart-1: 119 184 61;
-  --chart-2: 64 145 108;
-  --chart-3: 80 132 170;
-  --chart-4: 168 124 62;
-  --chart-5: 138 104 170;
-  --chart-6: 190 96 80;
+  --chart-1: 47 85 224;
+  --chart-2: 14 124 123;
+  --chart-3: 201 138 18;
+  --chart-4: 192 85 47;
+  --chart-5: 123 75 148;
+  --chart-6: 107 127 90;
 
   --nav-height: 4.5rem;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -44,32 +46,34 @@
 .dark {
   color-scheme: dark;
 
-  --bg: 11 14 17;
-  --surface: 20 25 31;
-  --raised: 28 35 43;
-  --ink: 245 247 242;
-  --muted: 146 155 165;
-  --line: 40 49 58;
+  --bg: 7 11 20;
+  --surface: 14 21 36;
+  --raised: 23 32 54;
+  --ink: 242 244 248;
+  --muted: 153 163 181;
+  --line: 35 44 65;
 
-  --accent: 184 243 107;
-  --accent-strong: 145 217 76;
-  --accent-text: 184 243 107;
-  --accent-ink: 12 20 6;
+  --accent: 124 147 255;
+  --accent-strong: 166 181 255;
+  --accent-text: 159 176 255;
+  --accent-ink: 7 16 33;
 
-  --positive: 126 224 160;
-  --negative: 255 138 122;
-  --warning: 240 196 106;
-  --info: 124 199 255;
+  --positive: 90 214 160;
+  --negative: 255 138 120;
+  --warning: 240 192 96;
+  --info: 124 196 240;
 
-  --inverse: 245 247 242;
-  --on-inverse: 11 14 17;
+  --inverse: 242 244 248;
+  --on-inverse: 11 18 32;
+  --scrim: 7 11 20;
+  --on-scrim: 244 243 238;
 
-  --chart-1: 184 243 107;
-  --chart-2: 111 217 176;
-  --chart-3: 111 183 217;
-  --chart-4: 232 201 120;
-  --chart-5: 183 156 255;
-  --chart-6: 255 155 122;
+  --chart-1: 124 147 255;
+  --chart-2: 79 209 197;
+  --chart-3: 240 184 74;
+  --chart-4: 255 138 101;
+  --chart-5: 195 155 232;
+  --chart-6: 168 192 138;
 }
 
 @layer base {

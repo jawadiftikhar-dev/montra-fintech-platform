@@ -2,34 +2,37 @@
  * Brand constants for non-DOM render targets (OG images, charts, manifest)
  * where CSS custom properties from globals.css are not available.
  * Keep in sync with the token block in src/app/globals.css.
+ *
+ * Palette: "Cobalt & Chalk" - cool porcelain light mode, midnight navy dark
+ * mode, one saturated cobalt accent and a warm clay secondary.
  */
 export const brand = {
   name: "MONTRA",
   dark: {
-    bg: "#0B0E11",
-    surface: "#14191F",
-    raised: "#1C232B",
-    accent: "#B8F36B",
-    accentStrong: "#91D94C",
-    ink: "#F5F7F2",
-    muted: "#929BA5",
-    line: "#28313A",
-    positive: "#7EE0A0",
-    negative: "#FF8A7A",
-    chart: ["#B8F36B", "#6FD9B0", "#6FB7D9", "#E8C978", "#B79CFF", "#FF9B7A"],
+    bg: "#070B14",
+    surface: "#0E1524",
+    raised: "#172036",
+    accent: "#7C93FF",
+    accentStrong: "#A6B5FF",
+    ink: "#F2F4F8",
+    muted: "#99A3B5",
+    line: "#232C41",
+    positive: "#5AD6A0",
+    negative: "#FF8A78",
+    chart: ["#7C93FF", "#4FD1C5", "#F0B84A", "#FF8A65", "#C39BE8", "#A8C08A"],
   },
   light: {
-    bg: "#F7F8F5",
+    bg: "#F4F3EE",
     surface: "#FFFFFF",
-    raised: "#EEF1EA",
-    accent: "#77B83D",
-    accentStrong: "#A6DB70",
-    ink: "#172019",
-    muted: "#788279",
-    line: "#E4E9E0",
-    positive: "#2F7D46",
-    negative: "#BE422D",
-    chart: ["#77B83D", "#40916C", "#5084AA", "#A87C3E", "#8A68AA", "#BE6050"],
+    raised: "#E9E8DF",
+    accent: "#2F55E0",
+    accentStrong: "#1E3FB8",
+    ink: "#0F1726",
+    muted: "#566070",
+    line: "#DBDBD1",
+    positive: "#197047",
+    negative: "#B03023",
+    chart: ["#2F55E0", "#0E7C7B", "#C98A12", "#C0552F", "#7B4B94", "#6B7F5A"],
   },
 } as const;
 
