@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { Avatar } from "@/components/ui/avatar";
 import { buttonStyles } from "@/components/ui/button";
+import { asset } from "@/lib/asset";
 
 export const metadata: Metadata = {
   title: "About",
@@ -98,7 +99,7 @@ export default function AboutPage() {
           <Reveal className="about-hero__media-reveal">
             <figure className="about-hero__figure">
               <Image
-                src="/images/about-studio.jpg"
+                src={asset("/images/about-studio.jpg")}
                 alt="A quiet studio workspace with a desk, computer and daylight"
                 width={960}
                 height={640}

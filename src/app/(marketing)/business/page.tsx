@@ -19,6 +19,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { buttonStyles } from "@/components/ui/button";
 import { plans } from "@/data/pricing";
 import { formatCurrency } from "@/lib/utils";
+import { asset } from "@/lib/asset";
 
 export const metadata: Metadata = {
   title: "Business",
@@ -328,7 +329,7 @@ export default function BusinessPage() {
           <div className="biz-roles__content">
             <figure className="biz-roles__figure">
               <Image
-                src="/images/business-team.jpg"
+                src={asset("/images/business-team.jpg")}
                 alt="A team meeting around a table in a bright office"
                 width={960}
                 height={640}

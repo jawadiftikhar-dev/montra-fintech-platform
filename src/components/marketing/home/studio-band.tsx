@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { asset } from "@/lib/asset";
 
 export function StudioBand() {
   return (
@@ -7,7 +8,7 @@ export function StudioBand() {
         <figure className="home-studio__figure">
           <div className="home-studio__media">
             <Image
-              src="/images/home-desk.jpg"
+              src={asset("/images/home-desk.jpg")}
               alt="A calm desk workspace with a computer, keyboard and daylight"
               width={960}
               height={640}

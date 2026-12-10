@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { BlogPost } from "@/data/blog";
+import { asset } from "@/lib/asset";
 import { cn } from "@/lib/utils";
 
 const tones = {
@@ -32,7 +33,7 @@ export function PostCover({
       )}
     >
       <Image
-        src={post.cover}
+        src={asset(post.cover)}
         alt=""
         fill
         sizes={
