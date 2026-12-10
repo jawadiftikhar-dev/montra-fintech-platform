@@ -109,6 +109,8 @@
 .site-nav__label {
   position: relative;
   z-index: 1;
+  display: flex;
+  align-items: center;
 }
 
 .site-nav__item {
