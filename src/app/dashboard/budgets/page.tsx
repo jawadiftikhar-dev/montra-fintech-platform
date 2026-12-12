@@ -36,8 +36,8 @@ const schema = z.object({
   category: z.string().min(1, "Pick a category."),
   limit: z.coerce
     .number({ invalid_type_error: "Enter a number." })
-    .min(10, "At least Rs 10.")
-    .max(20000, "The demo cap is Rs 20,000."),
+    .min(2800, "At least Rs 2,800.")
+    .max(5600000, "The demo cap is Rs 5,600,000."),
 });
 
 type Values = z.infer<typeof schema>;
@@ -80,7 +80,7 @@ export default function BudgetsPage() {
     formState: { errors },
   } = useForm<Values>({
     resolver: zodResolver(schema),
-    defaultValues: { name: "", category: "Groceries", limit: 500 },
+    defaultValues: { name: "", category: "Groceries", limit: 140000 },
   });
 
   const totalLimit = budgets.reduce((sum, budget) => sum + budget.limit, 0);
@@ -208,28 +208,28 @@ export default function BudgetsPage() {
                           icon={ArrowUpRight}
                           onClick={() => {
                             close();
-                            updateBudgetLimit(budget.id, budget.limit + 50);
+                            updateBudgetLimit(budget.id, budget.limit + 14000);
                             toast({
                               title: "Limit increased",
-                              description: `${budget.name} is now ${formatCurrency(budget.limit + 50, true)}.`,
+                              description: `${budget.name} is now ${formatCurrency(budget.limit + 14000, true)}.`,
                             });
                           }}
                         >
-                          Increase limit by Rs 50
+                          Increase limit by Rs 14,000
                         </DropdownItem>
                         <DropdownItem
                           icon={Wallet}
                           onClick={() => {
                             close();
-                            updateBudgetLimit(budget.id, Math.max(10, budget.limit - 50));
+                            updateBudgetLimit(budget.id, Math.max(2800, budget.limit - 14000));
                             toast({
                               title: "Limit decreased",
-                              description: `${budget.name} is now ${formatCurrency(Math.max(10, budget.limit - 50), true)}.`,
+                              description: `${budget.name} is now ${formatCurrency(Math.max(2800, budget.limit - 14000), true)}.`,
                               variant: "info",
                             });
                           }}
                         >
-                          Decrease limit by Rs 50
+                          Decrease limit by Rs 14,000
                         </DropdownItem>
                         <DropdownSeparator />
                         <DropdownItem
@@ -329,8 +329,8 @@ export default function BudgetsPage() {
               <Input
                 id="budget-limit"
                 type="number"
-                min={10}
-                max={20000}
+                min={2800}
+                max={5600000}
                 placeholder="500"
                 aria-invalid={Boolean(errors.limit)}
                 {...register("limit")}

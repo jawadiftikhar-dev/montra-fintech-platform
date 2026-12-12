@@ -164,7 +164,7 @@ export function FeatureBento() {
             </div>
             <div className="home-bento__limit">
               <span className="home-bento__limit-label">Monthly limit</span>
-              <span className="home-bento__limit-value tabular">Rs 312 / Rs 1,500</span>
+              <span className="home-bento__limit-value tabular">Rs 87,360 / Rs 420,000</span>
             </div>
             <div className="home-bento__meter">
               <div className="home-bento__meter-fill home-bento__meter-fill--21" />
@@ -188,7 +188,7 @@ export function FeatureBento() {
                 </span>
                 <div>
                   <p className="home-bento__insight-text">
-                    Figma renewed at Rs 16/month, up from Rs 12. Two other
+                    Figma renewed at Rs 4,480/month, up from Rs 3,360. Two other
                     subscriptions renew this week.
                   </p>
                   <p className="home-bento__insight-meta">
@@ -239,7 +239,7 @@ export function FeatureBento() {
               <div className="home-bento__send">
                 <div>
                   <p className="home-bento__send-to">To Maya Chen</p>
-                  <p className="home-bento__send-amount tabular">Rs 420.00</p>
+                  <p className="home-bento__send-amount tabular">Rs 117,600.00</p>
                 </div>
                 <span className="home-bento__send-btn">
                   Send
@@ -262,7 +262,7 @@ export function FeatureBento() {
             <div className="home-bento__split">
               <div className="home-bento__context">
                 <p className="home-bento__context-label">Personal</p>
-                <p className="home-bento__context-value tabular">Rs 60,730</p>
+                <p className="home-bento__context-value tabular">Rs 17,004,400</p>
                 <div className="home-bento__context-bars">
                   <div className="home-bento__context-track">
                     <div className="home-bento__context-fill home-bento__context-fill--chart3 home-bento__context-fill--66" />
@@ -274,7 +274,7 @@ export function FeatureBento() {
               </div>
               <div className="home-bento__context">
                 <p className="home-bento__context-label">Business</p>
-                <p className="home-bento__context-value tabular">Rs 68,090</p>
+                <p className="home-bento__context-value tabular">Rs 19,065,200</p>
                 <div className="home-bento__context-bars">
                   <div className="home-bento__context-track">
                     <div className="home-bento__context-fill home-bento__context-fill--chart5 home-bento__context-fill--75" />

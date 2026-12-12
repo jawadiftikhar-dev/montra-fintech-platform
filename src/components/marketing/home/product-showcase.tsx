@@ -176,7 +176,7 @@ function OverviewVisual() {
           <span className="home-show__delta">+2.4%</span>
         }
       >
-        <p className="home-show__balance tabular">Rs 128,821.17</p>
+        <p className="home-show__balance tabular">Rs 36,069,927.60</p>
         <div className="home-show__sparkline">
           <Sparkline
             values={[58, 62, 60, 68, 64, 72, 69, 78, 74, 84, 80, 92]}
@@ -188,8 +188,8 @@ function OverviewVisual() {
       </PanelShell>
       <div className="home-show__stats">
         {[
-          { label: "Income", value: "Rs 8,250", positive: true },
-          { label: "Expenses", value: "Rs 4,869", positive: false },
+          { label: "Income", value: "Rs 2,310,000", positive: true },
+          { label: "Expenses", value: "Rs 1,363,320", positive: false },
           { label: "Saved", value: "41%", positive: true },
         ].map((item) => (
           <div key={item.label} className="home-show__stat">
@@ -208,8 +208,8 @@ function OverviewVisual() {
       </div>
       <div className="home-show__transactions">
         {[
-          ["Halcyon Studio", "+Rs 1,850.00", true],
-          ["Northwind Market", "−Rs 84.32", false],
+          ["Halcyon Studio", "+Rs 518,000.00", true],
+          ["Northwind Market", "−Rs 23,609.60", false],
         ].map(([name, amount, positive]) => (
           <div key={name as string} className="home-show__transaction">
             <span className="home-show__transaction-name">{name}</span>
@@ -289,7 +289,7 @@ function CardsVisual() {
         </div>
         <div className="home-show__spent">
           <span className="home-show__spent-label">Spent this month</span>
-          <span className="home-show__spent-value tabular">Rs 312.18 / Rs 1,500.00</span>
+          <span className="home-show__spent-value tabular">Rs 87,410.40 / Rs 420,000.00</span>
         </div>
         <div className="home-show__meter">
           <div className="home-show__meter-fill" />
@@ -335,11 +335,11 @@ function PaymentsVisual() {
       </div>
       <p className="home-show__amount-label">Amount</p>
       <p className="home-show__amount tabular">
-        Rs 420<span className="home-show__amount-cents">.00</span>
+        Rs 117,600<span className="home-show__amount-cents">.00</span>
       </p>
       <div className="home-show__transfer-meta">
         <span>Arrives instantly · no fee</span>
-        <span className="home-show__transfer-balance tabular">Balance after: Rs 12,060.32</span>
+        <span className="home-show__transfer-balance tabular">Balance after: Rs 3,376,889.60</span>
       </div>
       <button
         type="button"
@@ -418,7 +418,7 @@ function AnalyticsVisual() {
               })}
             </svg>
             <div className="home-show__donut-center">
-              <span className="home-show__donut-value tabular">Rs 4.9k</span>
+              <span className="home-show__donut-value tabular">Rs 1.1M</span>
               <span className="home-show__donut-label">spent</span>
             </div>
           </div>

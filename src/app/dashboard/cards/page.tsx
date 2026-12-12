@@ -50,7 +50,7 @@ export default function CardsPage() {
   const [copied, setCopied] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [newName, setNewName] = useState("");
-  const [newLimit, setNewLimit] = useState("1500");
+  const [newLimit, setNewLimit] = useState("420000");
   const [formError, setFormError] = useState<string | null>(null);
 
   const frozen = frozenCards[selected.id] ?? false;
@@ -99,8 +99,8 @@ export default function CardsPage() {
       return;
     }
     const limitValue = Number(newLimit);
-    if (!Number.isFinite(limitValue) || limitValue < 100 || limitValue > 10000) {
-      setFormError("Limit must be between Rs 100 and Rs 10,000.");
+    if (!Number.isFinite(limitValue) || limitValue < 28000 || limitValue > 2800000) {
+      setFormError("Limit must be between Rs 28,000 and Rs 2,800,000.");
       return;
     }
 
@@ -253,9 +253,9 @@ export default function CardsPage() {
                 <input
                   id="card-limit"
                   type="range"
-                  min={500}
-                  max={10000}
-                  step={100}
+                  min={140000}
+                  max={2800000}
+                  step={28000}
                   value={limit}
                   onChange={(event) =>
                     setCardLimit(selected.id, Number(event.target.value))
@@ -264,13 +264,13 @@ export default function CardsPage() {
                   aria-valuetext={`${formatCurrency(limit, true)} monthly limit`}
                 />
                 <div className="dash-limit__scale">
-                  <span>Rs 500</span>
-                  <span>Rs 10,000</span>
+                  <span>Rs 140,000</span>
+                  <span>Rs 2,800,000</span>
                 </div>
                 <div className="dash-limit__meta">
                   <span className="dash-limit__spent">
                     Spent {formatCurrency(selected.spent)} ·{" "}
-                    <span className={remaining < 200 ? "dash-limit__remaining--warning" : "dash-limit__remaining--positive"}>
+                    <span className={remaining < 56000 ? "dash-limit__remaining--warning" : "dash-limit__remaining--positive"}>
                       {formatCurrency(remaining)} remaining
                     </span>
                   </span>
@@ -381,8 +381,8 @@ export default function CardsPage() {
             <Input
               id="new-card-limit"
               type="number"
-              min={100}
-              max={10000}
+              min={28000}
+              max={2800000}
               placeholder="1500"
               value={newLimit}
               onChange={(event) => setNewLimit(event.target.value)}

@@ -143,7 +143,7 @@ export default function DashboardPage() {
           <div className="dash-stat__progress-row">
             <Progress
               value={december.expenses}
-              max={7150}
+              max={2002000}
               label="Monthly spending plan"
               className="dash-stat__progress"
             />

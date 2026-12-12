@@ -9,12 +9,12 @@ export type Budget = {
 };
 
 export const budgets: Budget[] = [
-  { id: "bud-1", name: "Groceries", category: "Groceries", limit: 620, spent: 438.2, period: "Monthly", tone: "lime" },
-  { id: "bud-2", name: "Dining out", category: "Dining", limit: 320, spent: 268.45, period: "Monthly", tone: "clay" },
-  { id: "bud-3", name: "Transport", category: "Transport", limit: 180, spent: 196.2, period: "Monthly", tone: "sky" },
-  { id: "bud-4", name: "Subscriptions", category: "Subscriptions", limit: 120, spent: 84.97, period: "Monthly", tone: "violet" },
-  { id: "bud-5", name: "Shopping", category: "Shopping", limit: 400, spent: 312.8, period: "Monthly", tone: "sand" },
-  { id: "bud-6", name: "Health", category: "Health", limit: 150, spent: 48, period: "Monthly", tone: "mint" },
+  { id: "bud-1", name: "Groceries", category: "Groceries", limit: 173600, spent: 122696, period: "Monthly", tone: "lime" },
+  { id: "bud-2", name: "Dining out", category: "Dining", limit: 89600, spent: 75166, period: "Monthly", tone: "clay" },
+  { id: "bud-3", name: "Transport", category: "Transport", limit: 50400, spent: 54936, period: "Monthly", tone: "sky" },
+  { id: "bud-4", name: "Subscriptions", category: "Subscriptions", limit: 33600, spent: 23792, period: "Monthly", tone: "violet" },
+  { id: "bud-5", name: "Shopping", category: "Shopping", limit: 112000, spent: 87584, period: "Monthly", tone: "sand" },
+  { id: "bud-6", name: "Health", category: "Health", limit: 42000, spent: 13440, period: "Monthly", tone: "mint" },
 ];
 
 export const budgetTones: Record<Budget["tone"], string> = {

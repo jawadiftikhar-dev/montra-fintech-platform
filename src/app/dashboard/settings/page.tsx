@@ -380,7 +380,7 @@ export default function SettingsPage() {
                 <div className="dash-settings-rows">
                   <SettingRow
                     title="Compact numbers"
-                    description="Show Rs 128.8K instead of Rs 128,821.17 in summary cards."
+                    description="Show Rs 35.8M instead of Rs 36,069,927.60 in summary cards."
                     checked={preferences.compactNumbers}
                     onChange={(value) => setPreferences({ ...preferences, compactNumbers: value })}
                   />

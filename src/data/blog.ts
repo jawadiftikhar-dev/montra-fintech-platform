@@ -212,7 +212,7 @@ export const blogPosts: BlogPost[] = [
         type: "list",
         items: [
           "A merchant you do not fully trust: use a one-off card with a tight limit.",
-          "A free trial that wants a card up front: a virtual card with a Rs 1 limit makes the renewal harmless.",
+          "A free trial that wants a card up front: a virtual card with a Rs 280 limit makes the renewal harmless.",
           "A breach at a company you paid once: a card used only there is worthless to an attacker.",
           "Shared team spending: separate cards per vendor make the accounting obvious.",
         ],

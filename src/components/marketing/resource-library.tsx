@@ -190,12 +190,12 @@ export function ResourceLibrary({
                 <span className="res-featured__card-label">Opening balance</span>
                 <span className="res-featured__card-pill">Dec</span>
               </div>
-              <p className="res-featured__card-amount tabular">Rs 94,280.00</p>
+              <p className="res-featured__card-amount tabular">Rs 26,398,400.00</p>
               <div className="res-featured__rows">
                 {[
-                  ["Money in", "+Rs 12,550", true],
-                  ["Money out", "−Rs 7,280", false],
-                  ["Net", "+Rs 5,270", true],
+                  ["Money in", "+Rs 3,514,000", true],
+                  ["Money out", "−Rs 2,038,400", false],
+                  ["Net", "+Rs 1,475,600", true],
                 ].map(([label, value, positive]) => (
                   <div key={label as string} className="res-featured__row">
                     <span className="res-featured__row-label">{label}</span>

@@ -165,7 +165,7 @@ export const features: Feature[] = [
     description:
       "Insights are not a chatbot bolted onto a dashboard. They are small, specific observations generated from your activity: a subscription that increased, a category that broke its pattern, a savings rate worth protecting. Each one is explainable, dismissible, and links to the evidence behind it.",
     benefits: [
-      { title: "Specific, not vague", body: "“Figma increased to Rs 16” beats “review your subscriptions.”" },
+      { title: "Specific, not vague", body: "“Figma increased to Rs 4,480” beats “review your subscriptions.”" },
       { title: "Explainable", body: "Every insight opens the transactions and maths behind it." },
       { title: "Quiet by default", body: "A short weekly digest, not a stream of interruptions." },
     ],

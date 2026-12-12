@@ -47,7 +47,7 @@ export default function LoginPage() {
                     Total balance
                   </p>
                   <p className="auth-brand__card-amount tabular">
-                    Rs 128,821.17
+                    Rs 36,069,927.60
                   </p>
                 </div>
                 <span className="auth-brand__card-badge">

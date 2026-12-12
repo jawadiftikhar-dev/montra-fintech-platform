@@ -94,7 +94,7 @@ export function PricingPlans() {
                     transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                     className="price-plan__price"
                   >
-                    Rs {price}
+                    Rs {price.toLocaleString("en-US")}
                   </motion.span>
                 </AnimatePresence>
                 <span className="price-plan__period">/ month</span>
@@ -103,7 +103,7 @@ export function PricingPlans() {
                 {price === 0
                   ? "Free forever"
                   : yearly
-                    ? `Billed Rs ${price * 12} yearly`
+                    ? `Billed Rs ${(price * 12).toLocaleString("en-US")} yearly`
                     : "Billed monthly"}
               </p>
 

@@ -18,21 +18,21 @@ const recent = [
   {
     merchant: "Halcyon Studio",
     detail: "Transfer received",
-    amount: "+Rs 1,850.00",
+    amount: "+Rs 518,000.00",
     positive: true,
     icon: ArrowDownLeft,
   },
   {
     merchant: "Northwind Market",
     detail: "Groceries · today",
-    amount: "−Rs 84.32",
+    amount: "−Rs 23,609.60",
     positive: false,
     icon: ShoppingBag,
   },
   {
     merchant: "Figma",
     detail: "Subscription · Dec 8",
-    amount: "−Rs 16.00",
+    amount: "−Rs 4,480.00",
     positive: false,
     icon: CreditCard,
   },
@@ -58,7 +58,7 @@ export function HeroDashboard() {
                 <Eye className="home-icon home-icon--xs" aria-hidden />
               </p>
               <p className="home-dash__balance-value tabular">
-                <Counter to={128821.17} prefix="Rs " decimals={2} duration={1.8} />
+                <Counter to={36069927.6} prefix="Rs " decimals={2} duration={1.8} />
               </p>
               <div className="home-dash__delta">
                 <span className="home-dash__delta-badge">
@@ -105,7 +105,7 @@ export function HeroDashboard() {
               <p className="home-dash__stat-label">Spend this month</p>
               <ArrowUpRight className="home-icon home-icon--xs home-icon--muted" aria-hidden />
             </div>
-            <p className="home-dash__stat-value tabular">Rs 4,869.00</p>
+            <p className="home-dash__stat-value tabular">Rs 1,363,320.00</p>
             <div className="home-dash__meter">
               <motion.div
                 initial={{ width: 0 }}
@@ -114,7 +114,7 @@ export function HeroDashboard() {
                 className="home-dash__meter-fill"
               />
             </div>
-            <p className="home-dash__stat-note">68% of Rs 7,150 planned</p>
+            <p className="home-dash__stat-note">68% of Rs 2,002,000 planned</p>
           </div>
 
           <div className="home-dash__stat">
@@ -196,7 +196,7 @@ export function HeroDashboard() {
           </span>
           <div className="home-dash__slip-body">
             <p className="home-dash__slip-label">Payment received</p>
-            <p className="home-dash__slip-amount tabular">+Rs 1,850.00</p>
+            <p className="home-dash__slip-amount tabular">+Rs 518,000.00</p>
           </div>
         </div>
         <p className="home-dash__slip-detail">Halcyon Studio · INV-0231</p>
@@ -212,7 +212,7 @@ export function HeroDashboard() {
           <p className="home-dash__slip-label">Savings</p>
           <span className="home-dash__slip-delta">+4.1%</span>
         </div>
-        <p className="home-dash__slip-amount tabular">Rs 48,250.00</p>
+        <p className="home-dash__slip-amount tabular">Rs 13,510,000.00</p>
         <div className="home-dash__bars" aria-hidden>
           {accounts[1].trend.map((value, index) => (
             <span

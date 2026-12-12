@@ -5,39 +5,39 @@ export type CashflowPoint = {
 };
 
 export const monthlyCashflow: CashflowPoint[] = [
-  { month: "2026-01", income: 9120, expenses: 6480 },
-  { month: "2026-02", income: 9450, expenses: 5820 },
-  { month: "2026-03", income: 8980, expenses: 7010 },
-  { month: "2026-04", income: 10240, expenses: 6240 },
-  { month: "2026-05", income: 9760, expenses: 6890 },
-  { month: "2026-06", income: 11820, expenses: 7420 },
-  { month: "2026-07", income: 9340, expenses: 5980 },
-  { month: "2026-08", income: 10060, expenses: 6630 },
-  { month: "2026-09", income: 10880, expenses: 7120 },
-  { month: "2026-10", income: 9920, expenses: 6410 },
-  { month: "2026-11", income: 12550, expenses: 7280 },
-  { month: "2026-12", income: 8250, expenses: 4869 },
+  { month: "2026-01", income: 2553600, expenses: 1814400 },
+  { month: "2026-02", income: 2646000, expenses: 1629600 },
+  { month: "2026-03", income: 2514400, expenses: 1962800 },
+  { month: "2026-04", income: 2867200, expenses: 1747200 },
+  { month: "2026-05", income: 2732800, expenses: 1929200 },
+  { month: "2026-06", income: 3309600, expenses: 2077600 },
+  { month: "2026-07", income: 2615200, expenses: 1674400 },
+  { month: "2026-08", income: 2816800, expenses: 1856400 },
+  { month: "2026-09", income: 3046400, expenses: 1993600 },
+  { month: "2026-10", income: 2777600, expenses: 1794800 },
+  { month: "2026-11", income: 3514000, expenses: 2038400 },
+  { month: "2026-12", income: 2310000, expenses: 1363320 },
 ];
 
 export type BalancePoint = { date: string; label: string; value: number };
 
 export const balanceTrend: BalancePoint[] = [
-  { date: "2026-11-11", label: "Nov 11", value: 118420 },
-  { date: "2026-11-13", label: "Nov 13", value: 119260 },
-  { date: "2026-11-15", label: "Nov 15", value: 124980 },
-  { date: "2026-11-17", label: "Nov 17", value: 123640 },
-  { date: "2026-11-19", label: "Nov 19", value: 122180 },
-  { date: "2026-11-21", label: "Nov 21", value: 124410 },
-  { date: "2026-11-23", label: "Nov 23", value: 125860 },
-  { date: "2026-11-25", label: "Nov 25", value: 126240 },
-  { date: "2026-11-27", label: "Nov 27", value: 124720 },
-  { date: "2026-11-29", label: "Nov 29", value: 125380 },
-  { date: "2026-12-01", label: "Dec 1", value: 119206 },
-  { date: "2026-12-03", label: "Dec 3", value: 120440 },
-  { date: "2026-12-05", label: "Dec 5", value: 121180 },
-  { date: "2026-12-07", label: "Dec 7", value: 122640 },
-  { date: "2026-12-09", label: "Dec 9", value: 127590 },
-  { date: "2026-12-10", label: "Dec 10", value: 128821 },
+  { date: "2026-11-11", label: "Nov 11", value: 33157600 },
+  { date: "2026-11-13", label: "Nov 13", value: 33392800 },
+  { date: "2026-11-15", label: "Nov 15", value: 34994400 },
+  { date: "2026-11-17", label: "Nov 17", value: 34619200 },
+  { date: "2026-11-19", label: "Nov 19", value: 34210400 },
+  { date: "2026-11-21", label: "Nov 21", value: 34834800 },
+  { date: "2026-11-23", label: "Nov 23", value: 35240800 },
+  { date: "2026-11-25", label: "Nov 25", value: 35347200 },
+  { date: "2026-11-27", label: "Nov 27", value: 34921600 },
+  { date: "2026-11-29", label: "Nov 29", value: 35106400 },
+  { date: "2026-12-01", label: "Dec 1", value: 33377680 },
+  { date: "2026-12-03", label: "Dec 3", value: 33723200 },
+  { date: "2026-12-05", label: "Dec 5", value: 33930400 },
+  { date: "2026-12-07", label: "Dec 7", value: 34339200 },
+  { date: "2026-12-09", label: "Dec 9", value: 35725200 },
+  { date: "2026-12-10", label: "Dec 10", value: 36069880 },
 ];
 
 export type CategorySpend = {
@@ -47,33 +47,33 @@ export type CategorySpend = {
 };
 
 export const spendingByCategory: CategorySpend[] = [
-  { category: "Housing", value: 2100, tone: "chart3" },
-  { category: "Shopping", value: 1154, tone: "chart5" },
-  { category: "Groceries", value: 438, tone: "chart1" },
-  { category: "Travel", value: 340, tone: "chart4" },
-  { category: "Dining", value: 268, tone: "chart6" },
-  { category: "Everything else", value: 569, tone: "chart2" },
+  { category: "Housing", value: 588000, tone: "chart3" },
+  { category: "Shopping", value: 323120, tone: "chart5" },
+  { category: "Groceries", value: 122640, tone: "chart1" },
+  { category: "Travel", value: 95200, tone: "chart4" },
+  { category: "Dining", value: 75040, tone: "chart6" },
+  { category: "Everything else", value: 159320, tone: "chart2" },
 ];
 
 export const topMerchants = [
-  { name: "Aurelle Home", amount: 842, count: 1 },
-  { name: "Northwind Market", amount: 168.64, count: 2 },
-  { name: "PIA", amount: 340, count: 1 },
-  { name: "Cafe Aylanto", amount: 74.5, count: 1 },
-  { name: "Imtiaz Super Market", amount: 62.18, count: 1 },
+  { name: "Aurelle Home", amount: 235760, count: 1 },
+  { name: "Northwind Market", amount: 47219, count: 2 },
+  { name: "PIA", amount: 95200, count: 1 },
+  { name: "Cafe Aylanto", amount: 20860, count: 1 },
+  { name: "Imtiaz Super Market", amount: 17410, count: 1 },
 ];
 
 export const weeklySpend = [
-  { week: "Nov 11", amount: 486 },
-  { week: "Nov 18", amount: 712 },
-  { week: "Nov 25", amount: 529 },
-  { week: "Dec 2", amount: 684 },
-  { week: "Dec 9", amount: 358 },
+  { week: "Nov 11", amount: 136080 },
+  { week: "Nov 18", amount: 199360 },
+  { week: "Nov 25", amount: 148120 },
+  { week: "Dec 2", amount: 191520 },
+  { week: "Dec 9", amount: 100240 },
 ];
 
 export const analyticsSummary = {
-  netFlow: 3381,
+  netFlow: 946680,
   savingsRate: 41,
-  avgDailySpend: 162,
-  recurringSpend: 402,
+  avgDailySpend: 45360,
+  recurringSpend: 112560,
 };

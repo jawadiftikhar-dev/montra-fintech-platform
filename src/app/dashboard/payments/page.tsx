@@ -88,8 +88,8 @@ export default function PaymentsPage() {
 
   async function onSubmit(values: Values) {
     const amount = Number(values.amount);
-    if (amount <= 0 || amount > 50000) {
-      setError("amount", { message: "Between Rs 1 and Rs 50,000 in this demo." });
+    if (amount <= 0 || amount > 14000000) {
+      setError("amount", { message: "Between Rs 1 and Rs 14,000,000 in this demo." });
       return;
     }
     setSending(true);

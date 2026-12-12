@@ -54,7 +54,7 @@ export function FeatureDemo({ variant }: { variant: Feature["demo"] }) {
           <div>
             <p className="feat-demo__eyebrow">Available</p>
             <p className="feat-demo__balance">
-              Rs 128,821.17
+              Rs 36,069,927.60
             </p>
           </div>
           <span className="feat-demo__delta">
@@ -139,7 +139,7 @@ export function FeatureDemo({ variant }: { variant: Feature["demo"] }) {
           </span>
         </div>
         <p className="feat-demo__eyebrow feat-demo__eyebrow--spaced">You send</p>
-        <p className="feat-demo__amount">Rs 420.00</p>
+        <p className="feat-demo__amount">Rs 117,600.00</p>
         <dl className="feat-demo__details">
           {[
             ["Fee", "Rs 0.00"],
@@ -188,7 +188,7 @@ export function FeatureDemo({ variant }: { variant: Feature["demo"] }) {
         <div className="feat-demo__limit">
           <div className="feat-demo__limit-row">
             <span className="feat-demo__limit-label">Monthly limit</span>
-            <span className="feat-demo__limit-value">Rs 312 / Rs 1,500</span>
+            <span className="feat-demo__limit-value">Rs 87,360 / Rs 420,000</span>
           </div>
           <div className="feat-demo__meter">
             <div className="feat-demo__meter-fill feat-demo__meter-fill--21" />
@@ -206,7 +206,7 @@ export function FeatureDemo({ variant }: { variant: Feature["demo"] }) {
           <div>
             <p className="feat-demo__eyebrow">Net flow</p>
             <p className="feat-demo__balance">
-              +Rs 3,381
+              +Rs 946,680
             </p>
           </div>
           <span className="feat-demo__saved">41% saved</span>
@@ -258,7 +258,7 @@ export function FeatureDemo({ variant }: { variant: Feature["demo"] }) {
         </div>
         <div className="feat-demo__total">
           <span className="feat-demo__total-label">Total remaining</span>
-          <span className="feat-demo__total-value">Rs 402.28</span>
+          <span className="feat-demo__total-value">Rs 112,638.40</span>
         </div>
       </Frame>
     );
@@ -270,12 +270,12 @@ export function FeatureDemo({ variant }: { variant: Feature["demo"] }) {
         <div className="feat-demo__insights">
           {[
             {
-              title: "Figma renewed at Rs 16/month",
-              body: "Up from Rs 12. Two other subscriptions renew this week.",
+              title: "Figma renewed at Rs 4,480/month",
+              body: "Up from Rs 3,360. Two other subscriptions renew this week.",
             },
             {
               title: "Dining is 84% of budget",
-              body: "At this pace you'll pass Rs 320 by Dec 19.",
+              body: "At this pace you'll pass Rs 89,600 by Dec 19.",
             },
             {
               title: "Savings rate improved",
@@ -304,8 +304,8 @@ export function FeatureDemo({ variant }: { variant: Feature["demo"] }) {
     <Frame label="Workspaces" meta="2 contexts">
       <div className="feat-demo__workspaces">
         {[
-          { name: "Personal", balance: "Rs 60,730", tone: "feat-demo__tone--chart3" },
-          { name: "Business", balance: "Rs 68,090", tone: "feat-demo__tone--chart5" },
+          { name: "Personal", balance: "Rs 17,004,400", tone: "feat-demo__tone--chart3" },
+          { name: "Business", balance: "Rs 19,065,200", tone: "feat-demo__tone--chart5" },
         ].map((context) => (
           <div key={context.name} className="feat-demo__workspace">
             <div className="feat-demo__workspace-head">
