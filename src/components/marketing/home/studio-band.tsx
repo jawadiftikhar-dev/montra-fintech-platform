@@ -8,10 +8,10 @@ export function StudioBand() {
         <figure className="home-studio__figure">
           <div className="home-studio__media">
             <Image
-              src={asset("/images/home-desk.jpg")}
+              src={asset("/images/home-desk.webp")}
               alt="A calm desk workspace with a computer, keyboard and daylight"
-              width={960}
-              height={640}
+              width={1344}
+              height={768}
               className="home-studio__image"
             />
             <div aria-hidden className="home-studio__scrim" />

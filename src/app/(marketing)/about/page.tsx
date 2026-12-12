@@ -99,10 +99,10 @@ export default function AboutPage() {
           <Reveal className="about-hero__media-reveal">
             <figure className="about-hero__figure">
               <Image
-                src={asset("/images/about-studio.jpg")}
+                src={asset("/images/about-studio.webp")}
                 alt="A quiet studio workspace with a desk, computer and daylight"
-                width={960}
-                height={640}
+                width={1344}
+                height={768}
                 priority
                 className="about-hero__image"
               />

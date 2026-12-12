@@ -31,7 +31,7 @@ export const blogPosts: BlogPost[] = [
     readTime: 6,
     featured: true,
     accent: "lime",
-    cover: "/images/blog-budget-ratio.jpg",
+    cover: "/images/blog-budget-ratio.webp",
     blocks: [
       {
         type: "p",
@@ -93,7 +93,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-12-05",
     readTime: 8,
     accent: "sky",
-    cover: "/images/blog-cashflow.jpg",
+    cover: "/images/blog-cashflow.webp",
     blocks: [
       {
         type: "p",
@@ -154,7 +154,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-12-02",
     readTime: 5,
     accent: "violet",
-    cover: "/images/blog-subscriptions.jpg",
+    cover: "/images/blog-subscriptions.webp",
     blocks: [
       {
         type: "p",
@@ -201,7 +201,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-11-27",
     readTime: 6,
     accent: "mint",
-    cover: "/images/blog-security.jpg",
+    cover: "/images/blog-security.webp",
     blocks: [
       {
         type: "p",
@@ -252,7 +252,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-11-21",
     readTime: 7,
     accent: "sand",
-    cover: "/images/blog-freelance.jpg",
+    cover: "/images/blog-freelance.webp",
     blocks: [
       {
         type: "p",

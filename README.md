@@ -182,3 +182,6 @@ is genuinely appreciated.
 ## License
 
 [MIT](./LICENSE) © 2026 Jawad Iftikhar
+
+Third-party assets (fonts, icons, imagery) are documented in
+[ASSET-LICENSES.md](./ASSET-LICENSES.md).

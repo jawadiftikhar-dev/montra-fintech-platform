@@ -329,15 +329,15 @@ export default function BusinessPage() {
           <div className="biz-roles__content">
             <figure className="biz-roles__figure">
               <Image
-                src={asset("/images/business-team.jpg")}
+                src={asset("/images/business-team.webp")}
                 alt="A team meeting around a table in a bright office"
-                width={960}
-                height={640}
+                width={1280}
+                height={832}
                 className="biz-roles__image"
               />
               <figcaption className="biz-roles__caption">
                 <span>Spending decisions are better when the whole team can see them.</span>
-                <span>CC0 · StockSnap</span>
+                <span>MONTRA · 2026</span>
               </figcaption>
             </figure>
             {[
