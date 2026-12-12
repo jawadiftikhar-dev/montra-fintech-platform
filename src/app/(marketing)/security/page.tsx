@@ -240,7 +240,7 @@ export default function SecurityPage() {
               </div>
               <div className="sec-fraud__actions">
                 <a
-                  href="mailto:security@montra.finance"
+                  href="mailto:security@montra.pk"
                   className="sec-fraud__btn sec-fraud__btn--solid"
                 >
                   Report a vulnerability
@@ -331,7 +331,7 @@ export default function SecurityPage() {
               questions.
             </h2>
             <p className="sec-faq__desc">
-              If something is missing here, security@montra.finance reaches a
+              If something is missing here, security@montra.pk reaches a
               person.
             </p>
           </div>

@@ -9,7 +9,7 @@ export type Account = {
   balance: number;
   available: number;
   change: number;
-  currency: "USD";
+  currency: "PKR";
   tone: "lime" | "sky" | "violet" | "sand";
   trend: number[];
 };
@@ -24,7 +24,7 @@ export const accounts: Account[] = [
     balance: 12480.32,
     available: 12180.32,
     change: 2.4,
-    currency: "USD",
+    currency: "PKR",
     tone: "lime",
     trend: [82, 84, 83, 88, 86, 91, 89, 94, 92, 96, 95, 99],
   },
@@ -37,7 +37,7 @@ export const accounts: Account[] = [
     balance: 48250,
     available: 48250,
     change: 4.1,
-    currency: "USD",
+    currency: "PKR",
     tone: "sky",
     trend: [64, 66, 67, 69, 70, 73, 74, 77, 80, 82, 84, 88],
   },
@@ -50,7 +50,7 @@ export const accounts: Account[] = [
     balance: 23910.75,
     available: 22410.75,
     change: -1.2,
-    currency: "USD",
+    currency: "PKR",
     tone: "violet",
     trend: [92, 88, 91, 86, 84, 88, 82, 85, 80, 78, 82, 79],
   },
@@ -63,7 +63,7 @@ export const accounts: Account[] = [
     balance: 44180.1,
     available: 44180.1,
     change: 6.8,
-    currency: "USD",
+    currency: "PKR",
     tone: "sand",
     trend: [58, 60, 59, 63, 66, 64, 69, 72, 70, 76, 80, 84],
   },

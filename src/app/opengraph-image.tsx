@@ -112,7 +112,7 @@ export default function OpengraphImage() {
             fontSize: 17,
           }}
         >
-          <span>montra.finance</span>
+          <span>montra.pk</span>
           <div style={{ display: "flex", gap: 26 }}>
             <span style={{ color: ink }}>Personal</span>
             <span>Business</span>

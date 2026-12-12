@@ -89,7 +89,7 @@ export default function PaymentsPage() {
   async function onSubmit(values: Values) {
     const amount = Number(values.amount);
     if (amount <= 0 || amount > 50000) {
-      setError("amount", { message: "Between $1 and $50,000 in this demo." });
+      setError("amount", { message: "Between Rs 1 and Rs 50,000 in this demo." });
       return;
     }
     setSending(true);
@@ -181,10 +181,10 @@ export default function PaymentsPage() {
                 </Select>
               </Field>
 
-              <Field label="Amount" htmlFor="pay-amount" hint="USD" error={errors.amount?.message}>
+              <Field label="Amount" htmlFor="pay-amount" hint="PKR" error={errors.amount?.message}>
                 <div className="dash-payment-form__amount">
                   <span className="dash-payment-form__currency">
-                    $
+                    Rs
                   </span>
                   <Input
                     id="pay-amount"
@@ -222,8 +222,8 @@ export default function PaymentsPage() {
               <legend className="dash-speed__legend">Speed</legend>
               <div className="dash-speed__grid">
                 {[
-                  { id: "instant", title: "Instant", body: "Now · $0 fee" },
-                  { id: "standard", title: "Standard", body: "1–2 days · $0 fee" },
+                  { id: "instant", title: "Instant", body: "Now · no fee" },
+                  { id: "standard", title: "Standard", body: "1–2 days · no fee" },
                 ].map((option) => (
                   <label key={option.id} className={`dash-speed__option ${speed === option.id ? "is-active" : ""}`}>
                     <input
@@ -254,7 +254,7 @@ export default function PaymentsPage() {
                 To <span className="dash-payment-summary__name">{selectedRecipient?.name}</span>
               </span>
               <span className="dash-payment-summary__amount tabular">
-                {formatCurrency(amountPreview)} · fee $0.00
+                {formatCurrency(amountPreview)} · fee Rs 0.00
               </span>
             </div>
 

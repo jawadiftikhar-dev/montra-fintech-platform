@@ -182,7 +182,7 @@ export default function AccountsPage() {
                 <Badge variant="outline">{accountTypeLabels[selected.type]}</Badge>
               </div>
               <p className="dash-account-detail__meta">
-                {selected.institution} · •••• {selected.last4} · USD
+                {selected.institution} · •••• {selected.last4} · PKR
               </p>
             </div>
             <div className="dash-account-detail__balance">
@@ -263,7 +263,7 @@ export default function AccountsPage() {
                   ["Account type", accountTypeLabels[selected.type]],
                   ["Account number", `•••• •••• ${selected.last4}`],
                   ["Routing number", "•••• 0221"],
-                  ["Currency", "USD"],
+                  ["Currency", "PKR"],
                   ["Status", "Active"],
                   ["Opened", "March 2021"],
                   ["Monthly limit", formatCurrency(selected.type === "business" ? 12000 : 5000, true)],
@@ -308,7 +308,7 @@ export default function AccountsPage() {
               </div>
               <p className="dash-account-detail__stamp">
                 <ArrowDownLeft className="dash-account-detail__stamp-icon" aria-hidden />
-                Last reconciled today at 09:42 PT
+                Last reconciled today at 09:42 PKT
               </p>
             </div>
           )}

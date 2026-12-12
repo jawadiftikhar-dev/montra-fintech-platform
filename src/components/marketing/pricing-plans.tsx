@@ -56,7 +56,7 @@ export function PricingPlans() {
           })}
         </div>
         <p className="price-plans__note">
-          All prices in USD. Cancel at any time.
+          All prices in PKR. Cancel at any time.
         </p>
       </div>
 
@@ -94,7 +94,7 @@ export function PricingPlans() {
                     transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                     className="price-plan__price"
                   >
-                    ${price}
+                    Rs {price}
                   </motion.span>
                 </AnimatePresence>
                 <span className="price-plan__period">/ month</span>
@@ -103,7 +103,7 @@ export function PricingPlans() {
                 {price === 0
                   ? "Free forever"
                   : yearly
-                    ? `Billed $${price * 12} yearly`
+                    ? `Billed Rs ${price * 12} yearly`
                     : "Billed monthly"}
               </p>
 

@@ -130,14 +130,14 @@ export default function SettingsPage() {
   const [profile, setProfile] = useState({
     name: "Jordan Ellis",
     email: "jordan@meridianlabs.co",
-    phone: "+1 (415) 555-0188",
+    phone: "+92 (300) 123 4567",
     company: "Meridian Labs",
-    timezone: "America/Los_Angeles",
+    timezone: "Asia/Karachi",
   });
   const [profileErrors, setProfileErrors] = useState<Record<string, string>>({});
 
   const [preferences, setPreferences] = useState({
-    currency: "USD",
+    currency: "PKR",
     language: "English (US)",
     dateFormat: "MMM d, yyyy",
     weekStart: "Monday",
@@ -295,7 +295,7 @@ export default function SettingsPage() {
                     <Input
                       id="set-phone"
                       value={profile.phone}
-                      placeholder="+1 (415) 555-0188"
+                      placeholder="+92 (300) 123 4567"
                       onChange={(event) => setProfile({ ...profile, phone: event.target.value })}
                     />
                   </Field>
@@ -313,10 +313,11 @@ export default function SettingsPage() {
                       value={profile.timezone}
                       onChange={(event) => setProfile({ ...profile, timezone: event.target.value })}
                     >
-                      <option value="America/Los_Angeles">Pacific Time (US)</option>
-                      <option value="America/New_York">Eastern Time (US)</option>
-                      <option value="Europe/London">London (GMT)</option>
+                      <option value="Asia/Karachi">Pakistan Time (PKT)</option>
                       <option value="Asia/Dubai">Dubai (GST)</option>
+                      <option value="Europe/London">London (GMT)</option>
+                      <option value="America/New_York">Eastern Time (US)</option>
+                      <option value="America/Los_Angeles">Pacific Time (US)</option>
                     </Select>
                   </Field>
                 </div>
@@ -340,7 +341,7 @@ export default function SettingsPage() {
                       value={preferences.currency}
                       onChange={(event) => setPreferences({ ...preferences, currency: event.target.value })}
                     >
-                      <option>USD</option>
+                      <option>PKR</option>
                       <option>EUR</option>
                       <option>GBP</option>
                     </Select>
@@ -379,7 +380,7 @@ export default function SettingsPage() {
                 <div className="dash-settings-rows">
                   <SettingRow
                     title="Compact numbers"
-                    description="Show $128.8K instead of $128,821.17 in summary cards."
+                    description="Show Rs 128.8K instead of Rs 128,821.17 in summary cards."
                     checked={preferences.compactNumbers}
                     onChange={(value) => setPreferences({ ...preferences, compactNumbers: value })}
                   />

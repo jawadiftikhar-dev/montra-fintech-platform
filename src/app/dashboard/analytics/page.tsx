@@ -229,7 +229,7 @@ export default function AnalyticsPage() {
             <span className="dash-insight__strong">
               Dining is {dining ? Math.round((dining.spent / dining.limit) * 100) : 0}% of its budget
             </span>{" "}
-            with 21 days left this month. At the current pace it will run $38
+            with 21 days left this month. At the current pace it will run Rs 38
             over by Dec 31.
           </span>
         </p>
@@ -274,7 +274,7 @@ export default function AnalyticsPage() {
           <ul className="dash-words">
             {[
               "Housing is 43% of spend, the same as last month.",
-              "Subscriptions rose $4 after the Figma renewal.",
+              "Subscriptions rose Rs 4 after the Figma renewal.",
               "You saved 41% of income, up from 34% in November.",
             ].map((line, index) => (
               <li key={line} className="dash-words__item">

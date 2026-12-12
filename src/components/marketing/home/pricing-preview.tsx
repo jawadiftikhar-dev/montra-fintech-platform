@@ -46,7 +46,7 @@ export function PricingPreview() {
                 <p className="home-pricing__tagline">{plan.tagline}</p>
                 <p className="home-pricing__price">
                   <span className="home-pricing__amount tabular">
-                    ${plan.monthly}
+                    Rs {plan.monthly}
                   </span>
                   <span className="home-pricing__unit">/ month</span>
                 </p>

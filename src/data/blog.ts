@@ -39,7 +39,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "It is also a blunt instrument. Rent in a expensive city can eat the entire 50% alone. A freelancer's income does not arrive in clean monthly units. And “wants” is a category wide enough to hold both a $6 coffee and a $2,400 chair.",
+        text: "It is also a blunt instrument. Rent in an expensive city can eat the entire 50% alone. A freelancer's income does not arrive in clean monthly units. And “wants” is a category wide enough to hold both a daily coffee and a new sofa.",
       },
       { type: "h2", text: "What the ratio is actually good at" },
       {
@@ -66,7 +66,7 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "Use it to diagnose, not to dictate" },
       {
         type: "p",
-        text: "Take your last three months, not a hypothetical one. Put every dollar into needs, wants, or savings. Then look at the numbers with the ratio as a reference line. Which of the three is furthest from where you would like it? That is the only question worth answering.",
+        text: "Take your last three months, not a hypothetical one. Put every rupee into needs, wants, or savings. Then look at the numbers with the ratio as a reference line. Which of the three is furthest from where you would like it? That is the only question worth answering.",
       },
       {
         type: "list",
@@ -212,7 +212,7 @@ export const blogPosts: BlogPost[] = [
         type: "list",
         items: [
           "A merchant you do not fully trust: use a one-off card with a tight limit.",
-          "A free trial that wants a card up front: a virtual card with a $1 limit makes the renewal harmless.",
+          "A free trial that wants a card up front: a virtual card with a Rs 1 limit makes the renewal harmless.",
           "A breach at a company you paid once: a card used only there is worthless to an attacker.",
           "Shared team spending: separate cards per vendor make the accounting obvious.",
         ],

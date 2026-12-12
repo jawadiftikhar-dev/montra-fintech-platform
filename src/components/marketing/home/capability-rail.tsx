@@ -2,7 +2,7 @@ const capabilities = [
   { value: "4 account types", label: "Personal, savings, business, invest" },
   { value: "Instant", label: "Transfers between your accounts" },
   { value: "Passkeys", label: "By default, not as an option" },
-  { value: "$0 hidden fees", label: "What you see is the price" },
+  { value: "Zero hidden fees", label: "What you see is the price" },
 ];
 
 export function CapabilityRail() {

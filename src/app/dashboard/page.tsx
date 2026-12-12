@@ -253,7 +253,7 @@ export default function DashboardPage() {
               />
               Expenses
             </span>
-            <span className="dash-legend__stamp">Updated Dec 10, 09:42 PT</span>
+            <span className="dash-legend__stamp">Updated Dec 10, 09:42 PKT</span>
           </div>
         </section>
 

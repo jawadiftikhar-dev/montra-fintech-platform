@@ -273,9 +273,9 @@ export default function BusinessPage() {
                 <div className="biz-analytics__viz">
                   <div className="biz-analytics__metrics">
                     {[
-                      { label: "Net burn", value: "−$4.2k" },
+                      { label: "Net burn", value: "−Rs 4.2k" },
                       { label: "Runway", value: "14 mo" },
-                      { label: "Team spend", value: "$10.2k" },
+                      { label: "Team spend", value: "Rs 10.2k" },
                     ].map((metric) => (
                       <div key={metric.label} className="biz-metric">
                         <p className="biz-metric__label">

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 const facts = [
   { label: "Founded", value: "2019" },
-  { label: "Home", value: "San Francisco" },
+  { label: "Home", value: "Lahore, PK" },
   { label: "Focus", value: "Personal + business" },
   { label: "Principle", value: "Legible over clever" },
 ];
@@ -108,7 +108,7 @@ export default function AboutPage() {
               />
               <figcaption className="about-hero__caption">
                 <span>The studio, in a rare moment of tidiness.</span>
-                <span className="tabular">San Francisco · 2026</span>
+                <span className="tabular">Lahore · 2026</span>
               </figcaption>
             </figure>
           </Reveal>

@@ -57,7 +57,7 @@ export function MarketingFooter() {
             <span className="site-footer__rule" aria-hidden />
             <span>
               <MapPin size={12} aria-hidden />
-              San Francisco, CA
+              {site.city}
             </span>
             <span className="site-footer__rule" aria-hidden />
             <a href={`mailto:${site.email}`}>

@@ -36,8 +36,8 @@ const schema = z.object({
   category: z.string().min(1, "Pick a category."),
   limit: z.coerce
     .number({ invalid_type_error: "Enter a number." })
-    .min(10, "At least $10.")
-    .max(20000, "The demo cap is $20,000."),
+    .min(10, "At least Rs 10.")
+    .max(20000, "The demo cap is Rs 20,000."),
 });
 
 type Values = z.infer<typeof schema>;
@@ -215,7 +215,7 @@ export default function BudgetsPage() {
                             });
                           }}
                         >
-                          Increase limit by $50
+                          Increase limit by Rs 50
                         </DropdownItem>
                         <DropdownItem
                           icon={Wallet}
@@ -229,7 +229,7 @@ export default function BudgetsPage() {
                             });
                           }}
                         >
-                          Decrease limit by $50
+                          Decrease limit by Rs 50
                         </DropdownItem>
                         <DropdownSeparator />
                         <DropdownItem
@@ -325,7 +325,7 @@ export default function BudgetsPage() {
                 ))}
               </Select>
             </Field>
-            <Field label="Monthly limit" htmlFor="budget-limit" hint="USD" error={errors.limit?.message}>
+            <Field label="Monthly limit" htmlFor="budget-limit" hint="PKR" error={errors.limit?.message}>
               <Input
                 id="budget-limit"
                 type="number"
@@ -338,7 +338,7 @@ export default function BudgetsPage() {
             </Field>
           </div>
           <p className="dash-budget-form__note">
-            Starts at $0 spent. New charges in this category will count against
+            Starts at Rs 0 spent. New charges in this category will count against
             it in the full product; this demo does not connect to a live ledger.
           </p>
           <button type="submit" className="sr-only">

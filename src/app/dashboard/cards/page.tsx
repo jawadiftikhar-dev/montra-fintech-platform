@@ -100,7 +100,7 @@ export default function CardsPage() {
     }
     const limitValue = Number(newLimit);
     if (!Number.isFinite(limitValue) || limitValue < 100 || limitValue > 10000) {
-      setFormError("Limit must be between $100 and $10,000.");
+      setFormError("Limit must be between Rs 100 and Rs 10,000.");
       return;
     }
 
@@ -264,8 +264,8 @@ export default function CardsPage() {
                   aria-valuetext={`${formatCurrency(limit, true)} monthly limit`}
                 />
                 <div className="dash-limit__scale">
-                  <span>$500</span>
-                  <span>$10,000</span>
+                  <span>Rs 500</span>
+                  <span>Rs 10,000</span>
                 </div>
                 <div className="dash-limit__meta">
                   <span className="dash-limit__spent">
@@ -377,7 +377,7 @@ export default function CardsPage() {
               autoFocus
             />
           </Field>
-          <Field label="Monthly limit" htmlFor="new-card-limit" hint="USD">
+          <Field label="Monthly limit" htmlFor="new-card-limit" hint="PKR">
             <Input
               id="new-card-limit"
               type="number"

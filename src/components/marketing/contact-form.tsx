@@ -64,8 +64,8 @@ export function ContactForm() {
           <span className="contact-success__note-label">What happens next:</span> your
           message is triaged by the team closest to it, not a chatbot. If it is
           urgent, email{" "}
-          <a href="mailto:support@montra.finance" className="contact-success__link">
-            support@montra.finance
+          <a href="mailto:support@montra.pk" className="contact-success__link">
+            support@montra.pk
           </a>
           .
         </div>

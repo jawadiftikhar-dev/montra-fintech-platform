@@ -42,7 +42,7 @@ export function LoginForm() {
   }
 
   function fillDemo() {
-    setValue("email", "demo@montra.finance", { shouldValidate: true });
+    setValue("email", "demo@montra.pk", { shouldValidate: true });
     setValue("password", "montra-demo", { shouldValidate: true });
   }
 

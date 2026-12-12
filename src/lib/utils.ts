@@ -4,16 +4,18 @@ export function cn(...inputs: ClassValue[]) {
   return clsx(inputs);
 }
 
-const currency = new Intl.NumberFormat("en-US", {
+const currency = new Intl.NumberFormat("en-PK", {
   style: "currency",
-  currency: "USD",
+  currency: "PKR",
+  currencyDisplay: "narrowSymbol",
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
 
-const currencyWhole = new Intl.NumberFormat("en-US", {
+const currencyWhole = new Intl.NumberFormat("en-PK", {
   style: "currency",
-  currency: "USD",
+  currency: "PKR",
+  currencyDisplay: "narrowSymbol",
   maximumFractionDigits: 0,
 });
 

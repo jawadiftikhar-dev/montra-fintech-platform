@@ -96,7 +96,7 @@ const structuredData = {
     "A free, open-source digital banking and fintech dashboard template for managing accounts, cards, budgets, payments and financial insight.",
   url: siteUrl,
   isAccessibleForFree: true,
-  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  offers: { "@type": "Offer", price: "0", priceCurrency: "PKR" },
   author: {
     "@type": "Person",
     name: "Jawad Iftikhar",

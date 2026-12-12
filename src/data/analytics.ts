@@ -58,9 +58,9 @@ export const spendingByCategory: CategorySpend[] = [
 export const topMerchants = [
   { name: "Aurelle Home", amount: 842, count: 1 },
   { name: "Northwind Market", amount: 168.64, count: 2 },
-  { name: "Delta Air Lines", amount: 340, count: 1 },
-  { name: "Osteria Sable", amount: 74.5, count: 1 },
-  { name: "Whole Foods Market", amount: 62.18, count: 1 },
+  { name: "PIA", amount: 340, count: 1 },
+  { name: "Cafe Aylanto", amount: 74.5, count: 1 },
+  { name: "Imtiaz Super Market", amount: 62.18, count: 1 },
 ];
 
 export const weeklySpend = [

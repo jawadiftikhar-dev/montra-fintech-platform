@@ -83,10 +83,10 @@ export default function ContactPage() {
               <p className="contact-security__text">
                 Please email{" "}
                 <a
-                  href="mailto:security@montra.finance"
+                  href="mailto:security@montra.pk"
                   className="contact-security__link"
                 >
-                  security@montra.finance
+                  security@montra.pk
                 </a>{" "}
                 rather than using this form. We acknowledge reports within two
                 business days.
